@@ -1,9 +1,9 @@
 import { Box } from '@mui/material'
 import './App.css'
 import MapboxMap from './Components/Map/MapboxMap'
-import Sidebar from './Components/Layout/Sidebar'
-import Header from './Components/Layout/Header'
-import Footer from './Components/Layout/Footer'
+import Sidebar from './Components/Sidebar/Sidebar'
+import Header from './Components/Header/Header'
+import Footer from './Components/Footer/Footer'
 
 function App() {
 
@@ -13,13 +13,13 @@ function App() {
       flexDirection='column'
       height='100vh'
     >
-      <Header/>
+      <Header />
       <Box className='main-content'>
-        <Sidebar/>
-        <MapboxMap/>
+        <Sidebar />
+        <MapboxMap />
 
       </Box>
-      <Footer/>
+      <Footer />
     </Box>
   )
 }

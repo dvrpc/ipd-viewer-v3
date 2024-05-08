@@ -17,3 +17,88 @@ export interface LayerMap {
 export type MouseEvent = MapMouseEvent & {
     features?: MapboxGeoJSONFeature[];
 } & EventData;
+
+export interface IpdTractData {
+    year: string
+    statefp: string
+    countyfp: string
+    tractce: string;
+    name: string;
+    namelsad: string;
+    d_class: string;
+    d_est: string;
+    d_est_moe: string;
+    d_pct: string;
+    d_pct_moe: string;
+    d_pctile: string;
+    d_score: string;
+    em_class: string;
+    em_est: string;
+    em_est_moe: string;
+    em_pct: string;
+    em_pct_moe: string;
+    em_pctile: string;
+    em_score: string;
+    f_class: string;
+    f_est: string;
+    f_est_moe: string;
+    f_pct: string;
+    f_pct_moe: string;
+    f_pctile: string;
+    f_score: string;
+    fb_class: string;
+    fb_est: string;
+    fb_est_moe: string;
+    fb_pct: string;
+    fb_pct_moe: string;
+    fb_pctile: string;
+    fb_score: string;
+    le_class: string;
+    le_est: string;
+    le_est_moe: string;
+    le_pct: string;
+    le_pct_moe: string;
+    le_pctile: string;
+    le_score: string;
+    li_class: string;
+    li_est: string;
+    li_est_moe: string;
+    li_pct: string;
+    li_pct_moe: string;
+    li_pctile: string;
+    li_score: string;
+    oa_class: string;
+    oa_est: string;
+    oa_est_moe: string;
+    oa_pct: string;
+    oa_pct_moe: string;
+    oa_pctile: string;
+    oa_score: string;
+    rm_class: string;
+    rm_est: string;
+    rm_est_moe: string;
+    rm_pct: string;
+    rm_pct_moe: string;
+    rm_pctile: string;
+    rm_score: string;
+    tot_pp: string;
+    tot_pp_moe: string;
+    y_class: string;
+    y_est: string;
+    y_est_moe: string;
+    y_pct: string;
+    y_pct_moe: string;
+    y_pctile: string;
+    y_score: string;
+    ipd_score: string;
+    mun1: string;
+    mun2: string;
+    mun3: string;
+    mcdgeo1: string;
+    mcdgeo2: string;
+    mcdgeo3: string;
+}
+
+export interface IpdTractMap {
+    [key: string]: IpdTractData
+}
