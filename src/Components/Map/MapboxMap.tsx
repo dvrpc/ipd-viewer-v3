@@ -6,10 +6,12 @@ import { CustomNavigationControl } from './CustomNavigationControl';
 import sources from './mapSources';
 import layers from './mapLayers';
 import { MouseEvent, IpdTractMap } from '../../types';
-import ipdTractMapUntyped from "../../../public/ipdTractMap.json"
+import ipdTractMapUntyped from '../../../public/ipdTractMap.json';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { setSelectedTract } from '../../redux/slices/dataSlice';
 
-const ipdTractMap: IpdTractMap = ipdTractMapUntyped
+const ipdTractMap: IpdTractMap = ipdTractMapUntyped;
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -23,7 +25,6 @@ const geocoder = new MapboxGeocoder({
   marker: false
 });
 
-
 const popup = new Popup({
   closeButton: false,
   closeOnClick: false,
@@ -32,8 +33,12 @@ const popup = new Popup({
 });
 
 function MapboxMap() {
-  // const [map, setMap] = useState<Map>()
-  const [hoverId, _setHoverId] = useState<string>("")
+  const dispatch = useAppDispatch()
+
+  const [hoverId, _setHoverId] = useState<string>('');
+  const selectedTractId = useAppSelector(state => state.data.selectedTract)
+
+  const selectedTractIdRef = useRef(selectedTractId)
   const hoverIdRef = useRef(hoverId);
 
   const setHoverId = (id: string) => {
@@ -42,7 +47,6 @@ function MapboxMap() {
   };
 
   const mapContainer = useRef<HTMLDivElement>(null);
-
 
   useEffect(() => {
     if (!mapContainer.current) {
@@ -60,8 +64,7 @@ function MapboxMap() {
     });
 
     const hoverGeoFill = (e: MouseEvent, fillLayer: string) => {
-
-      if (!e.features) return
+      if (!e.features) return;
 
       map.getCanvas().style.cursor = 'pointer';
 
@@ -76,7 +79,6 @@ function MapboxMap() {
             { hover: false }
           );
         }
-
 
         setHoverId('' + e.features[0].id);
 
@@ -102,7 +104,7 @@ function MapboxMap() {
     // When the mouse leaves the state-fill layer, update the feature state of the
     // previously hovered feature.
     const leaveGeoFill = (fillLayer: string) => {
-      if (!map) return
+      if (!map) return;
 
       map.getCanvas().style.cursor = '';
 
@@ -120,8 +122,40 @@ function MapboxMap() {
       setHoverId('');
     };
 
+    const clickFill = (e: MouseEvent, clickLayer: string) => {
+      if (!e.features?.length) return;
+      const feature = e.features[0];
+      const geoid : string = feature.id + '';
+      // @ts-ignore: Type detected as geometry but oddly cannot see coordinates property 
 
-    map.on("load", () => {
+      const geo = feature.geometry.coordinates[0];
+
+      const geoMid = Math.floor(geo.length / 2);
+      const a = geo[0];
+      const b = geo[geoMid];
+
+      map.fitBounds([a, b], {
+        padding: { top: 0, bottom: 30, left: 0, right: 0 },
+        maxZoom: 10
+      });
+
+      if(!geoid) return;
+      // show/hide clicked fill
+      const activeClicked = selectedTractIdRef.current
+      if(activeClicked?.length) map.setFilter(activeClicked, ['==', ['id'], ''])
+
+      map.setFilter(clickLayer, ['==', ['id'], geoid])
+      console.log(geoid)
+      dispatch(setSelectedTract(geoid))
+      // localStorage.setItem('clickedLayer', clickLayer)
+
+      // handle sidebar elements
+      // mapStart.removeAttribute('open')
+      // handleBlockGroups(props,map)
+      // mapDetails.style.display = "inline-block";
+    };
+
+    map.on('load', () => {
       map.addControl(new CustomNavigationControl());
       map.addControl(geocoder, 'top-right');
 
@@ -130,24 +164,18 @@ function MapboxMap() {
 
       map.on('mousemove', 'tract-fill', (e) => hoverGeoFill(e, 'tracts'));
       map.on('mouseleave', 'tract-fill', () => leaveGeoFill('tracts'));
-    })
+      map.on('click', 'tract-fill', (e) => clickFill(e, 'tract-click'));
+    });
 
     map.on('idle', () => {
       const spinner = map.getContainer().querySelector('.lds-ring');
       spinner?.classList.remove('lds-ring-active');
     });
 
-
     // setMap(map)
-
   }, []);
 
-  return (
-    <Box
-      ref={mapContainer}
-      flex={1}
-    />
-  );
+  return <Box ref={mapContainer} flex={1} />;
 }
 
 export default MapboxMap;

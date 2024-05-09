@@ -55,8 +55,19 @@ const layers: LayerMap = {
                 '#FFFFFF'
             ]
         }
+    },
+    tractClick: {
+        'id': 'tract-click',
+        'type': 'fill',
+        'source': 'boundaries',
+        'source-layer': 'tracts',
+        'layout': {}, 
+        'paint': {
+            'fill-color': '#e2eb32',
+            'fill-outline-color': '#FF0000'
+        },
+        "filter": ["==", "geoid", ''],
     }
-
     // add additional layers here
 };
 

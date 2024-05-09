@@ -13,6 +13,7 @@ import MuiDrawer from '@mui/material/Drawer';
 import TuneIcon from '@mui/icons-material/Tune';
 import LayersIcon from '@mui/icons-material/Layers';
 import { useState } from 'react';
+import SidebarItem from './SidebarItem';
 
 const drawerWidth = 240;
 
@@ -71,6 +72,7 @@ function Sidebar() {
 
   return (
     <Drawer
+      
       className="sidebar"
       variant="permanent"
       open={open}
@@ -84,26 +86,11 @@ function Sidebar() {
     >
       <List>
         {['Filters', 'Layers'].map((text, index) => (
-          <ListItem key={text} disablePadding sx={{ display: 'block' }}>
-            <ListItemButton
-              sx={{
-                minHeight: 48,
-                justifyContent: open ? 'initial' : 'center',
-                px: 2.5
-              }}
-            >
-              <ListItemIcon
-                sx={{
-                  minWidth: 0,
-                  mr: open ? 3 : 'auto',
-                  justifyContent: 'center'
-                }}
-              >
-                {index % 2 === 0 ? <TuneIcon /> : <LayersIcon />}
-              </ListItemIcon>
-              <ListItemText primary={text} sx={{ opacity: open ? 1 : 0 }} />
-            </ListItemButton>
-          </ListItem>
+          <SidebarItem
+            drawerOpen={open}
+            text={text}
+            index={index}
+          />
         ))}
       </List>
     </Drawer>
