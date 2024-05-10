@@ -99,6 +99,27 @@ export interface IpdTractData {
     mcdgeo3: string;
 }
 
+export interface IndicatorPercentages {
+    d_pct: number;
+    em_pct: number;
+    f_pct: number;
+    fb_pct: number;
+    le_pct: number;
+    li_pct: number;
+    oa_pct: number;
+    rm_pct: number;
+    y_pct: number;
+}
+
 export interface IpdTractMap {
     [key: string]: IpdTractData
 }
+
+export interface MeansByCounty {
+    [key: string]: IndicatorPercentages
+}
+
+export interface SummaryByIndicator {
+    [key: string]: IndicatorPercentages
+}
+

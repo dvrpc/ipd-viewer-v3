@@ -14,13 +14,11 @@ function IndicatorSummary(props: Props) {
     <Box textAlign="center">
       <span>{category}</span>
       <br />
-      <span style={{ fontSize: 36, fontWeight: 'bold' }}>{`${
-        value * 100
-      }%`}</span>
+      <span style={{ fontSize: 36, fontWeight: 'bold' }}>{`${value
+        }%`}</span>
       <br />
-      <span>{`County: ${countyAverage * 100}% | Regional: ${
-        regionalAverage * 100
-      }%`}</span>
+      <span>{`County: ${countyAverage}% | Regional: ${regionalAverage
+        }%`}</span>
     </Box>
   );
 }

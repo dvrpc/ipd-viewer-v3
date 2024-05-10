@@ -7,6 +7,7 @@ import {
 import TuneIcon from '@mui/icons-material/Tune';
 import LayersIcon from '@mui/icons-material/Layers';
 import { useState } from 'react';
+import FilterButtonGroup from './FilterButtonGroup';
 
 interface Props {
   drawerOpen: boolean;
@@ -14,12 +15,12 @@ interface Props {
   index: number;
 }
 
-function SidebarItem(props: Props) { 
+function SidebarItem(props: Props) {
   const [open, setOpen] = useState(false);
   const { drawerOpen, text, index } = props;
 
   const handleClick = () => {
-    setOpen(true)
+    setOpen(!open)
   };
 
   return (
@@ -43,7 +44,7 @@ function SidebarItem(props: Props) {
         </ListItemIcon>
         <ListItemText primary={text} sx={{ opacity: drawerOpen ? 1 : 0 }} />
       </ListItemButton>
-      {}
+      {open && <FilterButtonGroup />}
     </ListItem>
   );
 }
