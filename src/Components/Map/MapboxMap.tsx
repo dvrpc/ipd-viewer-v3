@@ -107,6 +107,7 @@ function MapboxMap() {
       if (!map) return;
 
       map.getCanvas().style.cursor = '';
+      popup.remove()
 
       if (hoverIdRef.current.length) {
         map.setFeatureState(
