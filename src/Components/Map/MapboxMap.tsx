@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
-import { Map, Popup } from 'mapbox-gl'; // eslint-disable-line import/no-webpack-loader-syntax
+import { Map, NavigationControl, Popup } from 'mapbox-gl'; // eslint-disable-line import/no-webpack-loader-syntax
 import mapboxgl from 'mapbox-gl';
 import { Box } from '@mui/material';
 import { CustomNavigationControl } from './CustomNavigationControl';
@@ -156,8 +156,9 @@ function MapboxMap() {
     };
 
     map.on('load', () => {
-      map.addControl(new CustomNavigationControl());
       map.addControl(geocoder, 'top-right');
+      map.addControl(new NavigationControl())
+      map.addControl(new CustomNavigationControl());
 
       for (const source in sources) map.addSource(source, sources[source]);
       for (const layer in layers) map.addLayer(layers[layer], 'road-label');
