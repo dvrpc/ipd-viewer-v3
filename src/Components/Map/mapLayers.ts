@@ -1,7 +1,42 @@
 import { LayerMap } from '../../types';
 // default layers - everything that needs to be visible/interactive on load
 const layers: LayerMap = {
-
+    ipdFill: {
+        id: 'ipd-fill',
+        type: 'fill',
+        source: 'ipd',
+        paint: {
+            'fill-color': [
+                'case',
+                ['boolean', ['feature-state', 'hover'], false],
+                '#e2eb32',
+                '#FFFFFF'
+            ],
+            'fill-opacity': [
+                'case',
+                ['boolean', ['feature-state', 'hover'], false],
+                0.8,
+                0.0
+            ],
+            'fill-outline-color': [
+                'case',
+                ['boolean', ['feature-state', 'hover'], false],
+                '#FF0000',
+                '#FFFFFF'
+            ]
+        }
+    },
+    ipdClick: {
+        'id': 'ipd-click',
+        'type': 'fill',
+        'source': 'ipd',
+        'layout': {}, 
+        'paint': {
+            'fill-color': '#e2eb32',
+            'fill-outline-color': '#FF0000'
+        },
+        "filter": ["==", "geoid", ''],
+    },
     countyOutline: {
         id: 'county-outline',
         type: 'line',
@@ -30,44 +65,7 @@ const layers: LayerMap = {
             'line-color': '#4a5c64'
         }
     },
-    tractOutline: {
-        id: 'tract-fill',
-        type: 'fill',
-        source: 'boundaries',
-        'source-layer': 'tracts',
-        paint: {
-            'fill-color': [
-                'case',
-                ['boolean', ['feature-state', 'hover'], false],
-                '#e2eb32',
-                '#FFFFFF'
-            ],
-            'fill-opacity': [
-                'case',
-                ['boolean', ['feature-state', 'hover'], false],
-                0.8,
-                0.0
-            ],
-            'fill-outline-color': [
-                'case',
-                ['boolean', ['feature-state', 'hover'], false],
-                '#FF0000',
-                '#FFFFFF'
-            ]
-        }
-    },
-    tractClick: {
-        'id': 'tract-click',
-        'type': 'fill',
-        'source': 'boundaries',
-        'source-layer': 'tracts',
-        'layout': {}, 
-        'paint': {
-            'fill-color': '#e2eb32',
-            'fill-outline-color': '#FF0000'
-        },
-        "filter": ["==", "geoid", ''],
-    }
+
     // add additional layers here
 };
 

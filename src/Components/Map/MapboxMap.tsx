@@ -5,13 +5,10 @@ import { Box } from '@mui/material';
 import { CustomNavigationControl } from './CustomNavigationControl';
 import sources from './mapSources';
 import layers from './mapLayers';
-import { MouseEvent, IpdTractMap } from '../../types';
-import ipdTractMapUntyped from '../../../public/ipdTractMap.json';
+import { MouseEvent, IpdTractData } from '../../types';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { setSelectedTract } from '../../redux/slices/dataSlice';
-
-const ipdTractMap: IpdTractMap = ipdTractMapUntyped;
+import { setSelectedTractId, setSelectedTractData } from '../../redux/slices/dataSlice';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -36,7 +33,7 @@ function MapboxMap() {
   const dispatch = useAppDispatch()
 
   const [hoverId, _setHoverId] = useState<string>('');
-  const selectedTractId = useAppSelector(state => state.data.selectedTract)
+  const selectedTractId = useAppSelector(state => state.data.selectedTractId)
 
   const selectedTractIdRef = useRef(selectedTractId)
   const hoverIdRef = useRef(hoverId);
@@ -63,7 +60,7 @@ function MapboxMap() {
       ]
     });
 
-    const hoverGeoFill = (e: MouseEvent, fillLayer: string) => {
+    const hoverGeoFill = (e: MouseEvent) => {
       if (!e.features) return;
 
       map.getCanvas().style.cursor = 'pointer';
@@ -72,8 +69,8 @@ function MapboxMap() {
         if (hoverIdRef.current) {
           map.setFeatureState(
             {
-              source: 'boundaries',
-              sourceLayer: fillLayer,
+              source: 'ipd',
+              // sourceLayer: fillLayer,
               id: hoverIdRef.current
             },
             { hover: false }
@@ -84,18 +81,18 @@ function MapboxMap() {
 
         map.setFeatureState(
           {
-            source: 'boundaries',
-            sourceLayer: fillLayer,
+            source: 'ipd',
+            // sourceLayer: fillLayer,
             id: hoverIdRef.current
           },
           { hover: true }
         );
 
-        const population = e.features[0].properties?.total_pop;
-        const geoid = e.features[0].properties?.geoid;
-        const ipdData = ipdTractMap[geoid];
+        const ipdData = e.features[0].properties;
 
-        const tooltipHTML = `<p>Municipality: ${ipdData.mun1}</p><p>Census Tract: ${ipdData.namelsad}</p><p>Population: ${population}</p>`;
+        if(!ipdData) return;
+
+        const tooltipHTML = `<p>Municipality: ${ipdData.mun1}</p><p>Census Tract: ${ipdData.namelsad}</p>`;
 
         popup.setLngLat(e.lngLat.wrap()).setHTML(tooltipHTML).addTo(map);
       }
@@ -103,7 +100,7 @@ function MapboxMap() {
 
     // When the mouse leaves the state-fill layer, update the feature state of the
     // previously hovered feature.
-    const leaveGeoFill = (fillLayer: string) => {
+    const leaveGeoFill = () => {
       if (!map) return;
 
       map.getCanvas().style.cursor = '';
@@ -112,8 +109,8 @@ function MapboxMap() {
       if (hoverIdRef.current.length) {
         map.setFeatureState(
           {
-            source: 'boundaries',
-            sourceLayer: fillLayer,
+            source: 'ipd',
+            // sourceLayer: fillLayer,
             id: hoverIdRef.current
           },
           { hover: false }
@@ -126,9 +123,10 @@ function MapboxMap() {
     const clickFill = (e: MouseEvent, clickLayer: string) => {
       if (!e.features?.length) return;
       const feature = e.features[0];
-      const geoid : string = feature.id + '';
-      // @ts-ignore: Type detected as geometry but oddly cannot see coordinates property 
+      const properties = feature.properties as IpdTractData;
+      const tractId : string = '' + feature.id;
 
+      // @ts-ignore: Type detected as geometry but oddly cannot see coordinates property 
       const geo = feature.geometry.coordinates[0];
 
       const geoMid = Math.floor(geo.length / 2);
@@ -140,14 +138,13 @@ function MapboxMap() {
         maxZoom: 10
       });
 
-      if(!geoid) return;
       // show/hide clicked fill
       const activeClicked = selectedTractIdRef.current
       if(activeClicked?.length) map.setFilter(activeClicked, ['==', ['id'], ''])
 
-      map.setFilter(clickLayer, ['==', ['id'], geoid])
-      console.log(geoid)
-      dispatch(setSelectedTract(geoid))
+      map.setFilter(clickLayer, ['==', ['id'], tractId])
+      dispatch(setSelectedTractId(tractId))
+      dispatch(setSelectedTractData(properties))
       // localStorage.setItem('clickedLayer', clickLayer)
 
       // handle sidebar elements
@@ -164,9 +161,9 @@ function MapboxMap() {
       for (const source in sources) map.addSource(source, sources[source]);
       for (const layer in layers) map.addLayer(layers[layer], 'road-label');
 
-      map.on('mousemove', 'tract-fill', (e) => hoverGeoFill(e, 'tracts'));
-      map.on('mouseleave', 'tract-fill', () => leaveGeoFill('tracts'));
-      map.on('click', 'tract-fill', (e) => clickFill(e, 'tract-click'));
+      map.on('mousemove', 'ipd-fill', (e) => hoverGeoFill(e));
+      map.on('mouseleave', 'ipd-fill', () => leaveGeoFill());
+      map.on('click', 'ipd-fill', (e) => clickFill(e, 'ipd-click'));
     });
 
     map.on('idle', () => {

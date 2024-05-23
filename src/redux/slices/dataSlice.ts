@@ -1,27 +1,36 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { IpdTractData } from '../../types';
 
 interface DataState {
-  selectedTract: string;
+  selectedTractId: string,
+  selectedTractData: IpdTractData;
 }
 
 const initialState: DataState = {
-  selectedTract: ''
+  selectedTractId: "",
+  selectedTractData: {} as IpdTractData
 };
 
 export const dataSlice = createSlice({
   name: 'data',
   initialState,
   reducers: {
-    setSelectedTract: (state, action : PayloadAction<string>) => {
+    setSelectedTractId: (state, action : PayloadAction<string>) => {
       return {
         ...state,
-        selectedTract: action.payload
+        selectedTractId: action.payload
+      }
+    },
+    setSelectedTractData: (state, action : PayloadAction<IpdTractData>) => {
+      return {
+        ...state,
+        selectedTractData: action.payload
       }
     }
   }
 });
 
 // Action creators are generated for each case reducer function
-export const { setSelectedTract } = dataSlice.actions;
+export const { setSelectedTractId, setSelectedTractData } = dataSlice.actions;
 
 export default dataSlice.reducer;

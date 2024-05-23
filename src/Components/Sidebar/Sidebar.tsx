@@ -1,24 +1,21 @@
 import {
   CSSObject,
   List,
-  ListItem,
-  ListItemButton,
-  ListItemIcon,
-  ListItemText,
   Theme,
   styled
 } from '@mui/material';
 import MuiDrawer from '@mui/material/Drawer';
 
-import TuneIcon from '@mui/icons-material/Tune';
-import LayersIcon from '@mui/icons-material/Layers';
 import { useState } from 'react';
 import SidebarItem from './SidebarItem';
+import { SidebarOptions } from '../../types';
+import { useAppSelector } from '../../redux/hooks';
 
 const drawerWidth = 240;
 
 const openedMixin = (theme: Theme): CSSObject => ({
   width: drawerWidth,
+  zIndex: 0,
   transition: theme.transitions.create('width', {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.enteringScreen
@@ -31,6 +28,7 @@ const closedMixin = (theme: Theme): CSSObject => ({
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen
   }),
+  zIndex: 0,
   overflowX: 'hidden',
   width: `calc(${theme.spacing(7)} + 1px)`,
   [theme.breakpoints.up('sm')]: {
@@ -43,6 +41,7 @@ const Drawer = styled(MuiDrawer, {
 })(({ theme, open }) => ({
   width: drawerWidth,
   flexShrink: 0,
+  zIndex: 0,
   whiteSpace: 'nowrap',
   boxSizing: 'border-box',
   ...(open && {
@@ -56,6 +55,7 @@ const Drawer = styled(MuiDrawer, {
 }));
 
 function Sidebar() {
+  const sidebarSelection = useAppSelector(state => state.sidebar.selectedContent)
   const [open, setOpen] = useState(false);
 
   const handleMouseOver = () => {
@@ -65,10 +65,13 @@ function Sidebar() {
   };
 
   const handleMouseLeave = () => {
-    if (open) {
+    if (open && sidebarSelection === '') {
       setOpen(false);
     }
   };
+
+  const items : SidebarOptions[] = ['Filters', 'Layers']
+
 
   return (
     <Drawer
@@ -85,7 +88,7 @@ function Sidebar() {
       }}
     >
       <List>
-        {['Filters', 'Layers'].map((text, index) => (
+        {items.map((text, index) => (
           <SidebarItem
             drawerOpen={open}
             text={text}

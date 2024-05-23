@@ -1,13 +1,16 @@
 import {
-    VectorSource,
     AnyLayer,
     MapMouseEvent,
     MapboxGeoJSONFeature,
-    EventData
+    EventData,
+    AnySourceData
 } from 'mapbox-gl';
 
+export type SidebarOptions = '' | 'Filters' | 'Layers';
+export type IndicatorOptions = '' | 'Youth' | 'Older Adults' | 'Female' | 'Racial Minority' | 'Ethnic Minority' | 'Foreign-Born' | 'Limited English Proficiency (LEP)' | 'Disabled' | 'Low Income'
+
 export interface SourceMap {
-    [key: string]: VectorSource;
+    [key: string]: AnySourceData;
 }
 
 export interface LayerMap {
@@ -19,9 +22,11 @@ export type MouseEvent = MapMouseEvent & {
 } & EventData;
 
 export interface IpdTractData {
-    year: string
-    statefp: string
-    countyfp: string
+    objectId: number;
+    year: string;
+    geoid20: string;
+    statefp: string;
+    countyfp: string;
     tractce: string;
     name: string;
     namelsad: string;
@@ -97,6 +102,10 @@ export interface IpdTractData {
     mcdgeo1: string;
     mcdgeo2: string;
     mcdgeo3: string;
+    co_name: string;
+    state: string;
+    Shape__Area: number;
+    Shape__Length: number;
 }
 
 export interface IndicatorPercentages {
@@ -121,5 +130,12 @@ export interface MeansByCounty {
 
 export interface SummaryByIndicator {
     [key: string]: IndicatorPercentages
+}
+
+export interface IpdMinMax {
+    [key: string]: {
+        min: number;
+        max: number;
+    }
 }
 
