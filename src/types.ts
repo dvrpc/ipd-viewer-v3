@@ -17,6 +17,8 @@ export interface LayerMap {
     [key: string]: AnyLayer;
 }
 
+export type Classifier = 'Well Below Average' | 'Below Average' | 'Average' | 'Above Average' | 'Well Above Average'
+
 export type MouseEvent = MapMouseEvent & {
     features?: MapboxGeoJSONFeature[];
 } & EventData;

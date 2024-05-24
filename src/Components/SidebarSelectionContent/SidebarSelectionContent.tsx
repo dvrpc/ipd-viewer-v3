@@ -25,7 +25,7 @@ const closedMixin = (theme: Theme): CSSObject => ({
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen
   }),
-  
+
   overflowX: 'hidden',
   left: `calc(${theme.spacing(8)} + 1px)`,
   top: headerHeight,
@@ -61,7 +61,7 @@ function SidebarSelectionContent() {
   );
   const open = sidebarSelection !== '';
 
-  const selectionContent = 'Filters' ? <IndicatorRadioGroup/> : <></>
+  const selectionContent = 'Filters' ? <IndicatorRadioGroup /> : <></>
 
   const handleClose = () => {
     dispatch(setSelectedContent(''))
@@ -79,12 +79,12 @@ function SidebarSelectionContent() {
         }
       }}
     >
-        <Box display='flex' height={40}>
-          <IconButton onClick={handleClose}>
-            <ArrowBackIcon/>
-          </IconButton>
-        </Box>
-        {selectionContent}
+      <Box display='flex' height={40}>
+        <IconButton onClick={handleClose}>
+          <ArrowBackIcon />
+        </IconButton>
+      </Box>
+      {selectionContent}
 
     </Drawer>
   );

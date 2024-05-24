@@ -8,13 +8,14 @@ import {
   IndicatorPercentages,
   SummaryByIndicator,
   MeansByCounty,
-  IpdMinMax
+  IpdMinMax,
+  Classifier
 } from '../../types';
 
 import IndicatorSummary from '../IndicatorSummary/IndicatorSummary';
 import { indicatorFieldLabelMapping } from './consts';
 
-const ipdMinMax : IpdMinMax = _ipdMinMax
+const ipdMinMax: IpdMinMax = _ipdMinMax
 const summaryByIndicator: SummaryByIndicator = _summaryByIndicator;
 const meansByCounty: MeansByCounty = _meansByCounty;
 
@@ -55,7 +56,7 @@ export function DataContent() {
           <Grid item xs={isLastAndOddElement(index) ? 12 : 6}>
             <IndicatorSummary
               category={label}
-              value={parseFloat(''+ tractData[field as keyof IpdTractData])}
+              value={parseFloat('' + tractData[field as keyof IpdTractData])}
               countyAverage={
                 meansByCounty[countyId][field as keyof IndicatorPercentages]
               }
@@ -67,6 +68,9 @@ export function DataContent() {
               }
               max={
                 ipdMinMax[field].max
+              }
+              classifier={
+                '' + tractData[field.split('_')[0] + '_class' as keyof IpdTractData] as Classifier
               }
             />
           </Grid>
