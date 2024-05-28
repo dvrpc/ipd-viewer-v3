@@ -4,13 +4,15 @@ import mapboxgl from 'mapbox-gl';
 import { Box } from '@mui/material';
 import { CustomNavigationControl } from './CustomNavigationControl';
 import sources from './mapSources';
-import layers from './mapLayers';
+import getLayers from './mapLayers';
 import { MouseEvent, IpdTractData } from '../../types';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { setSelectedTractId, setSelectedTractData } from '../../redux/slices/dataSlice';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
+
+const layers = getLayers()
 
 const geocoder = new MapboxGeocoder({
   accessToken: mapboxgl.accessToken,
@@ -34,6 +36,7 @@ function MapboxMap() {
 
   const [hoverId, _setHoverId] = useState<string>('');
   const selectedTractId = useAppSelector(state => state.data.selectedTractId)
+  const sidebarFilters = useAppSelector(state => state.sidebar)
 
   const selectedTractIdRef = useRef(selectedTractId)
   const hoverIdRef = useRef(hoverId);
@@ -44,13 +47,15 @@ function MapboxMap() {
   };
 
   const mapContainer = useRef<HTMLDivElement>(null);
+  const map = useRef<Map>();
 
   useEffect(() => {
     if (!mapContainer.current) {
       return;
     }
 
-    const map = new Map({
+
+    map.current = new Map({
       container: mapContainer.current,
       style: 'mapbox://styles/mapbox/streets-v11',
       center: [-75.2273, 40.071],
@@ -60,17 +65,18 @@ function MapboxMap() {
       ]
     });
 
+    const mapboxMap = map.current;
+
     const hoverGeoFill = (e: MouseEvent) => {
       if (!e.features) return;
 
-      map.getCanvas().style.cursor = 'pointer';
+      mapboxMap.getCanvas().style.cursor = 'pointer';
 
       if (e.features.length > 0) {
         if (hoverIdRef.current) {
-          map.setFeatureState(
+          mapboxMap.setFeatureState(
             {
               source: 'ipd',
-              // sourceLayer: fillLayer,
               id: hoverIdRef.current
             },
             { hover: false }
@@ -79,10 +85,9 @@ function MapboxMap() {
 
         setHoverId('' + e.features[0].id);
 
-        map.setFeatureState(
+        mapboxMap.setFeatureState(
           {
             source: 'ipd',
-            // sourceLayer: fillLayer,
             id: hoverIdRef.current
           },
           { hover: true }
@@ -94,7 +99,7 @@ function MapboxMap() {
 
         const tooltipHTML = `<p>Municipality: ${ipdData.mun1}</p><p>Census Tract: ${ipdData.namelsad}</p>`;
 
-        popup.setLngLat(e.lngLat.wrap()).setHTML(tooltipHTML).addTo(map);
+        popup.setLngLat(e.lngLat.wrap()).setHTML(tooltipHTML).addTo(mapboxMap);
       }
     };
 
@@ -103,11 +108,11 @@ function MapboxMap() {
     const leaveGeoFill = () => {
       if (!map) return;
 
-      map.getCanvas().style.cursor = '';
+      mapboxMap.getCanvas().style.cursor = '';
       popup.remove()
 
       if (hoverIdRef.current.length) {
-        map.setFeatureState(
+        mapboxMap.setFeatureState(
           {
             source: 'ipd',
             // sourceLayer: fillLayer,
@@ -133,46 +138,47 @@ function MapboxMap() {
       const a = geo[0];
       const b = geo[geoMid];
 
-      map.fitBounds([a, b], {
+      mapboxMap.fitBounds([a, b], {
         padding: { top: 0, bottom: 30, left: 0, right: 0 },
         maxZoom: 10
       });
 
       // show/hide clicked fill
       const activeClicked = selectedTractIdRef.current
-      if(activeClicked?.length) map.setFilter(activeClicked, ['==', ['id'], ''])
+      if(activeClicked?.length) mapboxMap.setFilter(activeClicked, ['==', ['id'], ''])
 
-      map.setFilter(clickLayer, ['==', ['id'], tractId])
+      mapboxMap.setFilter(clickLayer, ['==', ['id'], tractId])
       dispatch(setSelectedTractId(tractId))
       dispatch(setSelectedTractData(properties))
-      // localStorage.setItem('clickedLayer', clickLayer)
-
-      // handle sidebar elements
-      // mapStart.removeAttribute('open')
-      // handleBlockGroups(props,map)
-      // mapDetails.style.display = "inline-block";
     };
 
-    map.on('load', () => {
-      map.addControl(geocoder, 'top-right');
-      map.addControl(new NavigationControl())
-      map.addControl(new CustomNavigationControl());
+    mapboxMap.on('load', () => {
+      mapboxMap.addControl(geocoder, 'top-right');
+      mapboxMap.addControl(new NavigationControl())
+      mapboxMap.addControl(new CustomNavigationControl());
 
-      for (const source in sources) map.addSource(source, sources[source]);
-      for (const layer in layers) map.addLayer(layers[layer], 'road-label');
+      for (const source in sources) mapboxMap.addSource(source, sources[source]);
+      for (const layer in layers) mapboxMap.addLayer(layers[layer], 'road-label');
 
-      map.on('mousemove', 'ipd-fill', (e) => hoverGeoFill(e));
-      map.on('mouseleave', 'ipd-fill', () => leaveGeoFill());
-      map.on('click', 'ipd-fill', (e) => clickFill(e, 'ipd-click'));
+      mapboxMap.on('mousemove', 'ipd-fill', (e) => hoverGeoFill(e));
+      mapboxMap.on('mouseleave', 'ipd-fill', () => leaveGeoFill());
+      mapboxMap.on('click', 'ipd-fill', (e) => clickFill(e, 'ipd-click'));
     });
 
-    map.on('idle', () => {
-      const spinner = map.getContainer().querySelector('.lds-ring');
+    mapboxMap.on('idle', () => {
+      const spinner = mapboxMap.getContainer().querySelector('.lds-ring');
       spinner?.classList.remove('lds-ring-active');
     });
-
-    // setMap(map)
   }, []);
+  
+  useEffect(() => {
+    if(!map.current) return;
+    if(sidebarFilters.selectedIndicatorPrevious === '') return;
+
+    const mapboxMap = map.current;
+    mapboxMap.setLayoutProperty(sidebarFilters.selectedIndicatorPrevious, 'visibility', 'none')
+    mapboxMap.setLayoutProperty(sidebarFilters.selectedIndicator, 'visibility', 'visible')
+  }, [sidebarFilters.selectedIndicator])
 
   return <Box ref={mapContainer} flex={1} />;
 }

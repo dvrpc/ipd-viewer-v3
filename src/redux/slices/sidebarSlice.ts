@@ -1,14 +1,17 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
-import { IndicatorOptions, SidebarOptions } from '../../types';
+import { IndicatorIds, SidebarOptions } from '../../types';
 
 interface SidebarState {
   selectedContent: SidebarOptions;
-  selectedIndicator: IndicatorOptions;
+  selectedIndicator: IndicatorIds;
+  selectedIndicatorPrevious: IndicatorIds;
 }
 
 const initialState: SidebarState = {
     selectedContent: '',
-    selectedIndicator: ''
+    selectedIndicator: 'ipd_default',
+    selectedIndicatorPrevious: ''
+
 };
 
 export const sidebarSlice = createSlice({
@@ -20,11 +23,18 @@ export const sidebarSlice = createSlice({
         ...state,
         selectedContent: action.payload
       };
-    }
+    },
+    setSelectedIndicator: (state, action: PayloadAction<IndicatorIds>) => {
+      return {
+        ...state,
+        selectedIndicatorPrevious: state.selectedIndicator,
+        selectedIndicator: action.payload
+      };
+    },
   }
 });
 
 // Action creators are generated for each case reducer function
-export const { setSelectedContent } = sidebarSlice.actions;
+export const { setSelectedContent, setSelectedIndicator } = sidebarSlice.actions;
 
 export default sidebarSlice.reducer;

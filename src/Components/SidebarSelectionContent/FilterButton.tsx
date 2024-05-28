@@ -1,5 +1,4 @@
-import { Button, Checkbox, IconButton, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
-import React from 'react';
+import { Checkbox, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 
 interface Props {
     text: string;
@@ -29,6 +28,7 @@ function FilterButton(props: Props) {
                     />
                 </ListItemIcon>
                 <ListItemText id={text} primary={text} />
+
             </ListItemButton>
         </ListItem>)
 

@@ -41,8 +41,8 @@ function IndicatorSummary(props: Props) {
 
   const width = 300;
   const height = 75;
-  const buffer = 25;
-  const scaleEdgeLength = 10;
+  const buffer = 50;
+  const scaleEdgeLength = 7;
   const scaleWidth = width - (buffer * 2)
   const centerY = height / 2
 
@@ -50,8 +50,9 @@ function IndicatorSummary(props: Props) {
   const countyAverageX = (countyAverage * scaleWidth) / 100 + buffer
   const regionalAverageX = (regionalAverage * scaleWidth) / 100 + buffer
 
-  const rectWidth = scaleWidth / 5;
+  const rectWidth = (width - 10) / 5;
   const rectHeight = 20;
+  const strokeWidth = 1
 
   const classiferIndex = classiferIndexMap[classifier]
 
@@ -59,19 +60,19 @@ function IndicatorSummary(props: Props) {
     <Item>
       <span>{category}</span>
       <br />
-      <svg width={width} height={height}>
-        <line x1={buffer} y1={centerY} x2={buffer} y2={centerY + scaleEdgeLength} stroke='black' strokeWidth={2} />
-        <text textAnchor='middle' x={buffer} y={centerY + (scaleEdgeLength + 12)}>{`${min}%`}</text>
-        <text textAnchor='middle' x={buffer} y={centerY + (scaleEdgeLength + 24)}>Min</text>
+      <svg width={width} height={height} style={{'transition': 'all 0.5s'}}>
+        <line x1={buffer} y1={centerY - scaleEdgeLength} x2={buffer} y2={centerY + scaleEdgeLength} stroke='black' strokeWidth={strokeWidth} />
+        <text textAnchor='end' x={buffer -5 } y={centerY}>{`${min}%`}</text>
+        <text textAnchor='end' x={buffer - 5} y={centerY + 12}>Min</text>
 
-        <line x1={buffer} y1={centerY} x2={width - buffer} y2={centerY} stroke='black' strokeWidth={2} />
-        <line x1={width - buffer} y1={centerY} x2={width - buffer} y2={centerY + scaleEdgeLength} stroke='black' strokeWidth={2} />
-        <text textAnchor='middle' x={width - buffer} y={centerY + (scaleEdgeLength + 12)}>{`${max}%`}</text>
-        <text textAnchor='middle' x={width - buffer} y={centerY + (scaleEdgeLength + 24)}>Max</text>
+        <line x1={buffer} y1={centerY} x2={width - buffer} y2={centerY} stroke='black' strokeWidth={strokeWidth} />
+        <line x1={width - buffer} y1={centerY - scaleEdgeLength} x2={width - buffer} y2={centerY + scaleEdgeLength} stroke='black' strokeWidth={strokeWidth} />
+        <text textAnchor='start' x={width - buffer + 5} y={centerY}>{`${max}%`}</text>
+        <text textAnchor='start' x={width - buffer + 5} y={centerY + 12}>Max</text>
 
         <circle cx={valueX} cy={centerY} r={8} />
         <text textAnchor='middle' x={valueX} y={centerY - 12}>{`${value}%`}</text>
-        <line x1={regionalAverageX} x2={regionalAverageX} y1={centerY - 5} y2={centerY + 5} stroke='gray' strokeWidth={2} />
+        <line x1={regionalAverageX} x2={regionalAverageX} y1={centerY - 5} y2={centerY + 5} stroke='gray' strokeWidth={strokeWidth} />
         <text textAnchor='middle' x={regionalAverageX} y={centerY + 20}>{`${regionalAverage}%`}</text>
 
       </svg>
@@ -82,9 +83,9 @@ function IndicatorSummary(props: Props) {
             return (
               <>
                 <rect
-                  width={rectWidth}
+                  width={(width - 10) / 5}
                   height={rectHeight}
-                  x={rectWidth * i + buffer}
+                  x={(rectWidth * i) + 5}
                   y={5}
                   fill={i === classiferIndex ? classiferColors[i] : 'white'}
                   stroke='black'
