@@ -8,7 +8,7 @@ import getLayers from './mapLayers';
 import { MouseEvent, IpdTractData } from '../../types';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { setSelectedTractId, setSelectedTractData } from '../../redux/slices/dataSlice';
+import { setSelectedTractData } from '../../redux/slices/dataSlice';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -35,15 +35,21 @@ function MapboxMap() {
   const dispatch = useAppDispatch()
 
   const [hoverId, _setHoverId] = useState<string>('');
-  const selectedTractId = useAppSelector(state => state.data.selectedTractId)
+  const [clickId, _setClickId] = useState<string>('');
   const sidebarFilters = useAppSelector(state => state.sidebar)
 
-  const selectedTractIdRef = useRef(selectedTractId)
+  const clickIdRef = useRef(clickId)
   const hoverIdRef = useRef(hoverId);
+
 
   const setHoverId = (id: string) => {
     hoverIdRef.current = id;
     _setHoverId(id);
+  };
+
+  const setClickId = (id: string) => {
+    clickIdRef.current = id;
+    _setClickId(id);
   };
 
   const mapContainer = useRef<HTMLDivElement>(null);
@@ -95,7 +101,7 @@ function MapboxMap() {
 
         const ipdData = e.features[0].properties;
 
-        if(!ipdData) return;
+        if (!ipdData) return;
 
         const tooltipHTML = `<p>Municipality: ${ipdData.mun1}</p><p>Census Tract: ${ipdData.namelsad}</p>`;
 
@@ -129,7 +135,7 @@ function MapboxMap() {
       if (!e.features?.length) return;
       const feature = e.features[0];
       const properties = feature.properties as IpdTractData;
-      const tractId : string = '' + feature.id;
+      const tractId: string = '' + feature.id;
 
       // @ts-ignore: Type detected as geometry but oddly cannot see coordinates property 
       const geo = feature.geometry.coordinates[0];
@@ -144,11 +150,29 @@ function MapboxMap() {
       });
 
       // show/hide clicked fill
-      const activeClicked = selectedTractIdRef.current
-      if(activeClicked?.length) mapboxMap.setFilter(activeClicked, ['==', ['id'], ''])
+      const activeClicked = clickIdRef.current
 
-      mapboxMap.setFilter(clickLayer, ['==', ['id'], tractId])
-      dispatch(setSelectedTractId(tractId))
+      if (activeClicked.length) {
+        mapboxMap.setFeatureState(
+          {
+            source: 'ipd',
+            id: activeClicked
+          },
+          { selected: false }
+        );
+      }
+
+      mapboxMap.setFeatureState(
+        {
+          source: 'ipd',
+          id: tractId
+        },
+        { selected: true }
+      );
+
+      console.log(activeClicked)
+      setClickId(tractId)
+      // dispatch(setClickId(tractId))
       dispatch(setSelectedTractData(properties))
     };
 
@@ -170,10 +194,10 @@ function MapboxMap() {
       spinner?.classList.remove('lds-ring-active');
     });
   }, []);
-  
+
   useEffect(() => {
-    if(!map.current) return;
-    if(sidebarFilters.selectedIndicatorPrevious === '') return;
+    if (!map.current) return;
+    if (sidebarFilters.selectedIndicatorPrevious === '') return;
 
     const mapboxMap = map.current;
     mapboxMap.setLayoutProperty(sidebarFilters.selectedIndicatorPrevious, 'visibility', 'none')

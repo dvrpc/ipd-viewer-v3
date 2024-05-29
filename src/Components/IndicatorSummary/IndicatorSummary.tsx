@@ -1,5 +1,6 @@
 import { Box, Paper, styled } from '@mui/material';
 import { Classifier } from '../../types';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 interface Props {
   category: string;
@@ -37,9 +38,12 @@ const classiferIndexMap = {
 
 
 function IndicatorSummary(props: Props) {
+  const [divWidth, setDivWidth] = useState(0)
+  const divRef = useRef(null)
+
   const { category, value, countyAverage, regionalAverage, min, max, classifier } = props;
 
-  const width = 300;
+  const width = divWidth;
   const height = 75;
   const buffer = 50;
   const scaleEdgeLength = 7;
@@ -56,13 +60,30 @@ function IndicatorSummary(props: Props) {
 
   const classiferIndex = classiferIndexMap[classifier]
 
+  useEffect(() => {
+    if (!divRef.current) return
+
+    const getWidth = () => {
+      setDivWidth(divRef.current.offsetWidth);
+    };
+
+    getWidth()
+
+    window.addEventListener("resize", getWidth);
+
+    return () => window.removeEventListener("resize", getWidth);
+  }, [])
+
   return (
     <Item>
+      <div ref={divRef}>
+
+      </div>
       <span>{category}</span>
       <br />
-      <svg width={width} height={height} style={{'transition': 'all 0.5s'}}>
+      <svg width={width} height={height} style={{ 'transition': 'all 0.5s' }}>
         <line x1={buffer} y1={centerY - scaleEdgeLength} x2={buffer} y2={centerY + scaleEdgeLength} stroke='black' strokeWidth={strokeWidth} />
-        <text textAnchor='end' x={buffer -5 } y={centerY}>{`${min}%`}</text>
+        <text textAnchor='end' x={buffer - 5} y={centerY}>{`${min}%`}</text>
         <text textAnchor='end' x={buffer - 5} y={centerY + 12}>Min</text>
 
         <line x1={buffer} y1={centerY} x2={width - buffer} y2={centerY} stroke='black' strokeWidth={strokeWidth} />
@@ -101,11 +122,6 @@ function IndicatorSummary(props: Props) {
         }
 
       </svg>
-      {/* <span style={{ fontSize: 32, fontWeight: 'bold' }}>{`${value
-        }%`}</span>
-      <br />
-      <span>{`County: ${countyAverage}% | Regional: ${regionalAverage
-        }%`}</span> */}
     </Item>
   );
 }
