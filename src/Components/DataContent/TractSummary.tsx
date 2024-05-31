@@ -18,21 +18,30 @@ function TractSummary(props: Props) {
 
     const municipalityList = [tractData.mun1]
     if (tractData.mun2 !== " ") municipalityList.push(tractData.mun2)
-    if (tractData.mun2 !== " ") municipalityList.push(tractData.mun2)
+    if (tractData.mun3 !== " ") municipalityList.push(tractData.mun3)
 
     return (
         <TitleWrapper>
-            <h2>
-                {`Census Tract ID: ${tractData.tractce}`}
-            </h2>
-            <span>
+            <Typography variant="h2">
+                {'Census Tract: '}
+                <a
+                    href={`https://data.census.gov/cedsci/table?g=1400000US${tractData.geoid20}&hidePreview=true&tid=ACSDP5Y2022.DP05&table=DP05`}
+                    target='_blank'
+                    rel='noopener'>
+                    {tractData.name}
+                </a>
+            </Typography>
+            <Typography variant="body1">
                 {`${municipalityList.length > 1 ? 'Municipalities' : 'Municipality'} Containing This Tract`}
-            </span>
-            <br />
-            <span style={{ 'fontWeight': 'bold' }}>
+            </Typography>
+            <Typography variant="body1">
                 {municipalityList.join(", ")}
-            </span>
-        </TitleWrapper>
+            </Typography>
+            <Typography variant="body1">
+                {`Population: ${tractData.tot_pp}`}
+            </Typography>
+        </TitleWrapper >
+
     )
 }
 

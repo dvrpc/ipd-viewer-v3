@@ -1,8 +1,8 @@
 import { Box, Grid } from '@mui/material';
 import { useAppSelector } from '../../redux/hooks';
-import _summaryByIndicator from '../../../public/summaryByIndicator.json';
-import _meansByCounty from '../../../public/meansByCounty.json';
-import _ipdMinMax from "../../../public/ipdMinMax.json";
+import _summaryByIndicator from '../../assets/json/summaryByIndicator.json';
+import _meansByCounty from '../../assets/json/meansByCounty.json';
+import _ipdMinMax from "../../assets/json/ipdMinMax.json";
 import {
   IpdTractData,
   IndicatorPercentages,
@@ -33,7 +33,7 @@ export function DataContent() {
 
 
   return (
-    <Box className="data-content" paddingLeft={2} paddingRight={2}>
+    <Box className="data-content" boxShadow={2} paddingLeft={2} paddingRight={2} zIndex={1}>
       <TractSummary tractData={tractData} />
       <Grid container spacing={2}>
         {indicatorFieldLabels.map(([label, field], index) => (

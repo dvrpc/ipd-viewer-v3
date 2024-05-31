@@ -11,7 +11,7 @@ function App() {
     <Box display="flex" flexDirection="column" height="100vh">
       <Header />
       <Box className="main-content">
-        <Box>
+        <Box boxShadow={2} zIndex={1}>
           <SidebarSelectionContent />
           <Sidebar />
         </Box>

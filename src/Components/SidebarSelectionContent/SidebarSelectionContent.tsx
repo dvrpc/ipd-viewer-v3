@@ -4,7 +4,7 @@ import MuiDrawer from '@mui/material/Drawer';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import IndicatorRadioGroup from './IndicatorRadioGroup';
 import { headerHeight } from '../../consts';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import CloseIcon from '@mui/icons-material/Close';
 import { setSelectedContent } from '../../redux/slices/sidebarSlice';
 
 const drawerWidth = 360;
@@ -53,6 +53,17 @@ const Drawer = styled(MuiDrawer, {
   })
 }));
 
+const SidebarSelectionHeader = styled(Box)({
+  display: 'flex',
+  height: 39,
+  right: 0,
+  borderBottom: '1px solid rgba(0, 0, 0, 0.12)',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  padding: 8
+});
+
+
 function SidebarSelectionContent() {
   const dispatch = useAppDispatch();
 
@@ -75,15 +86,17 @@ function SidebarSelectionContent() {
       PaperProps={{
         style: {
           borderLeft: open ? '1px solid rgba(0, 0, 0, 0.12)' : 0,
-          borderRight: 0
+          borderRight: 0,
+          boxShadow: '0px 3px 3px -2px rgba(0,0,0,0.2),0px 3px 4px 0px rgba(0,0,0,0.14),0px 1px 8px 0px rgba(0,0,0,0.12)'
         }
       }}
     >
-      <Box display='flex' height={40}>
+      <SidebarSelectionHeader>
+        <Typography variant='h2'>Select an Indicator</Typography>
         <IconButton onClick={handleClose}>
-          <ArrowBackIcon />
+          <CloseIcon />
         </IconButton>
-      </Box>
+      </SidebarSelectionHeader>
       {selectionContent}
 
     </Drawer>

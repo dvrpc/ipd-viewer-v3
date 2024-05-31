@@ -131,11 +131,14 @@ function MapboxMap() {
       setHoverId('');
     };
 
-    const clickFill = (e: MouseEvent, clickLayer: string) => {
+    const clickFill = (e: MouseEvent) => {
+      console.log(e.features)
+
       if (!e.features?.length) return;
       const feature = e.features[0];
       const properties = feature.properties as IpdTractData;
       const tractId: string = '' + feature.id;
+
 
       // @ts-ignore: Type detected as geometry but oddly cannot see coordinates property 
       const geo = feature.geometry.coordinates[0];
@@ -186,7 +189,7 @@ function MapboxMap() {
 
       mapboxMap.on('mousemove', 'ipd-fill', (e) => hoverGeoFill(e));
       mapboxMap.on('mouseleave', 'ipd-fill', () => leaveGeoFill());
-      mapboxMap.on('click', 'ipd-fill', (e) => clickFill(e, 'ipd-click'));
+      mapboxMap.on('click', 'ipd-fill', (e) => clickFill(e));
     });
 
     mapboxMap.on('idle', () => {

@@ -5,10 +5,11 @@ import {
   styled
 } from '@mui/material';
 import MuiDrawer from '@mui/material/Drawer';
-
-import { useState } from 'react';
+import TuneIcon from '@mui/icons-material/Tune';
+import LayersIcon from '@mui/icons-material/Layers';
+import InfoIcon from '@mui/icons-material/Info';
+import { ReactNode, useEffect, useState } from 'react';
 import SidebarItem from './SidebarItem';
-import { SidebarOptions } from '../../types';
 import { useAppSelector } from '../../redux/hooks';
 
 const drawerWidth = 240;
@@ -54,6 +55,10 @@ const Drawer = styled(MuiDrawer, {
   })
 }));
 
+interface Items {
+  [key: string]: ReactNode;
+};
+
 function Sidebar() {
   const sidebarSelection = useAppSelector(state => state.sidebar.selectedContent)
   const [open, setOpen] = useState(false);
@@ -70,12 +75,21 @@ function Sidebar() {
     }
   };
 
-  const items : SidebarOptions[] = ['Filters', 'Layers']
+  useEffect(() => {
+    if (sidebarSelection === '') {
+      setOpen(false)
+    }
+  }, [sidebarSelection])
 
+  const items: Items = {
+    'Filters': <TuneIcon />,
+    'Layers': <LayersIcon />,
+    'Info': <InfoIcon />
+  }
 
   return (
     <Drawer
-      
+
       className="sidebar"
       variant="permanent"
       open={open}
@@ -88,11 +102,12 @@ function Sidebar() {
       }}
     >
       <List>
-        {items.map((text, index) => (
+        {Object.entries(items).map(([text, icon], index) => (
           <SidebarItem
             drawerOpen={open}
             text={text}
             index={index}
+            icon={icon}
           />
         ))}
       </List>

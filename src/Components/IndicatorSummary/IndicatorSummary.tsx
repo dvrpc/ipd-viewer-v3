@@ -1,4 +1,4 @@
-import { Box, Paper, styled } from '@mui/material';
+import { Box, Paper, Typography, styled } from '@mui/material';
 import { Classifier } from '../../types';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
@@ -79,8 +79,7 @@ function IndicatorSummary(props: Props) {
       <div ref={divRef}>
 
       </div>
-      <span>{category}</span>
-      <br />
+      <Typography variant='h3'>{category}</Typography>
       <svg width={width} height={height} style={{ 'transition': 'all 0.5s' }}>
         <line x1={buffer} y1={centerY - scaleEdgeLength} x2={buffer} y2={centerY + scaleEdgeLength} stroke='black' strokeWidth={strokeWidth} />
         <text textAnchor='end' x={buffer - 5} y={centerY}>{`${min}%`}</text>

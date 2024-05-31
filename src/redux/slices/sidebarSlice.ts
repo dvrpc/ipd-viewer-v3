@@ -2,15 +2,15 @@ import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { IndicatorIds, SidebarOptions } from '../../types';
 
 interface SidebarState {
-  selectedContent: SidebarOptions;
+  selectedContent: string;
   selectedIndicator: IndicatorIds;
   selectedIndicatorPrevious: IndicatorIds;
 }
 
 const initialState: SidebarState = {
-    selectedContent: '',
-    selectedIndicator: 'ipd_default',
-    selectedIndicatorPrevious: ''
+  selectedContent: '',
+  selectedIndicator: 'ipd_default',
+  selectedIndicatorPrevious: ''
 
 };
 
@@ -18,7 +18,7 @@ export const sidebarSlice = createSlice({
   name: 'sidebar',
   initialState,
   reducers: {
-    setSelectedContent: (state, action: PayloadAction<SidebarOptions>) => {
+    setSelectedContent: (state, action: PayloadAction<string>) => {
       return {
         ...state,
         selectedContent: action.payload
