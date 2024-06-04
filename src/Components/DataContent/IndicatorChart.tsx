@@ -37,7 +37,7 @@ const classiferIndexMap = {
 }
 
 
-function IndicatorSummary(props: Props) {
+function IndicatorChart(props: Props) {
   const [divWidth, setDivWidth] = useState(0)
   const divRef = useRef(null)
 
@@ -125,4 +125,4 @@ function IndicatorSummary(props: Props) {
   );
 }
 
-export default IndicatorSummary;
+export default IndicatorChart;

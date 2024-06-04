@@ -1,9 +1,4 @@
-import {
-  CSSObject,
-  List,
-  Theme,
-  styled
-} from '@mui/material';
+import { CSSObject, List, Theme, styled } from '@mui/material';
 import MuiDrawer from '@mui/material/Drawer';
 import TuneIcon from '@mui/icons-material/Tune';
 import LayersIcon from '@mui/icons-material/Layers';
@@ -11,6 +6,7 @@ import InfoIcon from '@mui/icons-material/Info';
 import { ReactNode, useEffect, useState } from 'react';
 import SidebarItem from './SidebarItem';
 import { useAppSelector } from '../../redux/hooks';
+import { SidebarOptions } from '../../types';
 
 const drawerWidth = 240;
 
@@ -55,12 +51,20 @@ const Drawer = styled(MuiDrawer, {
   })
 }));
 
-interface Items {
-  [key: string]: ReactNode;
+type Items = {
+  [key in SidebarOptions]: JSX.Element;
+};
+
+const items: Items = {
+  Filters: <TuneIcon />,
+  'Map Options': <LayersIcon />,
+  '': <></>
 };
 
 function Sidebar() {
-  const sidebarSelection = useAppSelector(state => state.sidebar.selectedContent)
+  const sidebarSelection = useAppSelector(
+    (state) => state.sidebar.selectedContent
+  );
   const [open, setOpen] = useState(false);
 
   const handleMouseOver = () => {
@@ -77,19 +81,12 @@ function Sidebar() {
 
   useEffect(() => {
     if (sidebarSelection === '') {
-      setOpen(false)
+      setOpen(false);
     }
-  }, [sidebarSelection])
-
-  const items: Items = {
-    'Filters': <TuneIcon />,
-    'Layers': <LayersIcon />,
-    'Info': <InfoIcon />
-  }
+  }, [sidebarSelection]);
 
   return (
     <Drawer
-
       className="sidebar"
       variant="permanent"
       open={open}
@@ -97,19 +94,22 @@ function Sidebar() {
       onMouseLeave={handleMouseLeave}
       PaperProps={{
         style: {
-          position: "relative"
+          position: 'relative'
         }
       }}
     >
       <List>
-        {Object.entries(items).map(([text, icon], index) => (
-          <SidebarItem
-            drawerOpen={open}
-            text={text}
-            index={index}
-            icon={icon}
-          />
-        ))}
+        {Object.entries(items).map(([text, icon], index) => {
+          if (text === '') return <></>;
+          return (
+            <SidebarItem
+              drawerOpen={open}
+              text={text as SidebarOptions}
+              index={index}
+              icon={icon}
+            />
+          );
+        })}
       </List>
     </Drawer>
   );

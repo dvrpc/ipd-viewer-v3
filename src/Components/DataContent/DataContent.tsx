@@ -12,9 +12,10 @@ import {
   Classifier
 } from '../../types';
 
-import IndicatorSummary from '../IndicatorSummary/IndicatorSummary';
-import { indicatorFieldLabelMapping } from './consts';
+import IndicatorChart from './IndicatorChart';
+import { indicatorFieldLabelMapping } from '../../consts';
 import TractSummary from './TractSummary';
+import TractIndicatorTable from './TractIndicatorTable';
 
 const ipdMinMax: IpdMinMax = _ipdMinMax
 const summaryByIndicator: SummaryByIndicator = _summaryByIndicator;
@@ -35,10 +36,10 @@ export function DataContent() {
   return (
     <Box className="data-content" boxShadow={2} paddingLeft={2} paddingRight={2} zIndex={1}>
       <TractSummary tractData={tractData} />
-      <Grid container spacing={2}>
+      {/* <Grid container spacing={2}>
         {indicatorFieldLabels.map(([label, field], index) => (
           <Grid item xs={isLastAndOddElement(index) ? 12 : 6}>
-            <IndicatorSummary
+            <IndicatorChart
               category={label}
               value={parseFloat('' + tractData[field as keyof IpdTractData])}
               countyAverage={
@@ -59,7 +60,10 @@ export function DataContent() {
             />
           </Grid>
         ))}
-      </Grid>
+      </Grid> */}
+      <TractIndicatorTable
+        tractData={tractData}
+      />
     </Box>
   );
 }

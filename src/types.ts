@@ -6,10 +6,10 @@ import {
     AnySourceData
 } from 'mapbox-gl';
 
-export type SidebarOptions = '' | 'Filters' | 'Layers';
+export type SidebarOptions = '' | 'Filters' | 'Map Options';
 export type IndicatorLabels = 'Indicators of Potential Disadvantage' | 'Youth' | 'Older Adults' | 'Female' | 'Racial Minority' | 'Ethnic Minority' | 'Foreign-Born' | 'Limited English Proficiency (LEP)' | 'Disabled' | 'Low Income'
 export type IndicatorIds = '' | 'ipd_default' | 'youth' | 'older_adults' | 'female' | 'racial_minority' | 'ethnic_minority' | 'foreign_born' | 'lep' | 'disabled' | 'low_income'
-
+export type MapOptions = 'Census Tracts' | 'Municipalities' | 'Counties'
 
 export interface SourceMap {
     [key: string]: AnySourceData;

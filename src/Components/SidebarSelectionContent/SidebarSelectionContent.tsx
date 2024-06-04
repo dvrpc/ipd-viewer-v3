@@ -3,9 +3,10 @@ import MuiDrawer from '@mui/material/Drawer';
 
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import IndicatorRadioGroup from './IndicatorRadioGroup';
-import { headerHeight } from '../../consts';
+import { HEADER_HEIGHT } from '../../consts';
 import CloseIcon from '@mui/icons-material/Close';
 import { setSelectedContent } from '../../redux/slices/sidebarSlice';
+import MapOptionRadioGroup from './MapOptionRadioGroup';
 
 const drawerWidth = 360;
 
@@ -16,7 +17,7 @@ const openedMixin = (theme: Theme): CSSObject => ({
     duration: theme.transitions.duration.enteringScreen
   }),
   left: `calc(${theme.spacing(8)} + 1px)`,
-  top: headerHeight,
+  top: HEADER_HEIGHT,
   overflowX: 'hidden'
 });
 
@@ -28,7 +29,7 @@ const closedMixin = (theme: Theme): CSSObject => ({
 
   overflowX: 'hidden',
   left: `calc(${theme.spacing(8)} + 1px)`,
-  top: headerHeight,
+  top: HEADER_HEIGHT,
   width: 0
 });
 
@@ -37,7 +38,7 @@ const Drawer = styled(MuiDrawer, {
 })(({ theme, open }) => ({
   width: drawerWidth,
   position: 'absolute',
-  height: `calc(100vh - ${headerHeight}px)`,
+  height: `calc(100vh - ${HEADER_HEIGHT}px)`,
   zIndex: 1000,
   flexShrink: 0,
   whiteSpace: 'nowrap',
@@ -63,6 +64,17 @@ const SidebarSelectionHeader = styled(Box)({
   padding: 8
 });
 
+const selectionContentMap = {
+  'Filters': <IndicatorRadioGroup/>,
+  'Map Options': <MapOptionRadioGroup/>,
+  '': <></>
+}
+
+const selectionContentTitleMap = {
+  'Filters': 'Select an Indicator',
+  'Map Options': 'Choose a Selection Type',
+  '': ''
+}
 
 function SidebarSelectionContent() {
   const dispatch = useAppDispatch();
@@ -72,7 +84,7 @@ function SidebarSelectionContent() {
   );
   const open = sidebarSelection !== '';
 
-  const selectionContent = 'Filters' ? <IndicatorRadioGroup /> : <></>
+  const selectionContent = selectionContentMap[sidebarSelection]
 
   const handleClose = () => {
     dispatch(setSelectedContent(''))
@@ -92,7 +104,7 @@ function SidebarSelectionContent() {
       }}
     >
       <SidebarSelectionHeader>
-        <Typography variant='h2'>Select an Indicator</Typography>
+        <Typography variant='h2'>{selectionContentTitleMap[sidebarSelection]}</Typography>
         <IconButton onClick={handleClose}>
           <CloseIcon />
         </IconButton>

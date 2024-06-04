@@ -9,6 +9,8 @@ import { MouseEvent, IpdTractData } from '../../types';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { setSelectedTractData } from '../../redux/slices/dataSlice';
+import { mapOptionLayerMap } from '../../consts';
+import { getMunicipalityTractData } from './utils';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -73,16 +75,20 @@ function MapboxMap() {
 
     const mapboxMap = map.current;
 
-    const hoverGeoFill = (e: MouseEvent) => {
+    const hoverGeoFill = (e: MouseEvent, layer: string) => {
       if (!e.features) return;
 
       mapboxMap.getCanvas().style.cursor = 'pointer';
 
       if (e.features.length > 0) {
+
+        const isDefaultLayer = layer === 'ipd-fill'
+
         if (hoverIdRef.current) {
           mapboxMap.setFeatureState(
             {
-              source: 'ipd',
+              source: isDefaultLayer ? 'ipd' : 'boundaries',
+              ...(!isDefaultLayer && {sourceLayer: layer}),
               id: hoverIdRef.current
             },
             { hover: false }
@@ -93,7 +99,8 @@ function MapboxMap() {
 
         mapboxMap.setFeatureState(
           {
-            source: 'ipd',
+            source: isDefaultLayer ? 'ipd' : 'boundaries',
+            ...(!isDefaultLayer && {sourceLayer: layer}),
             id: hoverIdRef.current
           },
           { hover: true }
@@ -111,17 +118,19 @@ function MapboxMap() {
 
     // When the mouse leaves the state-fill layer, update the feature state of the
     // previously hovered feature.
-    const leaveGeoFill = () => {
+    const leaveGeoFill = (layer: string) => {
       if (!map) return;
 
       mapboxMap.getCanvas().style.cursor = '';
       popup.remove()
 
       if (hoverIdRef.current.length) {
+        const isDefaultLayer = layer === 'ipd-fill'
+
         mapboxMap.setFeatureState(
           {
-            source: 'ipd',
-            // sourceLayer: fillLayer,
+            source: isDefaultLayer ? 'ipd' : 'boundaries',
+            ...(!isDefaultLayer && {sourceLayer: layer}),
             id: hoverIdRef.current
           },
           { hover: false }
@@ -131,14 +140,12 @@ function MapboxMap() {
       setHoverId('');
     };
 
-    const clickFill = (e: MouseEvent) => {
-      console.log(e.features)
-
+    const clickFill = (e: MouseEvent, layer: string) => {
       if (!e.features?.length) return;
+      const isDefaultLayer = layer === 'ipd-fill'
       const feature = e.features[0];
       const properties = feature.properties as IpdTractData;
       const tractId: string = '' + feature.id;
-
 
       // @ts-ignore: Type detected as geometry but oddly cannot see coordinates property 
       const geo = feature.geometry.coordinates[0];
@@ -173,23 +180,35 @@ function MapboxMap() {
         { selected: true }
       );
 
-      console.log(activeClicked)
       setClickId(tractId)
-      // dispatch(setClickId(tractId))
-      dispatch(setSelectedTractData(properties))
+      if(isDefaultLayer) {
+        dispatch(setSelectedTractData(properties))
+      } else {
+        getMunicipalityTractData(properties.geoid)
+        // const tracts = mapboxMap.querySourceFeatures('ipd', {
+        //   filter: ["==", "co_name", properties.name],
+        // })
+        // console.log(tracts.map(tract => tract.properties.geoid20))
+      }
     };
 
     mapboxMap.on('load', () => {
       mapboxMap.addControl(geocoder, 'top-right');
       mapboxMap.addControl(new NavigationControl())
-      mapboxMap.addControl(new CustomNavigationControl());
+      // mapboxMap.addControl(new CustomNavigationControl());
 
       for (const source in sources) mapboxMap.addSource(source, sources[source]);
       for (const layer in layers) mapboxMap.addLayer(layers[layer], 'road-label');
 
-      mapboxMap.on('mousemove', 'ipd-fill', (e) => hoverGeoFill(e));
-      mapboxMap.on('mouseleave', 'ipd-fill', () => leaveGeoFill());
-      mapboxMap.on('click', 'ipd-fill', (e) => clickFill(e));
+      mapboxMap.on('mousemove', 'ipd-fill', (e) => hoverGeoFill(e, 'ipd-fill'));
+      mapboxMap.on('mouseleave', 'ipd-fill', () => leaveGeoFill('ipd-fill'));
+      mapboxMap.on('mousemove', 'municipality-fill', (e) => hoverGeoFill(e, 'municipalities'));
+      mapboxMap.on('mouseleave', 'municipality-fill', () => leaveGeoFill('municipalities'));
+      mapboxMap.on('mousemove', 'county-fill', (e) => hoverGeoFill(e, 'county'));
+      mapboxMap.on('mouseleave', 'county-fill', () => leaveGeoFill('county'));
+      mapboxMap.on('click', 'ipd-fill', (e) => clickFill(e, 'ipd-fill'));
+      mapboxMap.on('click', 'municipality-fill', (e) => clickFill(e, 'municipalities'));
+      mapboxMap.on('click', 'county-fill', (e) => clickFill(e, 'county'));
     });
 
     mapboxMap.on('idle', () => {
@@ -206,6 +225,17 @@ function MapboxMap() {
     mapboxMap.setLayoutProperty(sidebarFilters.selectedIndicatorPrevious, 'visibility', 'none')
     mapboxMap.setLayoutProperty(sidebarFilters.selectedIndicator, 'visibility', 'visible')
   }, [sidebarFilters.selectedIndicator])
+
+  useEffect(() => {
+    if (!map.current) return;
+    if (sidebarFilters.selectedMapOptionPrevious === '') return;
+
+    const mapboxMap = map.current;
+    mapboxMap.setLayoutProperty(mapOptionLayerMap[sidebarFilters.selectedMapOptionPrevious], 'visibility', 'none')
+    mapboxMap.setLayoutProperty(mapOptionLayerMap[sidebarFilters.selectedMapOption], 'visibility', 'visible')
+    mapboxMap.setLayoutProperty(mapOptionLayerMap[sidebarFilters.selectedMapOptionPrevious].split('-')[0] + '-click', 'visibility', 'none')
+    mapboxMap.setLayoutProperty(mapOptionLayerMap[sidebarFilters.selectedMapOption].split('-')[0] + '-click', 'visibility', 'visible')
+  }, [sidebarFilters.selectedMapOption])
 
   return <Box ref={mapContainer} flex={1} />;
 }

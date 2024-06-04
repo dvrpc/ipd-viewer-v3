@@ -8,10 +8,14 @@ const theme = createTheme({
         },
         h2: {
             fontSize: "22px",
-            fontWeight: 700
+            fontWeight: 700,
+            color: '#434343',
+
         },
         h3: {
-            fontSize: "16px",
+            fontSize: "18px",
+            color: '#434343',
+
         }
     },
     palette: {

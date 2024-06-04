@@ -11,10 +11,11 @@ import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { ReactNode, useState } from 'react';
 import { setSelectedContent } from '../../redux/slices/sidebarSlice';
 import { useAppDispatch } from '../../redux/hooks';
+import { SidebarOptions } from '../../types';
 
 interface Props {
   drawerOpen: boolean;
-  text: string;
+  text: SidebarOptions;
   index: number;
   icon: ReactNode;
 }

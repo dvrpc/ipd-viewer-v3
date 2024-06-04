@@ -120,7 +120,7 @@ function getLayers(): LayerMap {
         layers[field] = getIpdClassLayer(id, field);
     });
 
-    layers['ipd_fill'] = {
+    layers['ipd-fill'] = {
         id: 'ipd-fill',
         type: 'fill',
         source: 'ipd',
@@ -172,6 +172,122 @@ function getLayers(): LayerMap {
             ]
         },
         // filter: ['==', 'geoid', '']
+    }
+    layers['municipality-fill'] = {
+        id: 'municipality-fill',
+        type: 'fill',
+        source: 'boundaries',
+        "source-layer": 'municipalities',
+        paint: {
+            'fill-color': [
+                'case',
+                ['boolean', ['feature-state', 'hover'], false],
+                '#e2eb32',
+                '#FFFFFF'
+            ],
+            'fill-opacity': [
+                'case',
+                ['boolean', ['feature-state', 'hover'], false],
+                0.8,
+                0.0
+            ],
+            'fill-outline-color': [
+                'case',
+                ['boolean', ['feature-state', 'hover'], false],
+                '#FF0000',
+                '#FFFFFF'
+            ]
+        },
+        layout: {
+            visibility: 'none'
+        }
+    },
+    layers['municipality-click'] = {
+        id: 'municipality-click',
+        type: 'fill',
+        source: 'boundaries',
+        "source-layer": 'municipalities',
+        paint: {
+            'fill-color': [
+                'case',
+                ['boolean', ['feature-state', 'selected'], false],
+                '#e2eb32',
+                '#FFFFFF'
+            ],
+            'fill-opacity': [
+                'case',
+                ['boolean', ['feature-state', 'selected'], false],
+                0.8,
+                0.0
+            ],
+            'fill-outline-color': [
+                'case',
+                ['boolean', ['feature-state', 'selected'], false],
+                '#FF0000',
+                '#FFFFFF'
+            ]
+        },
+        layout: {
+            visibility: 'none'
+        }
+    },
+    layers['county-fill'] = {
+        id: 'county-fill',
+        type: 'fill',
+        source: 'boundaries',
+        "source-layer": 'county',
+        paint: {
+            'fill-color': [
+                'case',
+                ['boolean', ['feature-state', 'hover'], false],
+                '#e2eb32',
+                '#FFFFFF'
+            ],
+            'fill-opacity': [
+                'case',
+                ['boolean', ['feature-state', 'hover'], false],
+                0.8,
+                0.0
+            ],
+            'fill-outline-color': [
+                'case',
+                ['boolean', ['feature-state', 'hover'], false],
+                '#FF0000',
+                '#FFFFFF'
+            ]
+        },
+        layout: {
+            visibility: 'none'
+        }
+    },
+    layers['county-click'] = {
+        id: 'county-click',
+        type: 'fill',
+        source: 'boundaries',
+        "source-layer": 'county',
+        paint: {
+            'fill-color': [
+                'case',
+                ['boolean', ['feature-state', 'selected'], false],
+                '#e2eb32',
+                '#FFFFFF'
+            ],
+            'fill-opacity': [
+                'case',
+                ['boolean', ['feature-state', 'selected'], false],
+                0.8,
+                0.0
+            ],
+            'fill-outline-color': [
+                'case',
+                ['boolean', ['feature-state', 'selected'], false],
+                '#FF0000',
+                '#FFFFFF'
+            ]
+        },
+        layout: {
+            visibility: 'none'
+        }
     }
 
 

@@ -17,8 +17,8 @@ function TractSummary(props: Props) {
 
 
     const municipalityList = [tractData.mun1]
-    if (tractData.mun2 !== " ") municipalityList.push(tractData.mun2)
-    if (tractData.mun3 !== " ") municipalityList.push(tractData.mun3)
+    if (tractData.mun2) municipalityList.push(tractData.mun2)
+    if (tractData.mun3) municipalityList.push(tractData.mun3)
 
     return (
         <TitleWrapper>

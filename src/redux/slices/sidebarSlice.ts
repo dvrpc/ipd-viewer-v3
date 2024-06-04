@@ -1,16 +1,20 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
-import { IndicatorIds, SidebarOptions } from '../../types';
+import { IndicatorIds, MapOptions, SidebarOptions } from '../../types';
 
 interface SidebarState {
-  selectedContent: string;
+  selectedContent: SidebarOptions;
   selectedIndicator: IndicatorIds;
   selectedIndicatorPrevious: IndicatorIds;
+  selectedMapOption: MapOptions,
+  selectedMapOptionPrevious: MapOptions | ''
 }
 
 const initialState: SidebarState = {
   selectedContent: '',
   selectedIndicator: 'ipd_default',
-  selectedIndicatorPrevious: ''
+  selectedIndicatorPrevious: '',
+  selectedMapOption: 'Census Tracts',
+  selectedMapOptionPrevious: ''
 
 };
 
@@ -18,7 +22,7 @@ export const sidebarSlice = createSlice({
   name: 'sidebar',
   initialState,
   reducers: {
-    setSelectedContent: (state, action: PayloadAction<string>) => {
+    setSelectedContent: (state, action: PayloadAction<SidebarOptions>) => {
       return {
         ...state,
         selectedContent: action.payload
@@ -31,10 +35,17 @@ export const sidebarSlice = createSlice({
         selectedIndicator: action.payload
       };
     },
+    setSelectedMapOption: (state, action: PayloadAction<MapOptions>) => {
+      return {
+        ...state,
+        selectedMapOptionPrevious: state.selectedMapOption,
+        selectedMapOption: action.payload
+      };
+    },
   }
 });
 
 // Action creators are generated for each case reducer function
-export const { setSelectedContent, setSelectedIndicator } = sidebarSlice.actions;
+export const { setSelectedContent, setSelectedIndicator, setSelectedMapOption } = sidebarSlice.actions;
 
 export default sidebarSlice.reducer;
