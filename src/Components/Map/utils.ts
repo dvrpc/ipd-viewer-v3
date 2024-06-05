@@ -36,40 +36,40 @@ export function getDvrpcExtentButton(map: Map) {
   return button;
 }
 
-async function getIpdTractDataFromWhereClause(clause : string) {
-    const tracts : IpdTractData[] = [];
-    const queryUrl = `https://arcgis.dvrpc.org/portal/rest/services/Demographics/ipd_2022/FeatureServer/0/query?where=${clause}&returnGeometry=false&outFields=*&SR=4236&geometryPrecision=9&f=json`;
-  
-    try {
-      const res = await fetch(queryUrl, {
-        method: 'GET'
-      });
-  
-      const data = await res.json()
-  
-      if (res.ok) {
-        console.log('Promise resolved and HTTP status is successful');
-        data.features.forEach((feature: { attributes: IpdTractData; }) => {
-          tracts.push(feature.attributes)
-        })
-        console.log(data)
-      } else {
-        if (res.status === 404) throw new Error('404, Not found');
-        if (res.status === 500) throw new Error('500, internal server error');
-        // For any other server error
-        throw new Error(res.statusText);
-      }
-    } catch (err) {
-      console.error('Fetch', err);
+async function getIpdTractDataFromWhereClause(clause: string) {
+  const tracts: IpdTractData[] = [];
+  const queryUrl = `https://arcgis.dvrpc.org/portal/rest/services/Demographics/ipd_2022/FeatureServer/0/query?where=${clause}&returnGeometry=false&outFields=*&SR=4236&geometryPrecision=9&f=json`;
+
+  try {
+    const res = await fetch(queryUrl, {
+      method: 'GET'
+    });
+
+    const data = await res.json()
+
+    if (res.ok) {
+      console.log('Promise resolved and HTTP status is successful');
+      data.features.forEach((feature: { attributes: IpdTractData; }) => {
+        tracts.push(feature.attributes)
+      })
+      console.log(data)
+    } else {
+      if (res.status === 404) throw new Error('404, Not found');
+      if (res.status === 500) throw new Error('500, internal server error');
+      // For any other server error
+      throw new Error(res.statusText);
     }
-    console.log(tracts)
-  
-    return tracts;
+  } catch (err) {
+    console.error('Fetch', err);
+  }
+  console.log(tracts)
+
+  return tracts;
 }
 
 export async function getMunicipalityTractData(mcd_geoid: string) {
-    const clause = `'${mcd_geoid}'+in+(mcdgeo1%2C+mcdgeo2%2C+mcdgeo3)`
-    return getIpdTractDataFromWhereClause(clause)
+  const clause = `'${mcd_geoid}'+in+(mcdgeo1%2C+mcdgeo2%2C+mcdgeo3)`
+  return getIpdTractDataFromWhereClause(clause)
 }
 
 // export async function getCountyTractData(county)

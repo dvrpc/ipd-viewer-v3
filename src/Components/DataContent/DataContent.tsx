@@ -1,4 +1,4 @@
-import { Box, Grid } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
 import { useAppSelector } from '../../redux/hooks';
 import _summaryByIndicator from '../../assets/json/summaryByIndicator.json';
 import _meansByCounty from '../../assets/json/meansByCounty.json';
@@ -26,44 +26,60 @@ export function DataContent() {
 
   if (!Object.keys(tractData).length) return <></>;
 
-  const countyId = tractData.statefp + tractData.countyfp;
+  const countyId = tractData[0].statefp + tractData[0].countyfp;
   const indicatorFieldLabels = Object.entries(indicatorFieldLabelMapping);
   function isLastAndOddElement(index: number) {
     return index == indicatorFieldLabels.length - 1 && index % 2 == 0; //even number is odd in this case
   }
 
+  console.log(tractData.length)
 
   return (
     <Box className="data-content" boxShadow={2} paddingLeft={2} paddingRight={2} zIndex={1}>
-      <TractSummary tractData={tractData} />
-      {/* <Grid container spacing={2}>
-        {indicatorFieldLabels.map(([label, field], index) => (
-          <Grid item xs={isLastAndOddElement(index) ? 12 : 6}>
-            <IndicatorChart
-              category={label}
-              value={parseFloat('' + tractData[field as keyof IpdTractData])}
-              countyAverage={
-                meansByCounty[countyId][field as keyof IndicatorPercentages]
-              }
-              regionalAverage={
-                summaryByIndicator['mean'][field as keyof IndicatorPercentages]
-              }
-              min={
-                ipdMinMax[field].min
-              }
-              max={
-                ipdMinMax[field].max
-              }
-              classifier={
-                '' + tractData[field.split('_')[0] + '_class' as keyof IpdTractData] as Classifier
-              }
-            />
+      {tractData.length === 1 ?
+        <>
+          <TractSummary tractData={tractData[0]} />
+          <Grid container spacing={2}>
+            {indicatorFieldLabels.map(([label, field], index) => (
+              <Grid item xs={isLastAndOddElement(index) ? 12 : 6}>
+                <IndicatorChart
+                  category={label}
+                  value={parseFloat('' + tractData[0][field as keyof IpdTractData])}
+                  countyAverage={
+                    meansByCounty[countyId][field as keyof IndicatorPercentages]
+                  }
+                  regionalAverage={
+                    summaryByIndicator['mean'][field as keyof IndicatorPercentages]
+                  }
+                  min={
+                    ipdMinMax[field].min
+                  }
+                  max={
+                    ipdMinMax[field].max
+                  }
+                  classifier={
+                    '' + tractData[0][field.split('_')[0] + '_class' as keyof IpdTractData] as Classifier
+                  }
+                />
+              </Grid>
+            ))}
           </Grid>
-        ))}
-      </Grid> */}
-      <TractIndicatorTable
-        tractData={tractData}
-      />
+        </>
+        :
+
+        tractData.map(tract => {
+          return (
+            <Box marginTop={2}>
+              <Typography variant='h3'>{`Census Tract: ${tract.name}`}</Typography>
+              <TractIndicatorTable
+                tractData={tract}
+              />
+            </Box>
+
+          )
+        })
+
+      }
     </Box>
   );
 }

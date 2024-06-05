@@ -2,18 +2,18 @@ import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { IpdTractData } from '../../types';
 
 interface DataState {
-  selectedTractData: IpdTractData;
+  selectedTractData: IpdTractData[];
 }
 
 const initialState: DataState = {
-  selectedTractData: {} as IpdTractData
+  selectedTractData: [] as IpdTractData[]
 };
 
 export const dataSlice = createSlice({
   name: 'data',
   initialState,
   reducers: {
-    setSelectedTractData: (state, action: PayloadAction<IpdTractData>) => {
+    setSelectedTractData: (state, action: PayloadAction<IpdTractData[]>) => {
       return {
         ...state,
         selectedTractData: action.payload

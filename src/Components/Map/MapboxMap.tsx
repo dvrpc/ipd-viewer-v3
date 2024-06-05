@@ -88,7 +88,7 @@ function MapboxMap() {
           mapboxMap.setFeatureState(
             {
               source: isDefaultLayer ? 'ipd' : 'boundaries',
-              ...(!isDefaultLayer && {sourceLayer: layer}),
+              ...(!isDefaultLayer && { sourceLayer: layer }),
               id: hoverIdRef.current
             },
             { hover: false }
@@ -100,7 +100,7 @@ function MapboxMap() {
         mapboxMap.setFeatureState(
           {
             source: isDefaultLayer ? 'ipd' : 'boundaries',
-            ...(!isDefaultLayer && {sourceLayer: layer}),
+            ...(!isDefaultLayer && { sourceLayer: layer }),
             id: hoverIdRef.current
           },
           { hover: true }
@@ -130,7 +130,7 @@ function MapboxMap() {
         mapboxMap.setFeatureState(
           {
             source: isDefaultLayer ? 'ipd' : 'boundaries',
-            ...(!isDefaultLayer && {sourceLayer: layer}),
+            ...(!isDefaultLayer && { sourceLayer: layer }),
             id: hoverIdRef.current
           },
           { hover: false }
@@ -140,6 +140,23 @@ function MapboxMap() {
       setHoverId('');
     };
 
+
+    const populateTractsFromMunicipalitySelection = async (geoid: string) => {
+      const tracts: IpdTractData[] = await getMunicipalityTractData(geoid)
+      dispatch(setSelectedTractData(tracts))
+    }
+
+    const centerMap = (coordinates: any) => {
+      const geoMid = Math.floor(coordinates.length / 2);
+      const a = coordinates[0];
+      const b = coordinates[geoMid];
+
+      mapboxMap.fitBounds([a, b], {
+        padding: { top: 0, bottom: 30, left: 0, right: 0 },
+        maxZoom: 10
+      });
+    }
+
     const clickFill = (e: MouseEvent, layer: string) => {
       if (!e.features?.length) return;
       const isDefaultLayer = layer === 'ipd-fill'
@@ -148,16 +165,7 @@ function MapboxMap() {
       const tractId: string = '' + feature.id;
 
       // @ts-ignore: Type detected as geometry but oddly cannot see coordinates property 
-      const geo = feature.geometry.coordinates[0];
-
-      const geoMid = Math.floor(geo.length / 2);
-      const a = geo[0];
-      const b = geo[geoMid];
-
-      mapboxMap.fitBounds([a, b], {
-        padding: { top: 0, bottom: 30, left: 0, right: 0 },
-        maxZoom: 10
-      });
+      centerMap(feature.geometry.coordinates[0]);
 
       // show/hide clicked fill
       const activeClicked = clickIdRef.current
@@ -181,14 +189,10 @@ function MapboxMap() {
       );
 
       setClickId(tractId)
-      if(isDefaultLayer) {
-        dispatch(setSelectedTractData(properties))
+      if (isDefaultLayer) {
+        dispatch(setSelectedTractData([properties]))
       } else {
-        getMunicipalityTractData(properties.geoid)
-        // const tracts = mapboxMap.querySourceFeatures('ipd', {
-        //   filter: ["==", "co_name", properties.name],
-        // })
-        // console.log(tracts.map(tract => tract.properties.geoid20))
+        populateTractsFromMunicipalitySelection(properties.geoid)
       }
     };
 
