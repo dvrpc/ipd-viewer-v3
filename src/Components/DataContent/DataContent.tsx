@@ -70,7 +70,10 @@ export function DataContent() {
         tractData.map(tract => {
           return (
             <Box marginTop={2}>
-              <Typography variant='h3'>{`Census Tract: ${tract.name}`}</Typography>
+              <Box paddingX={1} display='flex' justifyContent='space-between'>
+                <Typography variant='h3'>{`Census Tract: ${tract.name}`}</Typography>
+                <Typography variant='body1'>{`Population: ${tract.tot_pp}`}</Typography>
+              </Box>
               <TractIndicatorTable
                 tractData={tract}
               />
