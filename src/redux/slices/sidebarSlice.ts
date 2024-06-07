@@ -6,7 +6,8 @@ interface SidebarState {
   selectedIndicator: IndicatorIds;
   selectedIndicatorPrevious: IndicatorIds;
   selectedMapOption: MapOptions,
-  selectedMapOptionPrevious: MapOptions | ''
+  selectedMapOptionPrevious: MapOptions | '',
+  selectedMunicipality: string
 }
 
 const initialState: SidebarState = {
@@ -14,8 +15,8 @@ const initialState: SidebarState = {
   selectedIndicator: 'ipd_default',
   selectedIndicatorPrevious: '',
   selectedMapOption: 'Census Tracts',
-  selectedMapOptionPrevious: ''
-
+  selectedMapOptionPrevious: '',
+  selectedMunicipality: ''
 };
 
 export const sidebarSlice = createSlice({
@@ -42,10 +43,16 @@ export const sidebarSlice = createSlice({
         selectedMapOption: action.payload
       };
     },
+    setSelectedMunicipality: (state, action: PayloadAction<string>) => {
+      return {
+        ...state,
+        selectedMunicipality: action.payload
+      };
+    },
   }
 });
 
 // Action creators are generated for each case reducer function
-export const { setSelectedContent, setSelectedIndicator, setSelectedMapOption } = sidebarSlice.actions;
+export const { setSelectedContent, setSelectedIndicator, setSelectedMapOption, setSelectedMunicipality } = sidebarSlice.actions;
 
 export default sidebarSlice.reducer;

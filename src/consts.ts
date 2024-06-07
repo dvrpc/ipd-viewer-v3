@@ -1,6 +1,7 @@
 import { IndicatorIds, IndicatorLabels, MapOptions } from "./types";
 
 export const HEADER_HEIGHT = 60;
+export const SIDEBAR_WIDTH = 66;
 
 export const indicatorOptionMap = {
     "racial_minority": "Racial Minority",

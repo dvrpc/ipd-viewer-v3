@@ -7,6 +7,7 @@ import { ReactNode, useEffect, useState } from 'react';
 import SidebarItem from './SidebarItem';
 import { useAppSelector } from '../../redux/hooks';
 import { SidebarOptions } from '../../types';
+import { HEADER_HEIGHT } from '../../consts';
 
 const drawerWidth = 240;
 
@@ -41,6 +42,8 @@ const Drawer = styled(MuiDrawer, {
   zIndex: 0,
   whiteSpace: 'nowrap',
   boxSizing: 'border-box',
+  position: 'absolute',
+  height: `calc(100% - ${HEADER_HEIGHT}px)`,
   ...(open && {
     ...openedMixin(theme),
     '& .MuiDrawer-paper': openedMixin(theme)

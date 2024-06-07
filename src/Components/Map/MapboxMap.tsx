@@ -11,6 +11,7 @@ import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { setSelectedTractData } from '../../redux/slices/dataSlice';
 import { mapOptionLayerMap } from '../../consts';
 import { getCountyTractData, getMunicipalityTractData } from './utils';
+import { setSelectedMunicipality } from '../../redux/slices/sidebarSlice';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -64,8 +65,9 @@ function MapboxMap() {
 
     map.current = new Map({
       container: mapContainer.current,
-      style: 'mapbox://styles/mapbox/streets-v11',
+      style: 'mapbox://styles/crvanpollard/clmqidmqj04uh01ma2mkla3yz',
       center: [-75.2273, 40.071],
+      trackResize: true,
       bounds: [
         [-76.09405517578125, 39.49211914385648],
         [-74.32525634765625, 40.614734298694216]
@@ -140,9 +142,10 @@ function MapboxMap() {
     };
 
 
-    const populateTractsFromMunicipalitySelection = async (geoid: string) => {
+    const populateTractsFromMunicipalitySelection = async (geoid: string, munName: string) => {
       const tracts: IpdTractData[] = await getMunicipalityTractData(geoid)
       dispatch(setSelectedTractData(tracts))
+      dispatch(setSelectedMunicipality(munName))
     }
 
     const populateTractsFromCountySelection = async (county: string) => {
@@ -151,6 +154,7 @@ function MapboxMap() {
     }
 
     const centerMap = (coordinates: any) => {
+      mapboxMap.resize()
       const geoMid = Math.floor(coordinates.length / 2);
       const a = coordinates[0];
       const b = coordinates[geoMid];
@@ -175,19 +179,22 @@ function MapboxMap() {
       const activeClicked = clickIdRef.current
 
       if (activeClicked.length) {
-        mapboxMap.setFeatureState(
-          {
-            source: isDefaultLayer ? 'ipd' : 'boundaries',
-            ...(!isDefaultLayer && { sourceLayer: layer }),
-            id: activeClicked
-          },
-          { selected: false }
-        );
+        mapboxMap.removeFeatureState({
+          source: isDefaultLayer ? 'ipd' : 'boundaries',
+          ...(!isDefaultLayer && { sourceLayer: layer}),
+        })
+        // mapboxMap.setFeatureState(
+        //   {
+        //     source: isDefaultLayer ? 'ipd' : 'boundaries',
+        //     ...(!isDefaultLayer && { sourceLayer: layer }),
+        //     id: activeClicked
+        //   },
+        //   { selected: false }
+        // );
       }
 
       const layerId = isDefaultLayer ? 'ipd-click' : layer === 'municipalities' ? 'municipality-click' : 'county-click'
       mapboxMap.setLayoutProperty(layerId, 'visibility', 'visible')
-
 
       mapboxMap.setFeatureState(
         {
@@ -202,7 +209,7 @@ function MapboxMap() {
       if (isDefaultLayer) {
         dispatch(setSelectedTractData([properties]))
       } else if (layer === 'municipalities') {
-        populateTractsFromMunicipalitySelection(properties.geoid)
+        populateTractsFromMunicipalitySelection(properties.geoid, properties.name)
       } else {
         populateTractsFromCountySelection(properties.name)
       }
@@ -260,7 +267,7 @@ function MapboxMap() {
     // mapboxMap.setLayoutProperty(mapOptionLayerMap[sidebarFilters.selectedMapOption].split('-')[0] + '-click', 'visibility', 'visible')
   }, [sidebarFilters.selectedMapOption])
 
-  return <Box ref={mapContainer} flex={1} />;
+  return <Box ref={mapContainer} flex={1}/>;
 }
 
 export default MapboxMap;

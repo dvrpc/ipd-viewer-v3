@@ -153,7 +153,7 @@ function getLayers(): LayerMap {
                 'case',
                 ['boolean', ['feature-state', 'selected'], false],
                 '#FFFFFF',
-                '#cccccc'
+                '#222222'
             ],
             'fill-opacity': [
                 'case',
@@ -204,7 +204,7 @@ function getLayers(): LayerMap {
                 'case',
                 ['boolean', ['feature-state', 'selected'], false],
                 '#FFFFFF',
-                '#cccccc'
+                '#222222'
             ],
             'fill-opacity': [
                 'case',
@@ -255,7 +255,7 @@ function getLayers(): LayerMap {
                 'case',
                 ['boolean', ['feature-state', 'selected'], false],
                 '#FFFFFF',
-                '#cccccc'
+                '#222222'
             ],
             'fill-opacity': [
                 'case',
