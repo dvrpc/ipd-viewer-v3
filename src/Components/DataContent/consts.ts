@@ -1,3 +1,5 @@
+import { Box, styled } from "@mui/material";
+
 export const indicatorFieldLabelMapping = {
     "Disabled": "d_pct",
     "Ethnic Minority": "em_pct",
@@ -9,3 +11,13 @@ export const indicatorFieldLabelMapping = {
     "Racial Minority": "rm_pct",
     "Youth": "y_pct",
 }
+
+export const TitleWrapper = styled(Box)(({ theme }) => ({
+    ...theme.typography.body2,
+    textAlign: 'center',
+    color: theme.palette.text.secondary,
+    borderBottom: '1px solid rgba(0, 0, 0, 0.12)',
+    backgroundColor: 'white',
+    paddingTop: 8,
+    paddingBottom: 8
+}));

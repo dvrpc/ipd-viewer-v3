@@ -1,16 +1,10 @@
 import { IpdTractData } from "../../types";
 import { Box, Paper, Typography, styled } from "@mui/material";
+import { TitleWrapper } from "./consts";
 
 interface Props {
     tractData: IpdTractData,
 }
-
-const TitleWrapper = styled(Box)(({ theme }) => ({
-    ...theme.typography.body2,
-    textAlign: 'center',
-    color: theme.palette.text.secondary,
-    paddingBottom: 2
-}));
 
 function TractSummary(props: Props) {
     const { tractData } = props
