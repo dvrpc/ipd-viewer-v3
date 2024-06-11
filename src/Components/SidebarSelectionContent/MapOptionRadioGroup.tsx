@@ -1,17 +1,16 @@
-import { Box, FormControlLabel, Radio, RadioGroup } from "@mui/material";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { MapOptions } from "../../types";
-import { mapOptions } from "../../consts";
-import { setSelectedMapOption } from "../../redux/slices/sidebarSlice";
+import { Box, FormControlLabel, Radio, RadioGroup } from '@mui/material';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { MapOptions } from '../../types';
+import { mapOptions } from '../../consts';
+import { setSelectedMapOption } from '../../redux/slices/sidebarSlice';
 
 function MapOptionRadioGroup() {
-  const dispatch = useAppDispatch()
-  const selectedMapOption = useAppSelector(state => state.sidebar.selectedMapOption)
+  const dispatch = useAppDispatch();
+  const selectedMapOption = useAppSelector((state) => state.sidebar.selectedMapOption);
 
   const handleSelect = (mapOption: MapOptions) => {
-    dispatch(setSelectedMapOption(mapOption))
-  }
-
+    dispatch(setSelectedMapOption(mapOption));
+  };
 
   return (
     <Box paddingLeft={2}>
@@ -20,10 +19,11 @@ function MapOptionRadioGroup() {
         defaultValue={selectedMapOption}
         name="radio-buttons-group"
       >
-        {mapOptions.map(value => <FormControlLabel label={value} value={value} control={<Radio onClick={() => handleSelect(value)} />} />)}
+        {mapOptions.map((value) => (
+          <FormControlLabel label={value} value={value} control={<Radio onClick={() => handleSelect(value)} />} />
+        ))}
       </RadioGroup>
     </Box>
-
   );
 }
 

@@ -1,146 +1,160 @@
-import {
-    AnyLayer,
-    MapMouseEvent,
-    MapboxGeoJSONFeature,
-    EventData,
-    AnySourceData
-} from 'mapbox-gl';
+import { AnyLayer, MapMouseEvent, MapboxGeoJSONFeature, EventData, AnySourceData } from 'mapbox-gl';
 
 export type SidebarOptions = '' | 'Filters' | 'Map Options';
-export type IndicatorLabels = 'Indicators of Potential Disadvantage' | 'Youth' | 'Older Adults' | 'Female' | 'Racial Minority' | 'Ethnic Minority' | 'Foreign-Born' | 'Limited English Proficiency (LEP)' | 'Disabled' | 'Low Income'
-export type IndicatorIds = '' | 'ipd_default' | 'youth' | 'older_adults' | 'female' | 'racial_minority' | 'ethnic_minority' | 'foreign_born' | 'lep' | 'disabled' | 'low_income'
-export type MapOptions = 'Census Tracts' | 'Municipalities' | 'Counties'
+export type IndicatorLabels =
+  | 'Indicators of Potential Disadvantage'
+  | 'Youth'
+  | 'Older Adults'
+  | 'Female'
+  | 'Racial Minority'
+  | 'Ethnic Minority'
+  | 'Foreign-Born'
+  | 'Limited English Proficiency (LEP)'
+  | 'Disabled'
+  | 'Low Income';
+export type IndicatorIds =
+  | ''
+  | 'ipd_default'
+  | 'youth'
+  | 'older_adults'
+  | 'female'
+  | 'racial_minority'
+  | 'ethnic_minority'
+  | 'foreign_born'
+  | 'lep'
+  | 'disabled'
+  | 'low_income';
+export type MapOptions = 'Census Tracts' | 'Municipalities' | 'Counties';
 
 export interface SourceMap {
-    [key: string]: AnySourceData;
+  [key: string]: AnySourceData;
 }
 
 export interface LayerMap {
-    [key: string]: AnyLayer;
+  [key: string]: AnyLayer;
 }
 
-export type Classifier = 'Well Below Average' | 'Below Average' | 'Average' | 'Above Average' | 'Well Above Average'
+export type Classifier = 'Well Below Average' | 'Below Average' | 'Average' | 'Above Average' | 'Well Above Average';
 
 export type MouseEvent = MapMouseEvent & {
-    features?: MapboxGeoJSONFeature[];
+  features?: MapboxGeoJSONFeature[];
 } & EventData;
 
 export interface IpdTractData {
-    objectId: number;
-    year: string;
-    geoid20: string;
-    statefp: string;
-    countyfp: string;
-    tractce: string;
-    name: string;
-    namelsad: string;
-    d_class: string;
-    d_est: string;
-    d_est_moe: string;
-    d_pct: string;
-    d_pct_moe: string;
-    d_pctile: string;
-    d_score: string;
-    em_class: string;
-    em_est: string;
-    em_est_moe: string;
-    em_pct: string;
-    em_pct_moe: string;
-    em_pctile: string;
-    em_score: string;
-    f_class: string;
-    f_est: string;
-    f_est_moe: string;
-    f_pct: string;
-    f_pct_moe: string;
-    f_pctile: string;
-    f_score: string;
-    fb_class: string;
-    fb_est: string;
-    fb_est_moe: string;
-    fb_pct: string;
-    fb_pct_moe: string;
-    fb_pctile: string;
-    fb_score: string;
-    le_class: string;
-    le_est: string;
-    le_est_moe: string;
-    le_pct: string;
-    le_pct_moe: string;
-    le_pctile: string;
-    le_score: string;
-    li_class: string;
-    li_est: string;
-    li_est_moe: string;
-    li_pct: string;
-    li_pct_moe: string;
-    li_pctile: string;
-    li_score: string;
-    oa_class: string;
-    oa_est: string;
-    oa_est_moe: string;
-    oa_pct: string;
-    oa_pct_moe: string;
-    oa_pctile: string;
-    oa_score: string;
-    rm_class: string;
-    rm_est: string;
-    rm_est_moe: string;
-    rm_pct: string;
-    rm_pct_moe: string;
-    rm_pctile: string;
-    rm_score: string;
-    tot_pp: string;
-    tot_pp_moe: string;
-    y_class: string;
-    y_est: string;
-    y_est_moe: string;
-    y_pct: string;
-    y_pct_moe: string;
-    y_pctile: string;
-    y_score: string;
-    ipd_score: string;
-    mun1: string;
-    mun2: string;
-    mun3: string;
-    mcdgeo1: string;
-    mcdgeo2: string;
-    mcdgeo3: string;
-    co_name: string;
-    state: string;
-    Shape__Area: number;
-    Shape__Length: number;
-    total_pop?: number;
+  objectId: number;
+  year: string;
+  geoid20: string;
+  statefp: string;
+  countyfp: string;
+  tractce: string;
+  name: string;
+  namelsad: string;
+  d_class: string;
+  d_est: string;
+  d_est_moe: string;
+  d_pct: string;
+  d_pct_moe: string;
+  d_pctile: string;
+  d_score: string;
+  em_class: string;
+  em_est: string;
+  em_est_moe: string;
+  em_pct: string;
+  em_pct_moe: string;
+  em_pctile: string;
+  em_score: string;
+  f_class: string;
+  f_est: string;
+  f_est_moe: string;
+  f_pct: string;
+  f_pct_moe: string;
+  f_pctile: string;
+  f_score: string;
+  fb_class: string;
+  fb_est: string;
+  fb_est_moe: string;
+  fb_pct: string;
+  fb_pct_moe: string;
+  fb_pctile: string;
+  fb_score: string;
+  le_class: string;
+  le_est: string;
+  le_est_moe: string;
+  le_pct: string;
+  le_pct_moe: string;
+  le_pctile: string;
+  le_score: string;
+  li_class: string;
+  li_est: string;
+  li_est_moe: string;
+  li_pct: string;
+  li_pct_moe: string;
+  li_pctile: string;
+  li_score: string;
+  oa_class: string;
+  oa_est: string;
+  oa_est_moe: string;
+  oa_pct: string;
+  oa_pct_moe: string;
+  oa_pctile: string;
+  oa_score: string;
+  rm_class: string;
+  rm_est: string;
+  rm_est_moe: string;
+  rm_pct: string;
+  rm_pct_moe: string;
+  rm_pctile: string;
+  rm_score: string;
+  tot_pp: string;
+  tot_pp_moe: string;
+  y_class: string;
+  y_est: string;
+  y_est_moe: string;
+  y_pct: string;
+  y_pct_moe: string;
+  y_pctile: string;
+  y_score: string;
+  ipd_score: string;
+  mun1: string;
+  mun2: string;
+  mun3: string;
+  mcdgeo1: string;
+  mcdgeo2: string;
+  mcdgeo3: string;
+  co_name: string;
+  state: string;
+  Shape__Area: number;
+  Shape__Length: number;
+  total_pop?: number;
 }
 
 export interface IndicatorPercentages {
-    d_pct: number;
-    em_pct: number;
-    f_pct: number;
-    fb_pct: number;
-    le_pct: number;
-    li_pct: number;
-    oa_pct: number;
-    rm_pct: number;
-    y_pct: number;
+  d_pct: number;
+  em_pct: number;
+  f_pct: number;
+  fb_pct: number;
+  le_pct: number;
+  li_pct: number;
+  oa_pct: number;
+  rm_pct: number;
+  y_pct: number;
 }
 
 export interface IpdTractMap {
-    [key: string]: IpdTractData
+  [key: string]: IpdTractData;
 }
 
 export interface MeansByCounty {
-    [key: string]: IndicatorPercentages
+  [key: string]: IndicatorPercentages;
 }
 
 export interface SummaryByIndicator {
-    [key: string]: IndicatorPercentages
+  [key: string]: IndicatorPercentages;
 }
 
 export interface IpdMinMax {
-    [key: string]: {
-        min: number;
-        max: number;
-    }
+  [key: string]: {
+    min: number;
+    max: number;
+  };
 }
-

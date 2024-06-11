@@ -19,7 +19,6 @@ body {
 
 .map {
   flex: 1;
-
 }
 
 .footer {
@@ -55,7 +54,9 @@ body {
   min-width: 240px;
   z-index: 1;
   border-radius: 4px;
-  transition: width 0.25s, min-width 0.25s;
+  transition:
+    width 0.25s,
+    min-width 0.25s;
 }
 
 .mapboxgl-ctrl-geocoder--input {
@@ -102,7 +103,9 @@ body {
 .mapboxgl-ctrl-geocoder.mapboxgl-ctrl-geocoder--collapsed {
   width: 50px;
   min-width: 50px;
-  transition: width 0.25s, min-width 0.25s;
+  transition:
+    width 0.25s,
+    min-width 0.25s;
 }
 
 /* Suggestions */

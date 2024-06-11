@@ -1,17 +1,28 @@
-import { TableContainer, Table, TableHead, TableRow, TableCell, TableBody, Paper, styled, Card, tableCellClasses } from "@mui/material";
-import { IndicatorPercentages, IpdTractData, SummaryByIndicator } from "../../types";
-import { indicatorAbbreviationsMap } from "../../consts";
+import {
+  TableContainer,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+  Paper,
+  styled,
+  Card,
+  tableCellClasses,
+} from '@mui/material';
+import { IndicatorPercentages, IpdTractData, SummaryByIndicator } from '../../types';
+import { indicatorAbbreviationsMap } from '../../consts';
 import _summaryByIndicator from '../../assets/json/summaryByIndicator.json';
 
 const summaryByIndicator: SummaryByIndicator = _summaryByIndicator;
 
 interface Props {
-  tractData: IpdTractData
+  tractData: IpdTractData;
 }
 
 const TableContainerCard = styled(Card)({
-  marginTop: "8px",
-  marginBottom: "8px",
+  marginTop: '8px',
+  marginBottom: '8px',
 });
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
@@ -34,28 +45,20 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
   },
 }));
 
-const classificationColors = [
-  '#ffffcc',
-  '#a1dab4',
-  '#41b6c4',
-  '#2c7fb8',
-  '#253494',
-  "#000000"
-]
+const classificationColors = ['#ffffcc', '#a1dab4', '#41b6c4', '#2c7fb8', '#253494', '#000000'];
 
-const CIRCLE_RADIUS = 12
+const CIRCLE_RADIUS = 12;
 
 function TractIndicatorTable(props: Props) {
-  const { tractData } = props
+  const { tractData } = props;
 
   const rows = Object.entries(indicatorAbbreviationsMap).map(([prefix, label]) => {
-    const tractPctField = `${prefix}_pct` as keyof IpdTractData
-    const tractClassificationField = `${prefix}_class` as keyof IpdTractData
+    const tractPctField = `${prefix}_pct` as keyof IpdTractData;
+    const tractClassificationField = `${prefix}_class` as keyof IpdTractData;
     const tractValue = tractData[tractPctField] as number;
     const regionalAverage = summaryByIndicator['mean'][tractPctField as keyof IndicatorPercentages] as number;
     const diff = (tractValue - regionalAverage).toFixed(1);
-    const tractScoreField = `${prefix}_score` as keyof IpdTractData
-
+    const tractScoreField = `${prefix}_score` as keyof IpdTractData;
 
     return {
       geoid: tractData.geoid20,
@@ -64,12 +67,12 @@ function TractIndicatorTable(props: Props) {
       regionalAverage: regionalAverage,
       diff: diff,
       classification: tractData[tractClassificationField],
-      score: tractData[tractScoreField] as number
-    }
-  })
+      score: tractData[tractScoreField] as number,
+    };
+  });
 
   return (
-    <TableContainer component={TableContainerCard} >
+    <TableContainer component={TableContainerCard}>
       <Table size="small">
         <TableHead>
           <StyledTableRow>
@@ -78,16 +81,11 @@ function TractIndicatorTable(props: Props) {
             <StyledTableCell align="right">Regional Average</StyledTableCell>
             <StyledTableCell align="right">Classification</StyledTableCell>
             <StyledTableCell />
-
           </StyledTableRow>
         </TableHead>
         <TableBody>
           {rows.map((row) => (
-            <StyledTableRow
-              key={row.indicator}
-              sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-            >
-
+            <StyledTableRow key={row.indicator} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
               <StyledTableCell component="th" scope="row">
                 {row.indicator}
               </StyledTableCell>
@@ -101,15 +99,20 @@ function TractIndicatorTable(props: Props) {
               <StyledTableCell align="right">{row.classification}</StyledTableCell>
               <StyledTableCell>
                 <svg width={CIRCLE_RADIUS * 2} height={CIRCLE_RADIUS * 2}>
-                  <circle r={CIRCLE_RADIUS} cx={CIRCLE_RADIUS} cy={CIRCLE_RADIUS} fill={classificationColors[row.score]}></circle>
+                  <circle
+                    r={CIRCLE_RADIUS}
+                    cx={CIRCLE_RADIUS}
+                    cy={CIRCLE_RADIUS}
+                    fill={classificationColors[row.score]}
+                  ></circle>
                 </svg>
               </StyledTableCell>
             </StyledTableRow>
           ))}
         </TableBody>
       </Table>
-    </TableContainer >
-  )
+    </TableContainer>
+  );
 }
 
 export default TractIndicatorTable;

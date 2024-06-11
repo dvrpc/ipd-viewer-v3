@@ -1,5 +1,7 @@
 import { Map } from 'mapbox-gl';
 import { IpdTractData } from '../../types';
+import { useAppDispatch } from '../../redux/hooks';
+import { setIsLoading } from '../../redux/slices/dataSlice';
 
 // export function getDvrpcExtentButton(map: Map) {
 //   let zoom = window.innerWidth <= 420 ? 7.3 : 8.42;
@@ -42,17 +44,17 @@ async function getIpdTractDataFromWhereClause(clause: string) {
 
   try {
     const res = await fetch(queryUrl, {
-      method: 'GET'
+      method: 'GET',
     });
 
-    const data = await res.json()
+    const data = await res.json();
 
     if (res.ok) {
       console.log('Promise resolved and HTTP status is successful');
-      data.features.forEach((feature: { attributes: IpdTractData; }) => {
-        tracts.push(feature.attributes)
-      })
-      console.log(data)
+      data.features.forEach((feature: { attributes: IpdTractData }) => {
+        tracts.push(feature.attributes);
+      });
+      console.log(data);
     } else {
       if (res.status === 404) throw new Error('404, Not found');
       if (res.status === 500) throw new Error('500, internal server error');
@@ -62,19 +64,18 @@ async function getIpdTractDataFromWhereClause(clause: string) {
   } catch (err) {
     console.error('Fetch', err);
   }
-  console.log(tracts)
 
   return tracts;
 }
 
 export async function getMunicipalityTractData(mcd_geoid: string) {
-  const clause = `'${mcd_geoid}'+in+(mcdgeo1%2C+mcdgeo2%2C+mcdgeo3)`
-  return getIpdTractDataFromWhereClause(clause)
+  const clause = `'${mcd_geoid}'+in+(mcdgeo1%2C+mcdgeo2%2C+mcdgeo3)`;
+  return getIpdTractDataFromWhereClause(clause);
 }
 
 export async function getCountyTractData(county: string) {
-  const clause = `co_name%3D'${county}'`
-  return getIpdTractDataFromWhereClause(clause)
+  const clause = `co_name%3D'${county}'`;
+  return getIpdTractDataFromWhereClause(clause);
 }
 
 // export async function getCountyTractData(county)

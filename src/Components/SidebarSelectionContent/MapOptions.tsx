@@ -1,9 +1,7 @@
-
 // import { Box, FormControlLabel, Radio, RadioGroup, Typography } from "@mui/material";
 // import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 // import { MapOptions } from "../../types";
 // import { setSelectedMapOption } from "../../redux/slices/sidebarSlice";
-
 
 // const mapSelectionOptions: MapOptions[] = [
 //     'Census Tracts',
@@ -11,12 +9,9 @@
 //     'Counties'
 // ]
 
-
-
 // function MapOptions() {
 //     const dispatch = useAppDispatch()
 //     const selectedIndicator = useAppSelector(state => state.sidebar.selectedMapOption)
-
 
 //     const handleSelect = (mapOption: MapOptions) => {
 //         dispatch(setSelectedMapOption(mapOption))

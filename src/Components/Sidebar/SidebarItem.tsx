@@ -1,10 +1,4 @@
-import {
-  ListItem,
-  ListItemButton,
-  ListItemText,
-  ListItemIcon,
-  Box
-} from '@mui/material';
+import { ListItem, ListItemButton, ListItemText, ListItemIcon, Box } from '@mui/material';
 import TuneIcon from '@mui/icons-material/Tune';
 import LayersIcon from '@mui/icons-material/Layers';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
@@ -26,7 +20,7 @@ function SidebarItem(props: Props) {
   const { drawerOpen, text, index, icon } = props;
 
   const handleClick = () => {
-    console.log(open)
+    console.log(open);
     dispatch(setSelectedContent(text));
     // setOpen(!open);
   };
@@ -37,7 +31,7 @@ function SidebarItem(props: Props) {
         sx={{
           minHeight: 48,
           justifyContent: drawerOpen ? 'initial' : 'center',
-          px: 2.5
+          px: 2.5,
         }}
         onClick={handleClick}
       >
@@ -45,13 +39,13 @@ function SidebarItem(props: Props) {
           sx={{
             minWidth: 0,
             mr: drawerOpen ? 3 : 'auto',
-            justifyContent: 'center'
+            justifyContent: 'center',
           }}
         >
           {icon}
         </ListItemIcon>
         {drawerOpen && (
-          <Box display='flex' justifyContent='space-between' alignItems='center' width='100%'>
+          <Box display="flex" justifyContent="space-between" alignItems="center" width="100%">
             <ListItemText primary={text} sx={{ opacity: drawerOpen ? 1 : 0 }} />
             <ListItemIcon sx={{ minWidth: 26 }}>
               <ArrowForwardIosIcon />

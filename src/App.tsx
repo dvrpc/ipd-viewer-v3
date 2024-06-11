@@ -15,8 +15,13 @@ function App() {
         <SidebarSelectionContent />
         <Sidebar />
       </Box>
-      <Box className="main-content" left="66px" position='relative' width={`calc(100% - ${SIDEBAR_WIDTH}px)`} height={`calc(100% - ${HEADER_HEIGHT}px)`}>
-
+      <Box
+        className="main-content"
+        left="66px"
+        position="relative"
+        width={`calc(100% - ${SIDEBAR_WIDTH}px)`}
+        height={`calc(100% - ${HEADER_HEIGHT}px)`}
+      >
         <MapboxMap />
         <DataContent />
       </Box>

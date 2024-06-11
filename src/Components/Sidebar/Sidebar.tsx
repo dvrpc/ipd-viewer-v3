@@ -16,26 +16,26 @@ const openedMixin = (theme: Theme): CSSObject => ({
   zIndex: 0,
   transition: theme.transitions.create('width', {
     easing: theme.transitions.easing.sharp,
-    duration: theme.transitions.duration.enteringScreen
+    duration: theme.transitions.duration.enteringScreen,
   }),
-  overflowX: 'hidden'
+  overflowX: 'hidden',
 });
 
 const closedMixin = (theme: Theme): CSSObject => ({
   transition: theme.transitions.create('width', {
     easing: theme.transitions.easing.sharp,
-    duration: theme.transitions.duration.leavingScreen
+    duration: theme.transitions.duration.leavingScreen,
   }),
   zIndex: 0,
   overflowX: 'hidden',
   width: `calc(${theme.spacing(7)} + 1px)`,
   [theme.breakpoints.up('sm')]: {
-    width: `calc(${theme.spacing(8)} + 1px)`
-  }
+    width: `calc(${theme.spacing(8)} + 1px)`,
+  },
 });
 
 const Drawer = styled(MuiDrawer, {
-  shouldForwardProp: (prop) => prop !== 'open'
+  shouldForwardProp: (prop) => prop !== 'open',
 })(({ theme, open }) => ({
   width: drawerWidth,
   flexShrink: 0,
@@ -46,12 +46,12 @@ const Drawer = styled(MuiDrawer, {
   height: `calc(100% - ${HEADER_HEIGHT}px)`,
   ...(open && {
     ...openedMixin(theme),
-    '& .MuiDrawer-paper': openedMixin(theme)
+    '& .MuiDrawer-paper': openedMixin(theme),
   }),
   ...(!open && {
     ...closedMixin(theme),
-    '& .MuiDrawer-paper': closedMixin(theme)
-  })
+    '& .MuiDrawer-paper': closedMixin(theme),
+  }),
 }));
 
 type Items = {
@@ -61,13 +61,11 @@ type Items = {
 const items: Items = {
   Filters: <TuneIcon />,
   'Map Options': <LayersIcon />,
-  '': <></>
+  '': <></>,
 };
 
 function Sidebar() {
-  const sidebarSelection = useAppSelector(
-    (state) => state.sidebar.selectedContent
-  );
+  const sidebarSelection = useAppSelector((state) => state.sidebar.selectedContent);
   const [open, setOpen] = useState(false);
 
   const handleMouseOver = () => {
@@ -97,21 +95,14 @@ function Sidebar() {
       onMouseLeave={handleMouseLeave}
       PaperProps={{
         style: {
-          position: 'relative'
-        }
+          position: 'relative',
+        },
       }}
     >
       <List>
         {Object.entries(items).map(([text, icon], index) => {
           if (text === '') return <></>;
-          return (
-            <SidebarItem
-              drawerOpen={open}
-              text={text as SidebarOptions}
-              index={index}
-              icon={icon}
-            />
-          );
+          return <SidebarItem drawerOpen={open} text={text as SidebarOptions} index={index} icon={icon} />;
         })}
       </List>
     </Drawer>

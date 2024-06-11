@@ -3,10 +3,12 @@ import { IpdTractData } from '../../types';
 
 interface DataState {
   selectedTractData: IpdTractData[];
+  isLoading: boolean;
 }
 
 const initialState: DataState = {
-  selectedTractData: [] as IpdTractData[]
+  selectedTractData: [] as IpdTractData[],
+  isLoading: false,
 };
 
 export const dataSlice = createSlice({
@@ -16,13 +18,19 @@ export const dataSlice = createSlice({
     setSelectedTractData: (state, action: PayloadAction<IpdTractData[]>) => {
       return {
         ...state,
-        selectedTractData: action.payload
-      }
-    }
-  }
+        selectedTractData: action.payload,
+      };
+    },
+    setIsLoading: (state, action: PayloadAction<boolean>) => {
+      return {
+        ...state,
+        isLoading: action.payload,
+      };
+    },
+  },
 });
 
 // Action creators are generated for each case reducer function
-export const { setSelectedTractData } = dataSlice.actions;
+export const { setSelectedTractData, setIsLoading } = dataSlice.actions;
 
 export default dataSlice.reducer;
