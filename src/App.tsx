@@ -6,15 +6,16 @@ import Header from './Components/Header/Header';
 import { DataContent } from './Components/DataContent/DataContent';
 import SidebarSelectionContent from './Components/SidebarSelectionContent/SidebarSelectionContent';
 import { HEADER_HEIGHT, SIDEBAR_WIDTH } from './consts';
+import { useAppSelector } from './redux/hooks';
+import LandingContent from './Components/LandingContent/LandingContent';
 
 function App() {
+  const tractData = useAppSelector((state) => state.data.selectedTractData);
   return (
     <Box display="flex" flexDirection="column" height="100vh">
       <Header />
-      <Box boxShadow={2} zIndex={1}>
-        <SidebarSelectionContent />
-        <Sidebar />
-      </Box>
+      <SidebarSelectionContent />
+      <Sidebar />
       <Box
         className="main-content"
         left="66px"
@@ -23,7 +24,9 @@ function App() {
         height={`calc(100% - ${HEADER_HEIGHT}px)`}
       >
         <MapboxMap />
-        <DataContent />
+        <Box className="data-content" boxShadow={2} zIndex={1} width="40%">
+          {Object.keys(tractData).length ? <DataContent /> : <LandingContent />}
+        </Box>
       </Box>
     </Box>
   );

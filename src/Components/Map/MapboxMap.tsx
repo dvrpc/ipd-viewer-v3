@@ -9,9 +9,10 @@ import { MouseEvent, IpdTractData } from '../../types';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { setIsLoading, setSelectedTractData } from '../../redux/slices/dataSlice';
-import { mapOptionLayerMap } from '../../consts';
+import { SIDEBAR_WIDTH, mapOptionLayerMap } from '../../consts';
 import { getCountyTractData, getMunicipalityTractData } from './utils';
 import { setSelectedMunicipality } from '../../redux/slices/sidebarSlice';
+import RemoveSelectionPopup from './RemoveSelectionPopup';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -53,6 +54,28 @@ function MapboxMap() {
 
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<Map>();
+
+  //TODO: refacotr
+  const handleRemoveSelection = () => {
+    const mapboxMap = map.current;
+    if (!mapboxMap) return;
+    setClickId('');
+    dispatch(setSelectedTractData([]));
+    mapboxMap.removeFeatureState({
+      source: 'ipd',
+    });
+    mapboxMap.removeFeatureState({
+      source: 'boundaries',
+      sourceLayer: 'municipalities',
+    });
+    mapboxMap.removeFeatureState({
+      source: 'boundaries',
+      sourceLayer: 'county',
+    });
+    mapboxMap.setLayoutProperty('ipd-click', 'visibility', 'none');
+    mapboxMap.setLayoutProperty('municipality-click', 'visibility', 'none');
+    mapboxMap.setLayoutProperty('county-click', 'visibility', 'none');
+  };
 
   useEffect(() => {
     if (!mapContainer.current) {
@@ -145,8 +168,10 @@ function MapboxMap() {
     };
 
     const populateTractsFromCountySelection = async (county: string) => {
+      dispatch(setIsLoading(true));
       const tracts: IpdTractData[] = await getCountyTractData(county);
       dispatch(setSelectedTractData(tracts));
+      dispatch(setIsLoading(false));
     };
 
     const centerMap = (coordinates: any) => {
@@ -176,17 +201,16 @@ function MapboxMap() {
 
       if (activeClicked.length) {
         mapboxMap.removeFeatureState({
-          source: isDefaultLayer ? 'ipd' : 'boundaries',
-          ...(!isDefaultLayer && { sourceLayer: layer }),
+          source: 'ipd',
         });
-        // mapboxMap.setFeatureState(
-        //   {
-        //     source: isDefaultLayer ? 'ipd' : 'boundaries',
-        //     ...(!isDefaultLayer && { sourceLayer: layer }),
-        //     id: activeClicked
-        //   },
-        //   { selected: false }
-        // );
+        mapboxMap.removeFeatureState({
+          source: 'boundaries',
+          sourceLayer: 'municipalities',
+        });
+        mapboxMap.removeFeatureState({
+          source: 'boundaries',
+          sourceLayer: 'county',
+        });
       }
 
       const layerId = isDefaultLayer ? 'ipd-click' : layer === 'municipalities' ? 'municipality-click' : 'county-click';
@@ -269,7 +293,14 @@ function MapboxMap() {
     // mapboxMap.setLayoutProperty(mapOptionLayerMap[sidebarFilters.selectedMapOption].split('-')[0] + '-click', 'visibility', 'visible')
   }, [sidebarFilters.selectedMapOption]);
 
-  return <Box ref={mapContainer} flex={1} />;
+  return (
+    <>
+      <Box position="absolute" width={`60%`} top={10} display="flex" justifyContent="center">
+        {clickId && <RemoveSelectionPopup handleClick={handleRemoveSelection} />}
+      </Box>
+      <Box ref={mapContainer} flex={1} />
+    </>
+  );
 }
 
 export default MapboxMap;

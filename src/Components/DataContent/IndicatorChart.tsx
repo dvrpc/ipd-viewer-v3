@@ -100,7 +100,7 @@ function IndicatorChart(props: Props) {
         </text>
 
         <circle cx={valueX} cy={centerY} r={8} />
-        <text textAnchor="middle" x={valueX} y={centerY - 12}>{`${value}%`}</text>
+        <text textAnchor="middle" x={valueX} y={centerY - 12}>{`${value.toFixed(1)}%`}</text>
         <line
           x1={regionalAverageX}
           x2={regionalAverageX}

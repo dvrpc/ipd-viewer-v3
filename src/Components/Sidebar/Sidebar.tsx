@@ -13,7 +13,8 @@ const drawerWidth = 240;
 
 const openedMixin = (theme: Theme): CSSObject => ({
   width: drawerWidth,
-  zIndex: 0,
+  zIndex: 999,
+  top: HEADER_HEIGHT,
   transition: theme.transitions.create('width', {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.enteringScreen,
@@ -26,7 +27,8 @@ const closedMixin = (theme: Theme): CSSObject => ({
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen,
   }),
-  zIndex: 0,
+  zIndex: 999,
+  top: HEADER_HEIGHT,
   overflowX: 'hidden',
   width: `calc(${theme.spacing(7)} + 1px)`,
   [theme.breakpoints.up('sm')]: {
@@ -39,11 +41,11 @@ const Drawer = styled(MuiDrawer, {
 })(({ theme, open }) => ({
   width: drawerWidth,
   flexShrink: 0,
-  zIndex: 0,
+  position: 'absolute',
+  height: `calc(100vh - ${HEADER_HEIGHT}px)`,
+  zIndex: 999,
   whiteSpace: 'nowrap',
   boxSizing: 'border-box',
-  position: 'absolute',
-  height: `calc(100% - ${HEADER_HEIGHT}px)`,
   ...(open && {
     ...openedMixin(theme),
     '& .MuiDrawer-paper': openedMixin(theme),
@@ -93,11 +95,6 @@ function Sidebar() {
       open={open}
       onMouseOver={handleMouseOver}
       onMouseLeave={handleMouseLeave}
-      PaperProps={{
-        style: {
-          position: 'relative',
-        },
-      }}
     >
       <List>
         {Object.entries(items).map(([text, icon], index) => {

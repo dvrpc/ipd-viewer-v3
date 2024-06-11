@@ -28,13 +28,12 @@ body {
   flex-shrink: 0;
 }
 
-.data-content {
+/* .data-content {
   width: 40%;
   /* height: calc(100vh - 60px); */
-  /* max-height: calc(100vh - 60px); */
-  /* overflow-y: auto;
+/* max-height: calc(100vh - 60px); */
+/* overflow-y: auto;
   overflow-x: hidden; */
-}
 
 /* Basics */
 .mapboxgl-ctrl-geocoder,
