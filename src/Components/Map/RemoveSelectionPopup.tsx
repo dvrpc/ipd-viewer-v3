@@ -24,10 +24,12 @@ const StyledIconButton = styled(IconButton)(({ theme }) => ({
 function RemoveSelectionPopup(props: Props) {
   const { handleClick } = props;
   return (
-    <StyledIconButton onClick={handleClick}>
-      <Typography variant="body1">Remove Selection</Typography>
-      <CloseIcon />
-    </StyledIconButton>
+    <Box position="absolute" width={`60%`} top={10} display="flex" justifyContent="center">
+      <StyledIconButton onClick={handleClick}>
+        <Typography variant="body1">Remove Selection</Typography>
+        <CloseIcon />
+      </StyledIconButton>
+    </Box>
   );
 }
 

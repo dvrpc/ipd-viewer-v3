@@ -13,6 +13,7 @@ import { SIDEBAR_WIDTH, mapOptionLayerMap } from '../../consts';
 import { getCountyTractData, getMunicipalityTractData } from './utils';
 import { setSelectedMunicipality } from '../../redux/slices/sidebarSlice';
 import RemoveSelectionPopup from './RemoveSelectionPopup';
+import Legend from './Legend';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -295,9 +296,8 @@ function MapboxMap() {
 
   return (
     <>
-      <Box position="absolute" width={`60%`} top={10} display="flex" justifyContent="center">
-        {clickId && <RemoveSelectionPopup handleClick={handleRemoveSelection} />}
-      </Box>
+      <Legend />
+      {clickId && <RemoveSelectionPopup handleClick={handleRemoveSelection} />}
       <Box ref={mapContainer} flex={1} />
     </>
   );
