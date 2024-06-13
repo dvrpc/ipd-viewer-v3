@@ -11,10 +11,11 @@ import {
   IpdMinMax,
   Classifier,
   MapOptions,
+  IndicatorIds,
 } from '../../types';
 
-import IndicatorChart from './IndicatorChart';
-import { indicatorFieldLabelMapping } from '../../consts';
+import IndicatorCard from './IndicatorCard/IndicatorCard';
+import { indicatorFieldLabelMapping, expandableIndicatorMap } from './consts';
 import TractSummary from './TractSummary';
 import TractIndicatorTable from './TractIndicatorTable';
 import MunicipalitySummary from './MunicipalitySummary';
@@ -22,6 +23,7 @@ import CountySummary from './CountySummary';
 import ViewSwitch from './ViewSwitch';
 import { useEffect, useMemo, useState } from 'react';
 import { setSelectedLayer } from '../../redux/slices/dataSlice';
+import IndicatorExpandableContent from './IndicatorCard/IndicatorExpandableContent';
 
 const ipdMinMax: IpdMinMax = _ipdMinMax;
 const summaryByIndicator: SummaryByIndicator = _summaryByIndicator;
@@ -39,6 +41,7 @@ const ScrollableDataContent = styled(Box)(({ theme }) => ({
   overflowY: 'auto',
 }));
 
+
 const indicatorFieldLabels = Object.entries(indicatorFieldLabelMapping);
 
 function isLastAndOddElement(index: number) {
@@ -53,12 +56,17 @@ export function DataContent() {
 
   const isLoading = useAppSelector((state) => state.data.isLoading);
   const [isChart, setIsChart] = useState<boolean>(tractData.length === 1);
+  const [expandedIndicators, setExpandedIndicators] = useState<number[]>([])
 
   const countyId = tractData[0].statefp + tractData[0].countyfp;
 
   useEffect(() => {
     if (isChart && tractData.length > 1) {
       setIsChart(false);
+    }
+
+    if (!isChart && tractData.length === 1) {
+      setIsChart(true)
     }
 
     if (selectedLayer !== selectedMapOption) {
@@ -80,7 +88,7 @@ export function DataContent() {
     () =>
       tractData.map((tract, index) => {
         return (
-          <Box>
+          <Box paddingBottom={1}>
             <Box paddingX={1} display="flex" justifyContent="space-between">
               <Box display="flex">
                 <Typography variant="h3" fontWeight={700}>
@@ -98,25 +106,47 @@ export function DataContent() {
     [tractData],
   );
 
+  const toggleExpand = (index: number) => {
+    if (!expandedIndicators.includes(index)) {
+      setExpandedIndicators(expandedIndicators => [...expandedIndicators, index])
+    } else {
+      const copy = [...expandedIndicators]
+      const filteredCopy = copy.filter(i => i !== index)
+      setExpandedIndicators(filteredCopy)
+    }
+  }
+
   const indicatorChartGrid = useMemo(
     () => (
       <Grid container spacing={2}>
-        {indicatorFieldLabels.map(([label, field], index) => (
-          <Grid item xs={6} {...(isLastAndOddElement(index) ? { margin: 'auto' } : {})}>
-            <IndicatorChart
-              category={label}
-              value={parseFloat('' + tractData[0][field as keyof IpdTractData])}
-              countyAverage={meansByCounty[countyId][field as keyof IndicatorPercentages]}
-              regionalAverage={summaryByIndicator['mean'][field as keyof IndicatorPercentages]}
-              min={ipdMinMax[field].min}
-              max={ipdMinMax[field].max}
-              classifier={('' + tractData[0][(field.split('_')[0] + '_class') as keyof IpdTractData]) as Classifier}
-            />
-          </Grid>
-        ))}
+        {indicatorFieldLabels.map(([label, field], index) => {
+
+          const indicatorId = field as IndicatorIds
+          const expanded = expandedIndicators.includes(index)
+          const isOdd = index % 2 !== 0
+          const indicatorsToExpand = isOdd ? expandedIndicators.filter(expandedIndex => expandedIndex === index || expandedIndex === index - 1) : []
+          return (
+            <>
+              <IndicatorCard
+                index={index}
+                isLast={isLastAndOddElement(index)}
+                category={label}
+                value={parseFloat('' + tractData[0][field as keyof IpdTractData])}
+                countyAverage={meansByCounty[countyId][field as keyof IndicatorPercentages]}
+                regionalAverage={summaryByIndicator['mean'][field as keyof IndicatorPercentages]}
+                min={ipdMinMax[field].min}
+                max={ipdMinMax[field].max}
+                classifier={('' + tractData[0][(field.split('_')[0] + '_class') as keyof IpdTractData]) as Classifier}
+                toggleExpand={toggleExpand}
+                expanded={expanded}
+              />
+              {indicatorsToExpand.map(index => <IndicatorExpandableContent label={indicatorFieldLabels[index][0]} />)}
+            </>
+          )
+        })}
       </Grid>
     ),
-    [tractData],
+    [tractData, expandedIndicators],
   );
 
   return (

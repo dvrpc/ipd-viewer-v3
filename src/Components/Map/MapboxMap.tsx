@@ -76,6 +76,10 @@ function MapboxMap() {
     mapboxMap.setLayoutProperty('ipd-click', 'visibility', 'none');
     mapboxMap.setLayoutProperty('municipality-click', 'visibility', 'none');
     mapboxMap.setLayoutProperty('county-click', 'visibility', 'none');
+    mapboxMap.fitBounds([
+      [-76.09405517578125, 39.49211914385648],
+      [-74.32525634765625, 40.614734298694216],
+    ]);
   };
 
   useEffect(() => {
@@ -176,14 +180,18 @@ function MapboxMap() {
     };
 
     const centerMap = (coordinates: any) => {
-      mapboxMap.resize();
-      const geoMid = Math.floor(coordinates.length / 2);
-      const a = coordinates[0];
-      const b = coordinates[geoMid];
+      // mapboxMap.resize();
+      var bounds = coordinates.reduce(function (bounds: any, coord: any) {
+        return bounds.extend(coord);
+      }, new mapboxgl.LngLatBounds(coordinates[0], coordinates[0]));
 
-      mapboxMap.fitBounds([a, b], {
-        padding: { top: 0, bottom: 30, left: 0, right: 0 },
-        maxZoom: 10,
+      // const geoMid = Math.floor(coordinates.length / 2);
+      // const a = coordinates[0];
+      // const b = coordinates[geoMid];
+
+      mapboxMap.fitBounds(bounds, {
+        padding: 160,
+        maxZoom: 12
       });
     };
 

@@ -12,6 +12,18 @@ export const indicatorFieldLabelMapping = {
   Youth: 'y_pct',
 };
 
+export const expandableIndicatorMap = {
+  Disabled: false,
+  'Ethnic Minority': false,
+  Female: false,
+  'Foreign-Born': false,
+  'Limited English Proficiency (LEP)': false,
+  'Low Income': false,
+  'Older Adults': false,
+  'Racial Minority': true,
+  Youth: false,
+};
+
 export const TitleWrapper = styled(Box)(({ theme }) => ({
   ...theme.typography.body2,
   textAlign: 'center',

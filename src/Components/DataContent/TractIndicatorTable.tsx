@@ -29,6 +29,7 @@ const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
     backgroundColor: theme.palette.primary.dark,
     color: theme.palette.common.white,
+    fontWeight: 700
   },
   [`&.${tableCellClasses.body}`]: {
     fontSize: 14,
@@ -90,12 +91,9 @@ function TractIndicatorTable(props: Props) {
                 {row.indicator}
               </StyledTableCell>
               <StyledTableCell align="right">
-                <div>
-                  <span>{`${row.tractValue}%`}</span>
-                  {/* <span style={{ 'color': parseFloat(row.diff) < 0 ? 'red' : 'green' }}>{` (${row.diff})`}</span> */}
-                </div>
+                {`${row.tractValue}%`}
               </StyledTableCell>
-              <StyledTableCell align="right">{row.regionalAverage}</StyledTableCell>
+              <StyledTableCell align="right">{`${row.regionalAverage}%`}</StyledTableCell>
               <StyledTableCell align="right">{row.classification}</StyledTableCell>
               <StyledTableCell>
                 <svg width={CIRCLE_RADIUS * 2} height={CIRCLE_RADIUS * 2}>
