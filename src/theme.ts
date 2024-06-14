@@ -22,6 +22,11 @@ const theme = createTheme({
       dark: '#434343',
       light: '#ededed',
     },
+    secondary: {
+      main: '#8a8a8a',
+      dark: '#0c0c0c',
+      light: '#f5f5f5',
+    },
   },
 });
 

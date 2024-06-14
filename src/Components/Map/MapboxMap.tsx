@@ -8,12 +8,13 @@ import getLayers from './mapLayers';
 import { MouseEvent, IpdTractData } from '../../types';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { setIsLoading, setSelectedTractData } from '../../redux/slices/dataSlice';
+import { setIsLoading, setSelectedTractData, setTractBreakdown } from '../../redux/slices/dataSlice';
 import { SIDEBAR_WIDTH, mapOptionLayerMap } from '../../consts';
 import { getCountyTractData, getMunicipalityTractData } from './utils';
 import { setSelectedMunicipality } from '../../redux/slices/sidebarSlice';
 import RemoveSelectionPopup from './RemoveSelectionPopup';
 import Legend from './Legend';
+import { getCensusBreakdown } from '../../api/acs';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -179,11 +180,19 @@ function MapboxMap() {
       dispatch(setIsLoading(false));
     };
 
+    const populateCensusBreakdown = async (geoid: string) => {
+      const breakdown = await getCensusBreakdown(geoid);
+      if (breakdown) dispatch(setTractBreakdown(breakdown));
+    };
+
     const centerMap = (coordinates: any) => {
       // mapboxMap.resize();
-      var bounds = coordinates.reduce(function (bounds: any, coord: any) {
-        return bounds.extend(coord);
-      }, new mapboxgl.LngLatBounds(coordinates[0], coordinates[0]));
+      var bounds = coordinates.reduce(
+        function (bounds: any, coord: any) {
+          return bounds.extend(coord);
+        },
+        new mapboxgl.LngLatBounds(coordinates[0], coordinates[0]),
+      );
 
       // const geoMid = Math.floor(coordinates.length / 2);
       // const a = coordinates[0];
@@ -191,7 +200,7 @@ function MapboxMap() {
 
       mapboxMap.fitBounds(bounds, {
         padding: 160,
-        maxZoom: 12
+        maxZoom: 12,
       });
     };
 
@@ -236,6 +245,7 @@ function MapboxMap() {
 
       setClickId(tractId);
       if (isDefaultLayer) {
+        populateCensusBreakdown(properties.geoid20);
         dispatch(setSelectedTractData([properties]));
       } else if (layer === 'municipalities') {
         populateTractsFromMunicipalitySelection(properties.geoid, properties.name);

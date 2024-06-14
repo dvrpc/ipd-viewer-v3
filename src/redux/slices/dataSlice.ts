@@ -1,16 +1,18 @@
-import { PayloadAction, createSlice } from '@reduxjs/toolkit';
-import { IpdTractData, MapOptions, SidebarOptions } from '../../types';
+import { Action, PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { IpdTractData, MapOptions, SidebarOptions, CensusBreakdown } from '../../types';
 
 interface DataState {
   selectedTractData: IpdTractData[];
   isLoading: boolean;
   selectedLayer: MapOptions;
+  censusBreakdown: CensusBreakdown;
 }
 
 const initialState: DataState = {
   selectedTractData: [] as IpdTractData[],
   isLoading: false,
   selectedLayer: 'Census Tracts',
+  censusBreakdown: {} as CensusBreakdown,
 };
 
 export const dataSlice = createSlice({
@@ -35,10 +37,16 @@ export const dataSlice = createSlice({
         selectedLayer: action.payload,
       };
     },
+    setTractBreakdown: (state, action: PayloadAction<CensusBreakdown>) => {
+      return {
+        ...state,
+        censusBreakdown: action.payload,
+      };
+    },
   },
 });
 
 // Action creators are generated for each case reducer function
-export const { setSelectedTractData, setIsLoading, setSelectedLayer } = dataSlice.actions;
+export const { setSelectedTractData, setIsLoading, setSelectedLayer, setTractBreakdown } = dataSlice.actions;
 
 export default dataSlice.reducer;

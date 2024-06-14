@@ -41,7 +41,6 @@ const ScrollableDataContent = styled(Box)(({ theme }) => ({
   overflowY: 'auto',
 }));
 
-
 const indicatorFieldLabels = Object.entries(indicatorFieldLabelMapping);
 
 function isLastAndOddElement(index: number) {
@@ -56,7 +55,7 @@ export function DataContent() {
 
   const isLoading = useAppSelector((state) => state.data.isLoading);
   const [isChart, setIsChart] = useState<boolean>(tractData.length === 1);
-  const [expandedIndicators, setExpandedIndicators] = useState<number[]>([])
+  const [expandedIndicators, setExpandedIndicators] = useState<number[]>([]);
 
   const countyId = tractData[0].statefp + tractData[0].countyfp;
 
@@ -66,7 +65,7 @@ export function DataContent() {
     }
 
     if (!isChart && tractData.length === 1) {
-      setIsChart(true)
+      setIsChart(true);
     }
 
     if (selectedLayer !== selectedMapOption) {
@@ -108,23 +107,29 @@ export function DataContent() {
 
   const toggleExpand = (index: number) => {
     if (!expandedIndicators.includes(index)) {
-      setExpandedIndicators(expandedIndicators => [...expandedIndicators, index])
+      const copy = [...expandedIndicators];
+      const isOdd = index % 2 !== 0;
+      const pairedIndex = isOdd ? 1 : -1;
+      const filteredCopy = copy.filter((i) => i !== index - pairedIndex);
+      filteredCopy.push(index);
+      setExpandedIndicators(filteredCopy);
+
+      setExpandedIndicators((expandedIndicators) => [...expandedIndicators, index]);
     } else {
-      const copy = [...expandedIndicators]
-      const filteredCopy = copy.filter(i => i !== index)
-      setExpandedIndicators(filteredCopy)
+      const copy = [...expandedIndicators];
+      const filteredCopy = copy.filter((i) => i !== index);
+      setExpandedIndicators(filteredCopy);
     }
-  }
+  };
 
   const indicatorChartGrid = useMemo(
     () => (
       <Grid container spacing={2}>
         {indicatorFieldLabels.map(([label, field], index) => {
-
-          const indicatorId = field as IndicatorIds
-          const expanded = expandedIndicators.includes(index)
-          const isOdd = index % 2 !== 0
-          const indicatorsToExpand = isOdd ? expandedIndicators.filter(expandedIndex => expandedIndex === index || expandedIndex === index - 1) : []
+          const expanded = expandedIndicators.includes(index);
+          const isOdd = index % 2 !== 0;
+          const hasFirst = expandedIndicators.filter((i) => i == index - 1).length > 0;
+          const hasSecond = expandedIndicators.filter((i) => i == index).length > 0;
           return (
             <>
               <IndicatorCard
@@ -140,9 +145,15 @@ export function DataContent() {
                 toggleExpand={toggleExpand}
                 expanded={expanded}
               />
-              {indicatorsToExpand.map(index => <IndicatorExpandableContent label={indicatorFieldLabels[index][0]} />)}
+              {isOdd && (
+                <>
+                  <IndicatorExpandableContent label={indicatorFieldLabels[index - 1][0]} open={hasFirst} />
+                  <IndicatorExpandableContent label={indicatorFieldLabels[index][0]} open={hasSecond} />
+                </>
+              )}
+              {/* {expandedIndicators.map(index => <IndicatorExpandableContent label={indicatorFieldLabels[index][0]} open/>)} */}
             </>
-          )
+          );
         })}
       </Grid>
     ),

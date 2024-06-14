@@ -1,4 +1,4 @@
-import { IndicatorIds, IndicatorLabels, MapOptions } from './types';
+import { CensusBreakdown, CensusTranslatedVariables, IndicatorIds, IndicatorLabels, MapOptions, t } from './types';
 
 export const HEADER_HEIGHT = 60;
 export const SIDEBAR_WIDTH = 66;
@@ -28,11 +28,30 @@ export const indicatorAbbreviationsMap = {
   y: 'Youth',
 } as Record<string, IndicatorLabels>;
 
-
 export const mapOptions: MapOptions[] = ['Census Tracts', 'Municipalities', 'Counties'];
 
 export const mapOptionLayerMap = {
   'Census Tracts': 'ipd-fill',
   Municipalities: 'municipality-fill',
   Counties: 'county-fill',
+};
+
+export const CensusVariableMap = t({
+  B02001_001E: 'rm_uni',
+  B02001_003E: 'blk_est',
+  B02001_004E: 'aia_est',
+  B02001_005E: 'asn_est',
+  B02001_006E: 'hpi_est',
+  B02001_007E: 'oth_est',
+  B02001_008E: 'two_est',
+});
+
+export const emptyCensusBreakdown: CensusBreakdown = {
+  rm_uni: 0,
+  blk_est: 0,
+  aia_est: 0,
+  asn_est: 0,
+  hpi_est: 0,
+  oth_est: 0,
+  two_est: 0,
 };

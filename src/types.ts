@@ -1,4 +1,5 @@
 import { AnyLayer, MapMouseEvent, MapboxGeoJSONFeature, EventData, AnySourceData } from 'mapbox-gl';
+import { CensusVariableMap } from './consts';
 
 export type SidebarOptions = '' | 'Filters' | 'Map Options';
 export type IndicatorLabels =
@@ -128,6 +129,16 @@ export interface IpdTractData {
   total_pop?: number;
 }
 
+export interface CensusBreakdown {
+  rm_uni: number;
+  blk_est: number;
+  aia_est: number;
+  asn_est: number;
+  hpi_est: number;
+  oth_est: number;
+  two_est: number;
+}
+
 export interface IndicatorPercentages {
   d_pct: number;
   em_pct: number;
@@ -158,3 +169,9 @@ export interface IpdMinMax {
     max: number;
   };
 }
+export function t<V extends string, T extends { [key in string]: V }>(o: T): T {
+  return o;
+}
+
+export type CensusVariables = keyof typeof CensusVariableMap;
+export type CensusTranslatedVariables = (typeof CensusVariableMap)[CensusVariables];
