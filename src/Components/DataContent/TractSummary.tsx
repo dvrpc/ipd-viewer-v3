@@ -20,7 +20,7 @@ function TractSummary(props: Props) {
         <a
           href={`https://data.census.gov/cedsci/table?g=1400000US${tractData.geoid20}&hidePreview=true&tid=ACSDP5Y2022.DP05&table=DP05`}
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
         >
           {tractData.name}
         </a>

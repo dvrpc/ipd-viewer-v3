@@ -15,6 +15,9 @@ const theme = createTheme({
       fontSize: '18px',
       color: '#434343',
     },
+    body1: {
+      fontSize: '14px'
+    }
   },
   palette: {
     primary: {

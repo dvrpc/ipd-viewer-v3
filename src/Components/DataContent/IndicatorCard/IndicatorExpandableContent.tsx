@@ -1,9 +1,8 @@
-import { Box, CSSObject, Card, Collapse, Grid, Paper, Theme, Typography, styled } from '@mui/material';
-import { useEffect } from 'react';
-import { getCensusBreakdown } from '../../../api/acs';
-import EthnicMinorityBreakdown from './IndicatorBreakdown/EthnicMinorityBreakdown';
-import { CensusBreakdown } from '../../../types';
+import { Card, Collapse, Grid, styled } from '@mui/material';
 import { useAppSelector } from '../../../redux/hooks';
+import { IndicatorLabels } from '../../../types';
+import Breakdown from './Breakdown';
+import { racialMinorityBreakdown, youthBreakdown } from './consts';
 
 const Item = styled(Card)(({ theme }) => ({
   backgroundColor: theme.palette.secondary.light,
@@ -14,19 +13,18 @@ const Item = styled(Card)(({ theme }) => ({
 }));
 
 interface Props {
-  label: string;
+  label: IndicatorLabels;
   open: boolean;
 }
 
 function IndicatorExpandableContent(props: Props) {
-  const censusBreakdown = useAppSelector((state) => state.data.censusBreakdown);
   const { label, open } = props;
 
   const indicatorContentMap = {
-    'Racial Minority': <div></div>,
-    'Ethnic Minority': <EthnicMinorityBreakdown censusBreakdown={censusBreakdown} />,
+    'Racial Minority': <Breakdown labelMap={racialMinorityBreakdown} />,
+    'Ethnic Minority': <></>,
     'Low Income': <div></div>,
-    Youth: <div></div>,
+    Youth: <Breakdown labelMap={youthBreakdown} />,
     'Older Adults': <div></div>,
     Female: <div></div>,
     'Foreign-Born': <div></div>,

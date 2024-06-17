@@ -87,7 +87,7 @@ export function DataContent() {
     () =>
       tractData.map((tract, index) => {
         return (
-          <Box paddingBottom={1}>
+          <Box key={index + '_' + tract.geoid20} paddingBottom={1}>
             <Box paddingX={1} display="flex" justifyContent="space-between">
               <Box display="flex">
                 <Typography variant="h3" fontWeight={700}>

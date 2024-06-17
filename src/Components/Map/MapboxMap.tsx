@@ -1,6 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
-import { Map, NavigationControl, Popup } from 'mapbox-gl'; // eslint-disable-line import/no-webpack-loader-syntax
-import mapboxgl from 'mapbox-gl';
+import mapboxgl, { Map, NavigationControl, Popup } from 'mapbox-gl';  
 import { Box } from '@mui/material';
 import { CustomNavigationControl } from './CustomNavigationControl';
 import sources from './mapSources';
@@ -187,7 +186,7 @@ function MapboxMap() {
 
     const centerMap = (coordinates: any) => {
       // mapboxMap.resize();
-      var bounds = coordinates.reduce(
+      const bounds = coordinates.reduce(
         function (bounds: any, coord: any) {
           return bounds.extend(coord);
         },

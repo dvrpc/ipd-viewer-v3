@@ -1,5 +1,5 @@
 import { AnyLayer, MapMouseEvent, MapboxGeoJSONFeature, EventData, AnySourceData } from 'mapbox-gl';
-import { CensusVariableMap } from './consts';
+import { censusVariableMap } from './consts';
 
 export type SidebarOptions = '' | 'Filters' | 'Map Options';
 export type IndicatorLabels =
@@ -129,14 +129,26 @@ export interface IpdTractData {
   total_pop?: number;
 }
 
+export type CensusBreakdown2 = Record<CensusTranslatedVariables, number>
+
 export interface CensusBreakdown {
-  rm_uni: number;
-  blk_est: number;
-  aia_est: number;
-  asn_est: number;
-  hpi_est: number;
-  oth_est: number;
-  two_est: number;
+  rm_blk_est: number;
+  rm_aia_est: number;
+  rm_asn_est: number;
+  rm_hpi_est: number;
+  rm_oth_est: number;
+  rm_two_est: number;
+  y_un3_est: number;
+  y_3to4_est: number;
+  y_5_est: number;
+  y_6to8_est: number;
+  y_9to11_est: number;
+  y_12to14_est: number;
+  y_15to17_est: number;
+  oa_65to74_est: number;
+  oa_75to84_est: number;
+  oa_ov85_est: number;
+
 }
 
 export interface IndicatorPercentages {
@@ -173,5 +185,5 @@ export function t<V extends string, T extends { [key in string]: V }>(o: T): T {
   return o;
 }
 
-export type CensusVariables = keyof typeof CensusVariableMap;
-export type CensusTranslatedVariables = (typeof CensusVariableMap)[CensusVariables];
+export type CensusVariables = keyof typeof censusVariableMap;
+export type CensusTranslatedVariables = (typeof censusVariableMap)[CensusVariables];
