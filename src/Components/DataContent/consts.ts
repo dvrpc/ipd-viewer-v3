@@ -1,16 +1,15 @@
 import { Box, styled } from '@mui/material';
 
 export const indicatorFieldLabelMapping = {
-  Disabled: 'd_pct',
   'Racial Minority': 'rm_pct',
+  'Ethnic Minority': 'em_pct',
+  'Low Income': 'li_pct',
+  Disabled: 'd_pct',
   Female: 'f_pct',
   'Foreign-Born': 'fb_pct',
-  'Limited English Proficiency (LEP)': 'le_pct',
-  'Low Income': 'li_pct',
   'Older Adults': 'oa_pct',
   Youth: 'y_pct',
-  'Ethnic Minority': 'em_pct',
-
+  'Limited English Proficiency (LEP)': 'le_pct',
 };
 
 export const expandableIndicatorMap = {

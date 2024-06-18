@@ -2,7 +2,13 @@ import { Card, Collapse, Grid, styled } from '@mui/material';
 import { useAppSelector } from '../../../redux/hooks';
 import { IndicatorLabels } from '../../../types';
 import Breakdown from './Breakdown';
-import { racialMinorityBreakdown, youthBreakdown } from './consts';
+import {
+  disabilityBreakdown,
+  lowIncomeBreakdown,
+  olderAdultsBreakdown,
+  racialMinorityBreakdown,
+  youthBreakdown,
+} from './consts';
 
 const Item = styled(Card)(({ theme }) => ({
   backgroundColor: theme.palette.secondary.light,
@@ -23,13 +29,14 @@ function IndicatorExpandableContent(props: Props) {
   const indicatorContentMap = {
     'Racial Minority': <Breakdown labelMap={racialMinorityBreakdown} />,
     'Ethnic Minority': <></>,
-    'Low Income': <div></div>,
+    'Low Income': <Breakdown labelMap={lowIncomeBreakdown} />,
     Youth: <Breakdown labelMap={youthBreakdown} />,
-    'Older Adults': <div></div>,
+    'Older Adults': <Breakdown labelMap={olderAdultsBreakdown} />,
     Female: <div></div>,
     'Foreign-Born': <div></div>,
     'Limited English Proficiency (LEP)': <div></div>,
-    Disabled: <div></div>,
+    Disabled: <Breakdown labelMap={disabilityBreakdown} />,
+    'Indicators of Potential Disadvantage': <></>,
   };
 
   const content = indicatorContentMap[label];

@@ -1,4 +1,4 @@
-import { CensusBreakdown, CensusBreakdown2, CensusTranslatedVariables, CensusVariables, IndicatorIds, IndicatorLabels, MapOptions, t } from './types';
+import { CensusTranslatedVariables, IndicatorIds, IndicatorLabels, MapOptions } from './types';
 
 export const HEADER_HEIGHT = 60;
 export const SIDEBAR_WIDTH = 66;
@@ -36,44 +36,38 @@ export const mapOptionLayerMap = {
   Counties: 'county-fill',
 };
 
-// type abc = Record<CensusVariables, CensusTranslatedVariables>
-
-export const censusVariableMap = t({
+export const censusVariableMap = {
   B02001_003E: 'rm_blk_est',
   B02001_004E: 'rm_aia_est',
   B02001_005E: 'rm_asn_est',
   B02001_006E: 'rm_hpi_est',
   B02001_007E: 'rm_oth_est',
   B02001_008E: 'rm_two_est',
-  B09001_004E: 'y_un3_est',
+  B09001_003E: 'y_un3_est',
+  B09001_004E: 'y_3to4_est',
   B09001_005E: 'y_5_est',
   B09001_006E: 'y_6to8_est',
   B09001_007E: 'y_9to11_est',
   B09001_008E: 'y_12to14_est',
   B09001_009E: 'y_15to17_est',
-  DP05_0015E: 'oa_65to74_est',
-  DP05_0016E: 'oa_75to84_est',
-  DP05_0017E: 'oa_ov85_est',
-});
+  S0101_C01_015E: 'oa_65to69_est',
+  S0101_C01_016E: 'oa_70to74_est',
+  S0101_C01_017E: 'oa_75to79_est',
+  S0101_C01_018E: 'oa_80to84_est',
+  S0101_C01_019E: 'oa_ov85_est',
+  S1701_C01_038E: 'li_50pl_est',
+  S1701_C01_039E: 'li_125pl_est',
+  S1701_C01_040E: 'li_150pl_est',
+  S1701_C01_041E: 'li_185pl_est',
+  S1701_C01_042E: 'li_200pl_est',
+  S1810_C02_019E: 'd_hearing_est',
+  S1810_C02_029E: 'd_vision_est',
+  S1810_C02_039E: 'd_cognitive_est',
+  S1810_C02_047E: 'd_ambulatory_est',
+  S1810_C02_055E: 'd_self_est',
+  S1810_C02_063E: 'd_ind_est',
+} as const;
 
-
-const empty = Object.values(censusVariableMap).reduce((acc: CensusBreakdown2, curr) => (acc[curr] = 0, acc), {})
-
-export const emptyCensusBreakdown: CensusBreakdown = {
-  rm_blk_est: 0,
-  rm_aia_est: 0,
-  rm_asn_est: 0,
-  rm_hpi_est: 0,
-  rm_oth_est: 0,
-  rm_two_est: 0,
-  y_un3_est: 0,
-  y_3to4_est: 0,
-  y_5_est: 0,
-  y_6to8_est: 0,
-  y_9to11_est: 0,
-  y_12to14_est: 0,
-  y_15to17_est: 0,
-  oa_65to74_est: 0,
-  oa_75to84_est: 0,
-  oa_ov85_est: 0,
-};
+export const emptyCensusBreakdown = Object.fromEntries(
+  Object.values(censusVariableMap).map((field) => [field as CensusTranslatedVariables, 0]),
+) as Record<CensusTranslatedVariables, number>;
