@@ -29,10 +29,6 @@ const ipdMinMax: IpdMinMax = _ipdMinMax;
 const summaryByIndicator: SummaryByIndicator = _summaryByIndicator;
 const meansByCounty: MeansByCounty = _meansByCounty;
 
-type SummaryMap = {
-  [key in MapOptions]: JSX.Element;
-};
-
 const ScrollableDataContent = styled(Box)(({ theme }) => ({
   ...theme.typography.body2,
   paddingLeft: 16,
@@ -42,10 +38,6 @@ const ScrollableDataContent = styled(Box)(({ theme }) => ({
 }));
 
 const indicatorFieldLabels = Object.entries(indicatorFieldLabelMapping);
-
-function isLastAndOddElement(index: number) {
-  return index == indicatorFieldLabels.length - 1 && index % 2 == 0; //even number is odd in this case
-}
 
 export function DataContent() {
   const dispatch = useAppDispatch();
@@ -130,11 +122,12 @@ export function DataContent() {
           const isOdd = index % 2 !== 0;
           const hasFirst = expandedIndicators.filter((i) => i == index - 1).length > 0;
           const hasSecond = expandedIndicators.filter((i) => i == index).length > 0;
+          const isLast = index == indicatorFieldLabels.length - 1
           return (
             <>
               <IndicatorCard
                 index={index}
-                isLast={isLastAndOddElement(index)}
+                isLast={isLast}
                 category={label}
                 value={parseFloat('' + tractData[0][field as keyof IpdTractData])}
                 countyAverage={meansByCounty[countyId][field as keyof IndicatorPercentages]}
@@ -151,6 +144,7 @@ export function DataContent() {
                   <IndicatorExpandableContent label={indicatorFieldLabels[index][0]} open={hasSecond} />
                 </>
               )}
+              {isLast && <IndicatorExpandableContent label={indicatorFieldLabels[index][0]} open={hasSecond} />}
               {/* {expandedIndicators.map(index => <IndicatorExpandableContent label={indicatorFieldLabels[index][0]} open/>)} */}
             </>
           );

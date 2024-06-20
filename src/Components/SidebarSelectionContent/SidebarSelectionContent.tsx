@@ -3,15 +3,14 @@ import MuiDrawer from '@mui/material/Drawer';
 
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import IndicatorRadioGroup from './IndicatorRadioGroup';
-import { HEADER_HEIGHT } from '../../consts';
+import { DRAWER_WIDTH, HEADER_HEIGHT } from '../../consts';
 import CloseIcon from '@mui/icons-material/Close';
 import { setSelectedContent } from '../../redux/slices/sidebarSlice';
 import MapOptionRadioGroup from './MapOptionRadioGroup';
 
-const drawerWidth = 360;
 
 const openedMixin = (theme: Theme): CSSObject => ({
-  width: drawerWidth,
+  width: DRAWER_WIDTH,
   transition: theme.transitions.create('width', {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.enteringScreen,
@@ -36,7 +35,7 @@ const closedMixin = (theme: Theme): CSSObject => ({
 const Drawer = styled(MuiDrawer, {
   shouldForwardProp: (prop) => prop !== 'open',
 })(({ theme, open }) => ({
-  width: drawerWidth,
+  width: DRAWER_WIDTH,
   position: 'absolute',
   height: `calc(100vh - ${HEADER_HEIGHT}px)`,
   zIndex: 1000,

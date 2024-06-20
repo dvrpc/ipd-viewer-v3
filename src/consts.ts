@@ -1,20 +1,71 @@
-import { CensusTranslatedVariables, IndicatorIds, IndicatorLabels, MapOptions } from './types';
+import { CensusTranslatedVariables, IndicatorIds, IndicatorInfo, IndicatorLabels, MapOptions } from './types';
 
 export const HEADER_HEIGHT = 60;
 export const SIDEBAR_WIDTH = 66;
+export const DRAWER_WIDTH = 360;
 
 export const indicatorOptionMap = {
-  racial_minority: 'Racial Minority',
-  ethnic_minority: 'Ethnic Minority',
-  low_income: 'Low Income',
-  ipd_default: 'Indicators of Potential Disadvantage',
-  youth: 'Youth',
-  older_adults: 'Older Adults',
-  female: 'Female',
-  foreign_born: 'Foreign-Born',
-  lep: 'Limited English Proficiency (LEP)',
-  disabled: 'Disabled',
-} as Record<IndicatorIds, IndicatorLabels>;
+  racial_minority: {
+    label: 'Racial Minority',
+    ej: true,
+    title6: true,
+    additional: false
+  },
+  ethnic_minority: {
+    label: 'Ethnic Minority',
+    ej: true,
+    title6: true,
+    additional: false
+  },
+  low_income: {
+    label: 'Low Income',
+    ej: true,
+    title6: false,
+    additional: false
+  },
+  foreign_born: {
+    label: 'Foreign-Born',
+    ej: false,
+    title6: true,
+    additional: false
+  },
+  lep: {
+    label: 'Limited English Proficiency (LEP)',
+    ej: false,
+    title6: false,
+    additional: true
+  },
+  disabled: {
+    label: 'Disabled',
+    ej: false,
+    title6: false,
+    additional: true
+  },
+  older_adults: {
+    label: 'Older Adults',
+    ej: false,
+    title6: false,
+    additional: true
+  },
+  female: {
+    label: 'Female',
+    ej: false,
+    title6: false,
+    additional: true
+  },
+  youth: {
+    label: 'Youth',
+    ej: false,
+    title6: false,
+    additional: true
+  },
+  ipd_default: {
+    label: 'All Indicators Combined',
+    ej: false,
+    title6: false,
+    additional: false
+  },
+} as Record<IndicatorIds, IndicatorInfo>;
 
 export const indicatorAbbreviationsMap = {
   d: 'Disabled',

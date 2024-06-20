@@ -3,7 +3,7 @@ import { censusVariableMap } from './consts';
 
 export type SidebarOptions = '' | 'Filters' | 'Map Options';
 export type IndicatorLabels =
-  | 'Indicators of Potential Disadvantage'
+  | 'All Indicators Combined'
   | 'Youth'
   | 'Older Adults'
   | 'Female'
@@ -25,6 +25,13 @@ export type IndicatorIds =
   | 'lep'
   | 'disabled'
   | 'low_income';
+
+export interface IndicatorInfo {
+  label: IndicatorLabels,
+  ej: boolean,
+  title6: boolean,
+  additional: boolean
+}
 export type MapOptions = 'Census Tracts' | 'Municipalities' | 'Counties';
 
 export interface SourceMap {

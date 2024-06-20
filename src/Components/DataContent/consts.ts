@@ -4,12 +4,12 @@ export const indicatorFieldLabelMapping = {
   'Racial Minority': 'rm_pct',
   'Ethnic Minority': 'em_pct',
   'Low Income': 'li_pct',
-  Disabled: 'd_pct',
-  Female: 'f_pct',
   'Foreign-Born': 'fb_pct',
-  'Older Adults': 'oa_pct',
-  Youth: 'y_pct',
   'Limited English Proficiency (LEP)': 'le_pct',
+  Disabled: 'd_pct',
+  'Older Adults': 'oa_pct',
+  Female: 'f_pct',
+  Youth: 'y_pct',
 };
 
 export const expandableIndicatorMap = {

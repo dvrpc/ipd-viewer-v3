@@ -1,35 +1,22 @@
-import { Box } from '@mui/material';
-import './App.css';
-import MapboxMap from './Components/Map/MapboxMap';
-import Sidebar from './Components/Sidebar/Sidebar';
-import Header from './Components/Header/Header';
-import { DataContent } from './Components/DataContent/DataContent';
-import SidebarSelectionContent from './Components/SidebarSelectionContent/SidebarSelectionContent';
-import { HEADER_HEIGHT, SIDEBAR_WIDTH } from './consts';
-import { useAppSelector } from './redux/hooks';
-import LandingContent from './Components/LandingContent/LandingContent';
+// import { Box } from '@mui/material';
+// import './App.css';
+// import MapboxMap from './Components/Map/MapboxMap';
+// import Sidebar from './Components/Sidebar/Sidebar';
+// import Header from './Components/Header/Header';
+// import { DataContent } from './Components/DataContent/DataContent';
+// import SidebarSelectionContent from './Components/SidebarSelectionContent/SidebarSelectionContent';
+// import { HEADER_HEIGHT, SIDEBAR_WIDTH } from './consts';
+// import { useAppSelector } from './redux/hooks';
+// import LandingContent from './Components/LandingContent/LandingContent';
+// import Dashboard from './Components/Dashboard';
 
-function App() {
-  const tractData = useAppSelector((state) => state.data.selectedTractData);
-  return (
-    <Box display="flex" flexDirection="column" height="100vh">
-      <Header />
-      <SidebarSelectionContent />
-      <Sidebar />
-      <Box
-        className="main-content"
-        left="66px"
-        position="relative"
-        width={`calc(100% - ${SIDEBAR_WIDTH}px)`}
-        height={`calc(100% - ${HEADER_HEIGHT}px)`}
-      >
-        <MapboxMap />
-        <Box className="data-content" boxShadow={2} zIndex={1} width="40%">
-          {Object.keys(tractData).length ? <DataContent /> : <LandingContent />}
-        </Box>
-      </Box>
-    </Box>
-  );
-}
+// function App() {
+//   return (
+//     <Box display="flex" flexDirection="column" height="100vh">
+//       <Header />
+//       <Dashboard />
+//     </Box>
+//   );
+// }
 
-export default App;
+// export default App;
