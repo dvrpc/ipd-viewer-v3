@@ -6,19 +6,19 @@ import IndicatorClassifierBuckets from './IndicatorClassifierBuckets';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 
-interface Props {
+type Props = {
   index: number;
   isLast: boolean;
   category: string;
   value: number;
-  countyAverage: number;
   regionalAverage: number;
   min: number;
   max: number;
   classifier: Classifier;
+  expandable: boolean;
   expanded: boolean;
   toggleExpand: (index: number) => void;
-}
+};
 
 const Item = styled(Card, {
   shouldForwardProp: (prop) => prop !== 'expanded',
@@ -28,6 +28,13 @@ const Item = styled(Card, {
   padding: theme.spacing(1),
   textAlign: 'center',
   color: theme.palette.text.secondary,
+}));
+
+const PrintItem = styled(Box)(({ theme }) => ({
+  border: '1px solid rgba(0, 0, 0, 0.12)',
+  textAlign: 'center',
+  color: theme.palette.text.secondary,
+  padding: 4,
 }));
 
 const ExpandDropdown = styled(Box)(({ theme }) => ({
@@ -47,22 +54,10 @@ function IndicatorCard(props: Props) {
   const [divWidth, setDivWidth] = useState(0);
   const divRef = useRef(null);
 
-  const {
-    index,
-    isLast,
-    category,
-    value,
-    countyAverage,
-    regionalAverage,
-    min,
-    max,
-    classifier,
-    expanded,
-    toggleExpand,
-  } = props;
+  const { index, isLast, category, value, regionalAverage, min, max, classifier, expandable, expanded, toggleExpand } =
+    props;
 
-  const width = divWidth;
-  const buffer = 50;
+  const width = expandable ? divWidth : 300;
 
   useEffect(() => {
     if (!divRef.current) return;
@@ -76,18 +71,24 @@ function IndicatorCard(props: Props) {
     return () => window.removeEventListener('resize', getWidth);
   }, []);
 
-  return (
-    <Grid item xs={6} {...(isLast ? { margin: 'auto' } : {})}>
-      <Item expanded={expanded}>
-        <div ref={divRef}></div>
-        <Typography variant="h3">{category}</Typography>
-        <IndicatorScale width={width} value={value} regionalAverage={regionalAverage} min={min} max={max} />
-        <br />
-        <IndicatorClassifierBuckets width={width} classifier={classifier} />
+  const content = (
+    <>
+      <div ref={divRef}></div>
+      <Typography variant="h3">{category}</Typography>
+      <IndicatorScale width={width} value={value} regionalAverage={regionalAverage} min={min} max={max} />
+      <br />
+      <IndicatorClassifierBuckets width={width} classifier={classifier} />
+      {expandable && (
         <ExpandDropdown onClick={() => toggleExpand(index)}>
           {expanded ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
         </ExpandDropdown>
-      </Item>
+      )}
+    </>
+  );
+
+  return (
+    <Grid item xs={6} {...(isLast ? { margin: 'auto' } : {})}>
+      {expandable ? <Item expanded={expanded}>{content}</Item> : <PrintItem>{content}</PrintItem>}
     </Grid>
   );
 }

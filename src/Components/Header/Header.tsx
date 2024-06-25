@@ -2,7 +2,10 @@ import { Box, Button, Typography, styled } from '@mui/material';
 import { HEADER_HEIGHT } from '../../consts';
 import HomeIcon from '@mui/icons-material/Home';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom';
+import PrintButton from '../Print/PrintButton';
+import { useAppSelector } from '../../redux/hooks';
+import PrintComponent from '../Print/PrintComponent';
 
 const StyledHomeButton = styled(Button)(({ theme }) => ({
   marginRight: 12,
@@ -10,25 +13,24 @@ const StyledHomeButton = styled(Button)(({ theme }) => ({
   '&:hover': {
     background: theme.palette.primary.light,
   },
-  paddingLeft: 12
+  paddingLeft: 12,
 }));
 
 function Header() {
   const location = useLocation();
   const navigate = useNavigate();
-
-  const isHome = location.pathname === '/'
+  const tractData = useAppSelector((state) => state.data.selectedTractData);
+  const isHome = location.pathname === '/';
 
   const handleClick = () => {
-    navigate(isHome ? '/map' : '/')
-  }
+    navigate(isHome ? '/map' : '/');
+  };
 
-  console.log(location.pathname)
   return (
     <Box
       display="flex"
       alignItems="center"
-      justifyContent='space-between'
+      justifyContent="space-between"
       width="100%"
       height={HEADER_HEIGHT}
       bgcolor="#434343"
@@ -41,20 +43,24 @@ function Header() {
           Equity Analysis for the Greater Philadelphia Region
         </Typography>
       </Box>
-      {isHome ?
-        <StyledHomeButton
-          onClick={handleClick}
-          variant="contained">
+      {isHome ? (
+        <StyledHomeButton onClick={handleClick} variant="contained">
           <LocationOnIcon />
-          <Typography marginLeft={1} variant='body1'>View Map</Typography>
+          <Typography marginLeft={1} variant="body1">
+            View Map
+          </Typography>
         </StyledHomeButton>
-        :
-        <StyledHomeButton
-          onClick={handleClick}
-          variant="contained">
-          <HomeIcon />
-          <Typography marginLeft={1} variant='body1'>Home</Typography>
-        </StyledHomeButton>}
+      ) : (
+        <Box>
+          {tractData.length > 0 && <PrintComponent />}
+          <StyledHomeButton onClick={handleClick} variant="contained">
+            <HomeIcon />
+            <Typography marginLeft={1} variant="body1">
+              Home
+            </Typography>
+          </StyledHomeButton>
+        </Box>
+      )}
     </Box>
   );
 }
