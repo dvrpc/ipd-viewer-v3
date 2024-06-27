@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
-import mapboxgl, { Map, NavigationControl, Popup } from 'mapbox-gl';  
+import mapboxgl, { Map, MapBoxZoomEvent, NavigationControl, Popup } from 'mapbox-gl';
 import { Box } from '@mui/material';
 import { CustomNavigationControl } from './CustomNavigationControl';
 import sources from './mapSources';
@@ -14,6 +14,7 @@ import { setSelectedMunicipality } from '../../redux/slices/sidebarSlice';
 import RemoveSelectionPopup from './RemoveSelectionPopup';
 import Legend from './Legend';
 import { getCensusBreakdown } from '../../api/acs';
+import { useSearchParams } from "react-router-dom";
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -35,11 +36,13 @@ const popup = new Popup({
 
 function MapboxMap() {
   const dispatch = useAppDispatch();
-
+  const [searchParams, _setSearchParams] = useSearchParams();
   const [hoverId, _setHoverId] = useState<string>('');
   const [clickId, _setClickId] = useState<string>('');
   const sidebarFilters = useAppSelector((state) => state.sidebar);
 
+
+  const searchParamsRef = useRef(searchParams);
   const clickIdRef = useRef(clickId);
   const hoverIdRef = useRef(hoverId);
 
@@ -52,6 +55,11 @@ function MapboxMap() {
     clickIdRef.current = id;
     _setClickId(id);
   };
+
+  const setSearchParams = (params: URLSearchParams) => {
+    searchParamsRef.current = params
+    _setSearchParams(params)
+  }
 
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<Map>();
@@ -82,6 +90,71 @@ function MapboxMap() {
     ]);
   };
 
+  const resetFeatureStates = () => {
+    const mapboxMap = map.current;
+    if (!mapboxMap) return;
+    mapboxMap.removeFeatureState({
+      source: 'ipd',
+    });
+    mapboxMap.removeFeatureState({
+      source: 'boundaries',
+      sourceLayer: 'municipalities',
+    });
+    mapboxMap.removeFeatureState({
+      source: 'boundaries',
+      sourceLayer: 'county',
+    });
+  }
+
+  const setHover = (hover: boolean, layer: string) => {
+    const mapboxMap = map.current;
+    if (!mapboxMap) return;
+
+    const isDefaultLayer = layer === 'ipd-fill';
+
+    mapboxMap.setFeatureState(
+      {
+        source: isDefaultLayer ? 'ipd' : 'boundaries',
+        ...(!isDefaultLayer && { sourceLayer: layer }),
+        id: hoverIdRef.current,
+      },
+      { hover: hover },
+    );
+  }
+
+  const setSelected = (selected: boolean, layer: string) => {
+    const mapboxMap = map.current;
+    if (!mapboxMap) return;
+
+    const isDefaultLayer = layer === 'ipd-fill';
+
+    mapboxMap.setFeatureState(
+      {
+        source: isDefaultLayer ? 'ipd' : 'boundaries',
+        ...(!isDefaultLayer && { sourceLayer: layer }),
+        id: hoverIdRef.current,
+      },
+      { selected: true },
+    );
+  }
+
+  const centerMap = (coordinates: any) => {
+    const mapboxMap = map.current;
+    if (!mapboxMap) return;
+
+    const bounds = coordinates.reduce(
+      function (bounds: any, coord: any) {
+        return bounds.extend(coord);
+      },
+      new mapboxgl.LngLatBounds(coordinates[0], coordinates[0]),
+    );
+
+    mapboxMap.fitBounds(bounds, {
+      padding: 160,
+      maxZoom: 12,
+    });
+  };
+
   useEffect(() => {
     if (!mapContainer.current) {
       return;
@@ -100,42 +173,29 @@ function MapboxMap() {
 
     const mapboxMap = map.current;
 
+    if (Object.keys(searchParams).length > 0) {
+      const id = searchParams.get('id')
+      const lng = searchParams.get('lng')
+      const lat = searchParams.get('lat')
+      const zoom = searchParams.get('zoom')
+    }
+
     const hoverGeoFill = (e: MouseEvent, layer: string) => {
       if (!e.features) return;
 
       mapboxMap.getCanvas().style.cursor = 'pointer';
 
       if (e.features.length > 0) {
-        const isDefaultLayer = layer === 'ipd-fill';
-
         if (hoverIdRef.current) {
-          mapboxMap.setFeatureState(
-            {
-              source: isDefaultLayer ? 'ipd' : 'boundaries',
-              ...(!isDefaultLayer && { sourceLayer: layer }),
-              id: hoverIdRef.current,
-            },
-            { hover: false },
-          );
+          setHover(false, layer)
         }
 
         setHoverId('' + e.features[0].id);
-
-        mapboxMap.setFeatureState(
-          {
-            source: isDefaultLayer ? 'ipd' : 'boundaries',
-            ...(!isDefaultLayer && { sourceLayer: layer }),
-            id: hoverIdRef.current,
-          },
-          { hover: true },
-        );
+        setHover(true, layer)
 
         const ipdData = e.features[0].properties;
-
         if (!ipdData) return;
-
         const tooltipHTML = `<p>Municipality: ${ipdData.mun1}</p><p>Census Tract: ${ipdData.namelsad}</p>`;
-
         popup.setLngLat(e.lngLat.wrap()).setHTML(tooltipHTML).addTo(mapboxMap);
       }
     };
@@ -149,16 +209,7 @@ function MapboxMap() {
       popup.remove();
 
       if (hoverIdRef.current.length) {
-        const isDefaultLayer = layer === 'ipd-fill';
-
-        mapboxMap.setFeatureState(
-          {
-            source: isDefaultLayer ? 'ipd' : 'boundaries',
-            ...(!isDefaultLayer && { sourceLayer: layer }),
-            id: hoverIdRef.current,
-          },
-          { hover: false },
-        );
+        setHover(false, layer)
       }
 
       setHoverId('');
@@ -184,24 +235,7 @@ function MapboxMap() {
       if (breakdown) dispatch(setTractBreakdown(breakdown));
     };
 
-    const centerMap = (coordinates: any) => {
-      // mapboxMap.resize();
-      const bounds = coordinates.reduce(
-        function (bounds: any, coord: any) {
-          return bounds.extend(coord);
-        },
-        new mapboxgl.LngLatBounds(coordinates[0], coordinates[0]),
-      );
 
-      // const geoMid = Math.floor(coordinates.length / 2);
-      // const a = coordinates[0];
-      // const b = coordinates[geoMid];
-
-      mapboxMap.fitBounds(bounds, {
-        padding: 160,
-        maxZoom: 12,
-      });
-    };
 
     const clickFill = (e: MouseEvent, layer: string) => {
       if (!e.features?.length) return;
@@ -210,38 +244,22 @@ function MapboxMap() {
       const properties = feature.properties as IpdTractData;
       const tractId: string = '' + feature.id;
 
-      // @ts-ignore: Type detected as geometry but oddly cannot see coordinates property
+      // @ts-expect-error: Type detected as geometry but oddly cannot see coordinates property
       centerMap(feature.geometry.coordinates[0]);
 
       // show/hide clicked fill
       const activeClicked = clickIdRef.current;
 
       if (activeClicked.length) {
-        mapboxMap.removeFeatureState({
-          source: 'ipd',
-        });
-        mapboxMap.removeFeatureState({
-          source: 'boundaries',
-          sourceLayer: 'municipalities',
-        });
-        mapboxMap.removeFeatureState({
-          source: 'boundaries',
-          sourceLayer: 'county',
-        });
+        resetFeatureStates()
       }
 
       const layerId = isDefaultLayer ? 'ipd-click' : layer === 'municipalities' ? 'municipality-click' : 'county-click';
       mapboxMap.setLayoutProperty(layerId, 'visibility', 'visible');
 
-      mapboxMap.setFeatureState(
-        {
-          source: isDefaultLayer ? 'ipd' : 'boundaries',
-          ...(!isDefaultLayer && { sourceLayer: layer }),
-          id: hoverIdRef.current,
-        },
-        { selected: true },
-      );
-
+      setSelected(true, layer)
+      const newSearchParams = { 'id': tractId, ...searchParamsRef.current }
+      setSearchParams(newSearchParams)
       setClickId(tractId);
       if (isDefaultLayer) {
         populateCensusBreakdown(properties.geoid20);
@@ -252,6 +270,19 @@ function MapboxMap() {
         populateTractsFromCountySelection(properties.name);
       }
     };
+
+    const handleZoom = () => {
+      const center = mapboxMap.getCenter()
+
+      const newSearchParams = {
+        ...searchParamsRef.current,
+        'lng': center.lng.toString(),
+        'lat': center.lat.toString(),
+        'zoom': mapboxMap.getZoom().toString()
+      }
+
+      setSearchParams(newSearchParams)
+    }
 
     mapboxMap.on('load', () => {
       mapboxMap.addControl(geocoder, 'top-right');
@@ -270,6 +301,8 @@ function MapboxMap() {
       mapboxMap.on('click', 'ipd-fill', (e) => clickFill(e, 'ipd-fill'));
       mapboxMap.on('click', 'municipality-fill', (e) => clickFill(e, 'municipalities'));
       mapboxMap.on('click', 'county-fill', (e) => clickFill(e, 'county'));
+      mapboxMap.on('zoomend', () => handleZoom());
+
     });
 
     mapboxMap.on('idle', () => {
