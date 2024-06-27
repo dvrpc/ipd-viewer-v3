@@ -26,11 +26,13 @@ export type IndicatorIds =
   | 'disabled'
   | 'low_income';
 
+export type LayerOptions = 'ipd-fill' | 'municipality-fill' | 'county-fill';
+
 export interface IndicatorInfo {
-  label: IndicatorLabels,
-  ej: boolean,
-  title6: boolean,
-  additional: boolean
+  label: IndicatorLabels;
+  ej: boolean;
+  title6: boolean;
+  additional: boolean;
 }
 export type MapOptions = 'Census Tracts' | 'Municipalities' | 'Counties';
 

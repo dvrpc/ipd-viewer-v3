@@ -3,6 +3,7 @@ import { IpdTractData } from '../../types';
 import { useAppDispatch } from '../../redux/hooks';
 import { setIsLoading } from '../../redux/slices/dataSlice';
 import { getIpdTractDataFromWhereClause } from '../../api/demographics';
+import { createSearchParams } from 'react-router-dom';
 
 // export function getDvrpcExtentButton(map: Map) {
 //   let zoom = window.innerWidth <= 420 ? 7.3 : 8.42;
@@ -49,4 +50,26 @@ export async function getCountyTractData(county: string) {
   return getIpdTractDataFromWhereClause(clause);
 }
 
-// export async function getCountyTractData(county)
+export async function getTractDataFromId(objectId: string) {
+  debugger;
+  const clause = `objectid%3D'${objectId}'`;
+  return getIpdTractDataFromWhereClause(clause);
+}
+
+export const decodeSearchParams = (searchParams: URLSearchParams) => {
+  return [...searchParams.entries()].reduce((acc, [key, val]) => {
+    try {
+      return {
+        ...acc,
+        [key]: JSON.parse(val),
+      };
+    } catch {
+      return {
+        ...acc,
+        [key]: val,
+      };
+    }
+  }, {});
+};
+
+export const encodeSearchParams = (params: Record<string, string>) => createSearchParams(params);

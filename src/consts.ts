@@ -1,4 +1,11 @@
-import { CensusTranslatedVariables, IndicatorIds, IndicatorInfo, IndicatorLabels, MapOptions } from './types';
+import {
+  CensusTranslatedVariables,
+  IndicatorIds,
+  IndicatorInfo,
+  IndicatorLabels,
+  LayerOptions,
+  MapOptions,
+} from './types';
 
 export const HEADER_HEIGHT = 60;
 export const SIDEBAR_WIDTH = 66;
@@ -9,61 +16,61 @@ export const indicatorOptionMap = {
     label: 'Racial Minority',
     ej: true,
     title6: true,
-    additional: false
+    additional: false,
   },
   ethnic_minority: {
     label: 'Ethnic Minority',
     ej: true,
     title6: true,
-    additional: false
+    additional: false,
   },
   low_income: {
     label: 'Low Income',
     ej: true,
     title6: false,
-    additional: false
+    additional: false,
   },
   foreign_born: {
     label: 'Foreign-Born',
     ej: false,
     title6: true,
-    additional: false
+    additional: false,
   },
   lep: {
     label: 'Limited English Proficiency (LEP)',
     ej: false,
     title6: false,
-    additional: true
+    additional: true,
   },
   disabled: {
     label: 'Disabled',
     ej: false,
     title6: false,
-    additional: true
+    additional: true,
   },
   older_adults: {
     label: 'Older Adults',
     ej: false,
     title6: false,
-    additional: true
+    additional: true,
   },
   female: {
     label: 'Female',
     ej: false,
     title6: false,
-    additional: true
+    additional: true,
   },
   youth: {
     label: 'Youth',
     ej: false,
     title6: false,
-    additional: true
+    additional: true,
   },
   ipd_default: {
     label: 'All Indicators Combined',
     ej: false,
     title6: false,
-    additional: false
+    additional: false,
   },
 } as Record<IndicatorIds, IndicatorInfo>;
 
@@ -86,6 +93,12 @@ export const mapOptionLayerMap = {
   Municipalities: 'municipality-fill',
   Counties: 'county-fill',
 };
+
+export const mapOptionLayerMapInverse = {
+  'ipd-fill': 'Census Tracts',
+  'municipality-fill': 'Municipalities',
+  'county-fill': 'Counties',
+} as Record<LayerOptions, MapOptions>;
 
 export const censusVariableMap = {
   B02001_003E: 'rm_blk_est',

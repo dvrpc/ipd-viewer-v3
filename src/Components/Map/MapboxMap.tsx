@@ -1,20 +1,26 @@
 import { useRef, useEffect, useState } from 'react';
-import mapboxgl, { Map, MapBoxZoomEvent, NavigationControl, Popup } from 'mapbox-gl';
+import mapboxgl, { LngLat, Map, MapBoxZoomEvent, NavigationControl, Popup } from 'mapbox-gl';
 import { Box } from '@mui/material';
 import { CustomNavigationControl } from './CustomNavigationControl';
 import sources from './mapSources';
 import getLayers from './mapLayers';
-import { MouseEvent, IpdTractData } from '../../types';
+import { MouseEvent, IpdTractData, LayerOptions } from '../../types';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { setIsLoading, setSelectedTractData, setTractBreakdown } from '../../redux/slices/dataSlice';
-import { SIDEBAR_WIDTH, mapOptionLayerMap } from '../../consts';
-import { getCountyTractData, getMunicipalityTractData } from './utils';
+import { setIsLoading, setSelectedLayer, setSelectedTractData, setTractBreakdown } from '../../redux/slices/dataSlice';
+import { SIDEBAR_WIDTH, mapOptionLayerMap, mapOptionLayerMapInverse } from '../../consts';
+import {
+  decodeSearchParams,
+  encodeSearchParams,
+  getCountyTractData,
+  getMunicipalityTractData,
+  getTractDataFromId,
+} from './utils';
 import { setSelectedMunicipality } from '../../redux/slices/sidebarSlice';
 import RemoveSelectionPopup from './RemoveSelectionPopup';
 import Legend from './Legend';
 import { getCensusBreakdown } from '../../api/acs';
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from 'react-router-dom';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -41,7 +47,6 @@ function MapboxMap() {
   const [clickId, _setClickId] = useState<string>('');
   const sidebarFilters = useAppSelector((state) => state.sidebar);
 
-
   const searchParamsRef = useRef(searchParams);
   const clickIdRef = useRef(clickId);
   const hoverIdRef = useRef(hoverId);
@@ -57,12 +62,32 @@ function MapboxMap() {
   };
 
   const setSearchParams = (params: URLSearchParams) => {
-    searchParamsRef.current = params
-    _setSearchParams(params)
-  }
+    searchParamsRef.current = params;
+    _setSearchParams(params);
+  };
 
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<Map>();
+
+  const populateTractsFromMunicipalitySelection = async (geoid: string, munName: string) => {
+    dispatch(setIsLoading(true));
+    const tracts: IpdTractData[] = await getMunicipalityTractData(geoid);
+    dispatch(setSelectedTractData(tracts));
+    dispatch(setSelectedMunicipality(munName));
+    dispatch(setIsLoading(false));
+  };
+
+  const populateTractsFromCountySelection = async (county: string) => {
+    dispatch(setIsLoading(true));
+    const tracts: IpdTractData[] = await getCountyTractData(county);
+    dispatch(setSelectedTractData(tracts));
+    dispatch(setIsLoading(false));
+  };
+
+  const populateCensusBreakdown = async (geoid: string) => {
+    const breakdown = await getCensusBreakdown(geoid);
+    if (breakdown) dispatch(setTractBreakdown(breakdown));
+  };
 
   //TODO: refacotr
   const handleRemoveSelection = () => {
@@ -88,6 +113,7 @@ function MapboxMap() {
       [-76.09405517578125, 39.49211914385648],
       [-74.32525634765625, 40.614734298694216],
     ]);
+    setSearchParams({} as URLSearchParams);
   };
 
   const resetFeatureStates = () => {
@@ -104,7 +130,7 @@ function MapboxMap() {
       source: 'boundaries',
       sourceLayer: 'county',
     });
-  }
+  };
 
   const setHover = (hover: boolean, layer: string) => {
     const mapboxMap = map.current;
@@ -120,9 +146,10 @@ function MapboxMap() {
       },
       { hover: hover },
     );
-  }
+  };
 
-  const setSelected = (selected: boolean, layer: string) => {
+  /** Sets selected tract */
+  const setSelected = (selected: boolean, layer: string, properties: any, id?: string) => {
     const mapboxMap = map.current;
     if (!mapboxMap) return;
 
@@ -132,11 +159,20 @@ function MapboxMap() {
       {
         source: isDefaultLayer ? 'ipd' : 'boundaries',
         ...(!isDefaultLayer && { sourceLayer: layer }),
-        id: hoverIdRef.current,
+        id: id ? id : hoverIdRef.current,
       },
-      { selected: true },
+      { selected: selected },
     );
-  }
+
+    if (isDefaultLayer) {
+      populateCensusBreakdown(properties.geoid20);
+      dispatch(setSelectedTractData([properties]));
+    } else if (layer === 'municipalities') {
+      populateTractsFromMunicipalitySelection(properties.geoid, properties.name);
+    } else {
+      populateTractsFromCountySelection(properties.name);
+    }
+  };
 
   const centerMap = (coordinates: any) => {
     const mapboxMap = map.current;
@@ -155,6 +191,31 @@ function MapboxMap() {
     });
   };
 
+  const setMapFromUrlParams = () => {
+    const mapboxMap = map.current;
+    if (!mapboxMap) return;
+    mapboxMap.scrollZoom.enable();
+    mapboxMap.dragPan.enable();
+
+    const lng = searchParams.get('lng');
+    const lat = searchParams.get('lat');
+    const id = searchParams.get('id');
+    const layer = searchParams.get('layer') as LayerOptions;
+
+    if (id) setHoverId(id);
+    // const obj = Object.fromEntries(searchParams.entries()
+    const lnglat = new LngLat(parseFloat(lng), parseFloat(lat));
+    const point = mapboxMap.project(lnglat);
+    mapboxMap.scrollZoom.enable();
+    mapboxMap.dragPan.enable();
+
+    mapboxMap.fire('click', {
+      latLng: lnglat,
+      point: point,
+      orignalEvent: {},
+    });
+  };
+
   useEffect(() => {
     if (!mapContainer.current) {
       return;
@@ -165,6 +226,8 @@ function MapboxMap() {
       style: 'mapbox://styles/crvanpollard/clmqidmqj04uh01ma2mkla3yz',
       center: [-75.2273, 40.071],
       trackResize: true,
+      scrollZoom: false,
+      dragPan: false,
       bounds: [
         [-76.09405517578125, 39.49211914385648],
         [-74.32525634765625, 40.614734298694216],
@@ -173,13 +236,6 @@ function MapboxMap() {
 
     const mapboxMap = map.current;
 
-    if (Object.keys(searchParams).length > 0) {
-      const id = searchParams.get('id')
-      const lng = searchParams.get('lng')
-      const lat = searchParams.get('lat')
-      const zoom = searchParams.get('zoom')
-    }
-
     const hoverGeoFill = (e: MouseEvent, layer: string) => {
       if (!e.features) return;
 
@@ -187,11 +243,11 @@ function MapboxMap() {
 
       if (e.features.length > 0) {
         if (hoverIdRef.current) {
-          setHover(false, layer)
+          setHover(false, layer);
         }
 
         setHoverId('' + e.features[0].id);
-        setHover(true, layer)
+        setHover(true, layer);
 
         const ipdData = e.features[0].properties;
         if (!ipdData) return;
@@ -209,80 +265,46 @@ function MapboxMap() {
       popup.remove();
 
       if (hoverIdRef.current.length) {
-        setHover(false, layer)
+        setHover(false, layer);
       }
 
       setHoverId('');
     };
 
-    const populateTractsFromMunicipalitySelection = async (geoid: string, munName: string) => {
-      dispatch(setIsLoading(true));
-      const tracts: IpdTractData[] = await getMunicipalityTractData(geoid);
-      dispatch(setSelectedTractData(tracts));
-      dispatch(setSelectedMunicipality(munName));
-      dispatch(setIsLoading(false));
-    };
-
-    const populateTractsFromCountySelection = async (county: string) => {
-      dispatch(setIsLoading(true));
-      const tracts: IpdTractData[] = await getCountyTractData(county);
-      dispatch(setSelectedTractData(tracts));
-      dispatch(setIsLoading(false));
-    };
-
-    const populateCensusBreakdown = async (geoid: string) => {
-      const breakdown = await getCensusBreakdown(geoid);
-      if (breakdown) dispatch(setTractBreakdown(breakdown));
-    };
-
-
-
     const clickFill = (e: MouseEvent, layer: string) => {
       if (!e.features?.length) return;
+
       const isDefaultLayer = layer === 'ipd-fill';
       const feature = e.features[0];
       const properties = feature.properties as IpdTractData;
-      const tractId: string = '' + feature.id;
+      const featureId: string = '' + feature.id;
 
       // @ts-expect-error: Type detected as geometry but oddly cannot see coordinates property
       centerMap(feature.geometry.coordinates[0]);
-
-      // show/hide clicked fill
       const activeClicked = clickIdRef.current;
 
       if (activeClicked.length) {
-        resetFeatureStates()
+        resetFeatureStates();
+      }
+
+      if (typeof e.lngLat == 'object') {
+        //for some unknown reason on load it comes in as e.latLng instead of e.lngLat. This is a workaround to prevent breaking
+        const newSearchParams = encodeSearchParams({
+          ...decodeSearchParams(searchParamsRef.current),
+          lat: e.lngLat.lat + '',
+          lng: e.lngLat.lng + '',
+          layer: layer,
+          id: featureId,
+        });
+        setSearchParams(newSearchParams);
       }
 
       const layerId = isDefaultLayer ? 'ipd-click' : layer === 'municipalities' ? 'municipality-click' : 'county-click';
       mapboxMap.setLayoutProperty(layerId, 'visibility', 'visible');
 
-      setSelected(true, layer)
-      const newSearchParams = { 'id': tractId, ...searchParamsRef.current }
-      setSearchParams(newSearchParams)
-      setClickId(tractId);
-      if (isDefaultLayer) {
-        populateCensusBreakdown(properties.geoid20);
-        dispatch(setSelectedTractData([properties]));
-      } else if (layer === 'municipalities') {
-        populateTractsFromMunicipalitySelection(properties.geoid, properties.name);
-      } else {
-        populateTractsFromCountySelection(properties.name);
-      }
+      setSelected(true, layer, properties);
+      setClickId(featureId);
     };
-
-    const handleZoom = () => {
-      const center = mapboxMap.getCenter()
-
-      const newSearchParams = {
-        ...searchParamsRef.current,
-        'lng': center.lng.toString(),
-        'lat': center.lat.toString(),
-        'zoom': mapboxMap.getZoom().toString()
-      }
-
-      setSearchParams(newSearchParams)
-    }
 
     mapboxMap.on('load', () => {
       mapboxMap.addControl(geocoder, 'top-right');
@@ -301,14 +323,13 @@ function MapboxMap() {
       mapboxMap.on('click', 'ipd-fill', (e) => clickFill(e, 'ipd-fill'));
       mapboxMap.on('click', 'municipality-fill', (e) => clickFill(e, 'municipalities'));
       mapboxMap.on('click', 'county-fill', (e) => clickFill(e, 'county'));
-      mapboxMap.on('zoomend', () => handleZoom());
-
+      mapboxMap.once('idle', () => setMapFromUrlParams());
     });
 
-    mapboxMap.on('idle', () => {
-      const spinner = mapboxMap.getContainer().querySelector('.lds-ring');
-      spinner?.classList.remove('lds-ring-active');
-    });
+    // mapboxMap.on('idle', () => {
+    //   const spinner = mapboxMap.getContainer().querySelector('.lds-ring');
+    //   spinner?.classList.remove('lds-ring-active');
+    // });
   }, []);
 
   useEffect(() => {
