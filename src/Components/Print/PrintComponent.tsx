@@ -1,16 +1,9 @@
-import { Page, Document, StyleSheet } from '@react-pdf/renderer';
-import IndicatorChartGrid from '../DataContent/IndicatorChartGrid';
-import { IpdTractData } from '../../types';
-import { forwardRef, useRef } from 'react';
-import React from 'react';
-import PrintButton from './PrintButton';
-import ReactToPrint, { useReactToPrint } from 'react-to-print';
-import { Box, Button, Typography, styled } from '@mui/material';
+
+import { useReactToPrint } from 'react-to-print';
+import { Button, Typography, styled } from '@mui/material';
 import PrintIcon from '@mui/icons-material/Print';
-import { useAppSelector } from '../../redux/hooks';
-import TractTableGroup from '../DataContent/TractTableGroup';
-import '../../index.css';
-import TractSummary from '../DataContent/TractSummary';
+import { ComponentToPrint } from './ComponentToPrint';
+import { useRef } from 'react';
 // Create styles
 
 const StyledPrintButton = styled(Button)(({ theme }) => ({
@@ -22,18 +15,7 @@ const StyledPrintButton = styled(Button)(({ theme }) => ({
   paddingLeft: 12,
 }));
 
-const ComponentToPrint = React.forwardRef((props, ref) => {
-  const tractData = useAppSelector((state) => state.data.selectedTractData);
-  if (tractData.length === 0) return <></>;
-  return (
-    <Box ref={ref} className="print-container" margin={0} padding={0}>
-      <TractSummary tractData={tractData[0]} />
-      <IndicatorChartGrid tractData={tractData} expandable={false} />
-      <div className="page-break" />
-      <TractTableGroup tractData={tractData} />
-    </Box>
-  );
-});
+
 
 // Create Document Component
 const PrintComponent = () => {

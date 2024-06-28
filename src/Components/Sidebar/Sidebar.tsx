@@ -99,7 +99,7 @@ function Sidebar() {
       <List>
         {Object.entries(items).map(([text, icon], index) => {
           if (text === '') return <></>;
-          return <SidebarItem drawerOpen={open} text={text as SidebarOptions} index={index} icon={icon} />;
+          return <SidebarItem key={index} drawerOpen={open} text={text as SidebarOptions} index={index} icon={icon} />;
         })}
       </List>
     </Drawer>

@@ -56,6 +56,7 @@ const IndicatorChartGrid = memo(function IndicatorChartGrid(props: Props) {
         return (
           <>
             <IndicatorCard
+              key={index}
               index={index}
               isLast={isLast}
               category={label}

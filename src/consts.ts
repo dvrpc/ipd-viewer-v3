@@ -5,6 +5,7 @@ import {
   IndicatorLabels,
   LayerOptions,
   MapOptions,
+  SourceLayerOptions,
 } from './types';
 
 export const HEADER_HEIGHT = 60;
@@ -94,11 +95,11 @@ export const mapOptionLayerMap = {
   Counties: 'county-fill',
 };
 
-export const mapOptionLayerMapInverse = {
+export const sourceLayerMapOptionMap = {
   'ipd-fill': 'Census Tracts',
-  'municipality-fill': 'Municipalities',
-  'county-fill': 'Counties',
-} as Record<LayerOptions, MapOptions>;
+  'municipalities': 'Municipalities',
+  'county': 'Counties',
+} as Record<SourceLayerOptions, MapOptions>;
 
 export const censusVariableMap = {
   B02001_003E: 'rm_blk_est',

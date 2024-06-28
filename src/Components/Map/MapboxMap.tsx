@@ -4,19 +4,18 @@ import { Box } from '@mui/material';
 import { CustomNavigationControl } from './CustomNavigationControl';
 import sources from './mapSources';
 import getLayers from './mapLayers';
-import { MouseEvent, IpdTractData, LayerOptions } from '../../types';
+import { MouseEvent, IpdTractData, LayerOptions, MapOptions, SourceLayerOptions } from '../../types';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { setIsLoading, setSelectedLayer, setSelectedTractData, setTractBreakdown } from '../../redux/slices/dataSlice';
-import { SIDEBAR_WIDTH, mapOptionLayerMap, mapOptionLayerMapInverse } from '../../consts';
+import { mapOptionLayerMap, sourceLayerMapOptionMap } from '../../consts';
 import {
   decodeSearchParams,
   encodeSearchParams,
   getCountyTractData,
   getMunicipalityTractData,
-  getTractDataFromId,
 } from './utils';
-import { setSelectedMunicipality } from '../../redux/slices/sidebarSlice';
+import { setSelectedMapOption, setSelectedMunicipality } from '../../redux/slices/sidebarSlice';
 import RemoveSelectionPopup from './RemoveSelectionPopup';
 import Legend from './Legend';
 import { getCensusBreakdown } from '../../api/acs';
@@ -24,7 +23,6 @@ import { useSearchParams } from 'react-router-dom';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
-const layers = getLayers();
 
 const geocoder = new MapboxGeocoder({
   accessToken: mapboxgl.accessToken,
@@ -45,6 +43,7 @@ function MapboxMap() {
   const [searchParams, _setSearchParams] = useSearchParams();
   const [hoverId, _setHoverId] = useState<string>('');
   const [clickId, _setClickId] = useState<string>('');
+  const [loaded, setLoaded] = useState(false);
   const sidebarFilters = useAppSelector((state) => state.sidebar);
 
   const searchParamsRef = useRef(searchParams);
@@ -191,29 +190,29 @@ function MapboxMap() {
     });
   };
 
+
   const setMapFromUrlParams = () => {
+    console.log(loaded)
     const mapboxMap = map.current;
-    if (!mapboxMap) return;
+    if (!mapboxMap || loaded) return;
     mapboxMap.scrollZoom.enable();
     mapboxMap.dragPan.enable();
-
     const lng = searchParams.get('lng');
     const lat = searchParams.get('lat');
     const id = searchParams.get('id');
-    const layer = searchParams.get('layer') as LayerOptions;
 
     if (id) setHoverId(id);
     // const obj = Object.fromEntries(searchParams.entries()
     const lnglat = new LngLat(parseFloat(lng), parseFloat(lat));
     const point = mapboxMap.project(lnglat);
-    mapboxMap.scrollZoom.enable();
-    mapboxMap.dragPan.enable();
 
     mapboxMap.fire('click', {
       latLng: lnglat,
       point: point,
       orignalEvent: {},
     });
+
+    setLoaded(true)
   };
 
   useEffect(() => {
@@ -271,7 +270,7 @@ function MapboxMap() {
       setHoverId('');
     };
 
-    const clickFill = (e: MouseEvent, layer: string) => {
+    const clickFill = (e: MouseEvent, layer: SourceLayerOptions) => {
       if (!e.features?.length) return;
 
       const isDefaultLayer = layer === 'ipd-fill';
@@ -311,6 +310,12 @@ function MapboxMap() {
       mapboxMap.addControl(new NavigationControl());
       // mapboxMap.addControl(new CustomNavigationControl());
 
+      const paramLayer = searchParams.get('layer') as SourceLayerOptions
+      if ((paramLayer === 'municipalities' || paramLayer === 'county') && sidebarFilters.selectedMapOptionPrevious === '') {
+        dispatch(setSelectedMapOption(sourceLayerMapOptionMap[paramLayer]))
+      }
+      const layers = getLayers(paramLayer ? paramLayer : 'ipd-fill');
+
       for (const source in sources) mapboxMap.addSource(source, sources[source]);
       for (const layer in layers) mapboxMap.addLayer(layers[layer], 'road-label');
 
@@ -325,6 +330,8 @@ function MapboxMap() {
       mapboxMap.on('click', 'county-fill', (e) => clickFill(e, 'county'));
       mapboxMap.once('idle', () => setMapFromUrlParams());
     });
+
+
 
     // mapboxMap.on('idle', () => {
     //   const spinner = mapboxMap.getContainer().querySelector('.lds-ring');
@@ -343,13 +350,15 @@ function MapboxMap() {
 
   useEffect(() => {
     if (!map.current) return;
-    if (sidebarFilters.selectedMapOptionPrevious === '') return;
+
+    const previousMapOption = sidebarFilters.selectedMapOptionPrevious
+    if (previousMapOption === '') return;
 
     const mapboxMap = map.current;
-    mapboxMap.setLayoutProperty(mapOptionLayerMap[sidebarFilters.selectedMapOptionPrevious], 'visibility', 'none');
+    mapboxMap.setLayoutProperty(mapOptionLayerMap[previousMapOption], 'visibility', 'none');
     mapboxMap.setLayoutProperty(mapOptionLayerMap[sidebarFilters.selectedMapOption], 'visibility', 'visible');
     mapboxMap.setLayoutProperty(
-      mapOptionLayerMap[sidebarFilters.selectedMapOptionPrevious].split('-')[0] + '-click',
+      mapOptionLayerMap[previousMapOption].split('-')[0] + '-click',
       'visibility',
       'none',
     );

@@ -1,5 +1,5 @@
 import { AnyLayer } from 'mapbox-gl';
-import { LayerMap } from '../../types';
+import { LayerMap, MapOptions, SourceLayerOptions } from '../../types';
 // default layers - everything that needs to be visible/interactive on load
 
 const ipdScoreFields = {
@@ -34,7 +34,7 @@ function getIpdClassLayer(id: string, field: string): AnyLayer {
   };
 }
 
-function getLayers(): LayerMap {
+function getLayers(initialLayer: SourceLayerOptions): LayerMap {
   const layers: LayerMap = {
     ipd_score: {
       id: 'ipd_default',
@@ -114,6 +114,9 @@ function getLayers(): LayerMap {
       'fill-color': '#FFFFFF',
       'fill-opacity': 0.0,
     },
+    layout: {
+      visibility: initialLayer === 'ipd-fill' ? 'visible' : 'none',
+    },
   };
   layers['ipd-outline'] = {
     id: 'ipd-outline',
@@ -153,7 +156,7 @@ function getLayers(): LayerMap {
       'fill-opacity': 0.0,
     },
     layout: {
-      visibility: 'none',
+      visibility: initialLayer === 'municipalities' ? 'visible' : 'none',
     },
   };
   layers['municipality-outline'] = {
@@ -196,7 +199,7 @@ function getLayers(): LayerMap {
       'fill-opacity': 0.0,
     },
     layout: {
-      visibility: 'none',
+      visibility: initialLayer === 'county' ? 'visible' : 'none',
     },
   };
   layers['county-outline'] = {

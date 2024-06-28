@@ -27,6 +27,7 @@ export type IndicatorIds =
   | 'low_income';
 
 export type LayerOptions = 'ipd-fill' | 'municipality-fill' | 'county-fill';
+export type SourceLayerOptions = 'ipd-fill' | 'municipalities' | 'county';
 
 export interface IndicatorInfo {
   label: IndicatorLabels;

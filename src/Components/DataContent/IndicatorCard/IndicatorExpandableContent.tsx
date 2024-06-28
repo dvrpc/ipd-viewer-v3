@@ -42,7 +42,7 @@ function IndicatorExpandableContent(props: Props) {
   const content = indicatorContentMap[label];
 
   return (
-    <Grid item xs={12} sx={{ paddingTop: `0px ${!open && '!important'}` }}>
+    <Grid key={label} item xs={12} sx={{ paddingTop: `0px ${!open && '!important'}` }}>
       <Collapse in={open}>
         <Item>{content}</Item>
       </Collapse>
