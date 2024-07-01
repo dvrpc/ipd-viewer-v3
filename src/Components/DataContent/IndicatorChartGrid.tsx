@@ -1,13 +1,11 @@
 import { memo, useState } from 'react';
 import { Grid } from '@mui/material';
 import _summaryByIndicator from '../../assets/json/summaryByIndicator.json';
-import _meansByCounty from '../../assets/json/meansByCounty.json';
 import _ipdMinMax from '../../assets/json/ipdMinMax.json';
 import {
   IpdTractData,
   IndicatorPercentages,
   SummaryByIndicator,
-  MeansByCounty,
   IpdMinMax,
   Classifier,
 } from '../../types';

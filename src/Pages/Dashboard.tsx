@@ -17,6 +17,7 @@ function Dashboard() {
             <Box
                 className="main-content"
                 left="66px"
+                top={HEADER_HEIGHT}
                 position="relative"
                 width={`calc(100% - ${SIDEBAR_WIDTH}px)`}
                 height={`calc(100% - ${HEADER_HEIGHT}px)`}

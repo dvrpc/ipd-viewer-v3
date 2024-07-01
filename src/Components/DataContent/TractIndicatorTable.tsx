@@ -5,7 +5,6 @@ import {
   TableRow,
   TableCell,
   TableBody,
-  Paper,
   styled,
   Card,
   tableCellClasses,

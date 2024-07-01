@@ -1,5 +1,5 @@
 import { AnyLayer } from 'mapbox-gl';
-import { LayerMap, MapOptions, SourceLayerOptions } from '../../types';
+import { LayerMap, SourceLayerOptions } from '../../types';
 // default layers - everything that needs to be visible/interactive on load
 
 const ipdScoreFields = {

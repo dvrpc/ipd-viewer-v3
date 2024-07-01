@@ -11,16 +11,11 @@ const StyledPrintButton = styled(Button)(({ theme }) => ({
 }));
 
 interface Props {
-  handlePrint: UseReactToPrintHookReturn;
+  handlePrint: () => void;
 }
 function PrintButton(props: Props) {
   const { handlePrint } = props;
-  // const handleDownload = async () => {
-  //   console.log('print');
-  //   const blob = await pdf(<PrintContent tractData={tractData} />).toBlob();
 
-  //   saveAs(blob, 'output.pdf');
-  // };
 
   return (
     <StyledPrintButton variant="contained" onClick={handlePrint}>

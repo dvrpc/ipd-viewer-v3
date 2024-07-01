@@ -8,7 +8,7 @@ import { ThemeProvider } from '@emotion/react';
 import theme from './theme.ts';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import Layout from './Layout.tsx';
-import LandingPage from './Pages/LandingPage.tsx';
+import HomePage from './Pages/HomePage.tsx';
 import Dashboard from './Pages/Dashboard.tsx';
 
 const router = createBrowserRouter([
@@ -17,7 +17,7 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <LandingPage />,
+        element: <HomePage />,
       },
       {
         path: "/map",

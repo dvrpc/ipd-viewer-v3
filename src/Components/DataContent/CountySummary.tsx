@@ -1,6 +1,5 @@
-import { SIDEBAR_WIDTH } from '../../consts';
 import { IpdTractData } from '../../types';
-import { Box, Typography, styled } from '@mui/material';
+import { Typography } from '@mui/material';
 import { TitleWrapper } from './consts';
 
 interface Props {

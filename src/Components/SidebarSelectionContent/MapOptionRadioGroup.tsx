@@ -20,7 +20,7 @@ function MapOptionRadioGroup() {
         name="radio-buttons-group"
       >
         {mapOptions.map((value) => (
-          <FormControlLabel label={value} value={value} control={<Radio onClick={() => handleSelect(value)} />} />
+          <FormControlLabel key={value} label={value} value={value} control={<Radio onClick={() => handleSelect(value)} />} />
         ))}
       </RadioGroup>
     </Box>

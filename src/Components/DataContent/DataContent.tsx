@@ -1,9 +1,5 @@
 import { Box, CircularProgress, styled } from '@mui/material';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import _summaryByIndicator from '../../assets/json/summaryByIndicator.json';
-import _meansByCounty from '../../assets/json/meansByCounty.json';
-import _ipdMinMax from '../../assets/json/ipdMinMax.json';
-
 import TractSummary from './TractSummary';
 import MunicipalitySummary from './MunicipalitySummary';
 import CountySummary from './CountySummary';

@@ -1,5 +1,5 @@
 import { IpdTractData } from '../../types';
-import { Box, Paper, Typography, styled } from '@mui/material';
+import { Typography } from '@mui/material';
 import { TitleWrapper } from './consts';
 
 interface Props {

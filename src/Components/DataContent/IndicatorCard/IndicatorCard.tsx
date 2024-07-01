@@ -17,7 +17,7 @@ type Props = {
   classifier: Classifier;
   expandable: boolean;
   expanded: boolean;
-  toggleExpand: (index: number) => void;
+  toggleExpand: () => void;
 };
 
 const Item = styled(Card, {

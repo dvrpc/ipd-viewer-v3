@@ -29,13 +29,15 @@ function Header() {
   return (
     <Box
       display="flex"
+      position="fixed"
+      top={0}
       alignItems="center"
       justifyContent="space-between"
       width="100%"
       height={HEADER_HEIGHT}
       bgcolor="#434343"
       boxShadow={2}
-      zIndex={1}
+      zIndex={10}
     >
       <Box display="flex" paddingLeft={2}>
         <img src="src/assets/dvrpclogo_full_white.png" height={35} />

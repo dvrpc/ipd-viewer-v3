@@ -1,9 +1,9 @@
+// eslint-disable-next-line import/named
 import { CSSObject, List, Theme, styled } from '@mui/material';
 import MuiDrawer from '@mui/material/Drawer';
 import TuneIcon from '@mui/icons-material/Tune';
 import LayersIcon from '@mui/icons-material/Layers';
-import InfoIcon from '@mui/icons-material/Info';
-import { ReactNode, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import SidebarItem from './SidebarItem';
 import { useAppSelector } from '../../redux/hooks';
 import { SidebarOptions } from '../../types';
@@ -57,6 +57,7 @@ const Drawer = styled(MuiDrawer, {
 }));
 
 type Items = {
+  // eslint-disable-next-line no-unused-vars
   [key in SidebarOptions]: JSX.Element;
 };
 

@@ -1,15 +1,8 @@
-import { Box, FormControlLabel, Radio, RadioGroup, Typography, styled } from '@mui/material';
+import { Box, FormControlLabel, Radio, RadioGroup, Typography } from '@mui/material';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { IndicatorIds } from '../../types';
 import { DRAWER_WIDTH, indicatorOptionMap } from '../../consts';
 import { setSelectedIndicator } from '../../redux/slices/sidebarSlice';
-import { BalanceIcon } from '@mui/icons-material/Balance';
-
-const RadioGroupTitleSeparator = styled(Typography)({
-  alignSelf: 'center',
-  paddingY: 1,
-  marginLeft: -2,
-});
 
 const CIRCLE_RADIUS = 12
 

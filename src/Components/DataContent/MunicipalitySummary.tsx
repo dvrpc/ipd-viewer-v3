@@ -1,7 +1,6 @@
-import { SIDEBAR_WIDTH } from '../../consts';
 import { useAppSelector } from '../../redux/hooks';
 import { IpdTractData } from '../../types';
-import { Box, Paper, Typography, styled } from '@mui/material';
+import { Typography } from '@mui/material';
 import { TitleWrapper } from './consts';
 
 interface Props {
@@ -16,7 +15,7 @@ function MunicipalitySummary(props: Props) {
 
   return (
     <TitleWrapper>
-      <Typography variant="h2">{`${munName}, ${coName}`}</Typography>
+      <Typography variant="h2">{`${munName}, ${coName} County`}</Typography>
       <Typography variant="body1">{`Number of tracts within this municipality: ${tractData.length}`}</Typography>
       <Typography variant="body1">{`Estimated Population: ${estimatedPop}`}</Typography>
     </TitleWrapper>

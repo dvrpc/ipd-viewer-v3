@@ -1,13 +1,12 @@
 import { useRef, useEffect, useState } from 'react';
-import mapboxgl, { LngLat, Map, MapBoxZoomEvent, NavigationControl, Popup } from 'mapbox-gl';
+import mapboxgl, { Coordinate, LngLat, LngLatBounds, Map, NavigationControl, Popup } from 'mapbox-gl';
 import { Box } from '@mui/material';
-import { CustomNavigationControl } from './CustomNavigationControl';
 import sources from './mapSources';
 import getLayers from './mapLayers';
-import { MouseEvent, IpdTractData, LayerOptions, MapOptions, SourceLayerOptions } from '../../types';
+import { MouseEvent, IpdTractData, SourceLayerOptions } from '../../types';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { setIsLoading, setSelectedLayer, setSelectedTractData, setTractBreakdown } from '../../redux/slices/dataSlice';
+import { setIsLoading, setSelectedTractData, setTractBreakdown } from '../../redux/slices/dataSlice';
 import { mapOptionLayerMap, sourceLayerMapOptionMap } from '../../consts';
 import {
   decodeSearchParams,
@@ -112,7 +111,7 @@ function MapboxMap() {
       [-76.09405517578125, 39.49211914385648],
       [-74.32525634765625, 40.614734298694216],
     ]);
-    setSearchParams({} as URLSearchParams);
+    setSearchParams(new URLSearchParams());
   };
 
   const resetFeatureStates = () => {
@@ -173,12 +172,12 @@ function MapboxMap() {
     }
   };
 
-  const centerMap = (coordinates: any) => {
+  const centerMap = (coordinates: LngLat[]) => {
     const mapboxMap = map.current;
     if (!mapboxMap) return;
 
     const bounds = coordinates.reduce(
-      function (bounds: any, coord: any) {
+      function (bounds: LngLatBounds, coord: LngLat) {
         return bounds.extend(coord);
       },
       new mapboxgl.LngLatBounds(coordinates[0], coordinates[0]),
@@ -197,8 +196,8 @@ function MapboxMap() {
     if (!mapboxMap || loaded) return;
     mapboxMap.scrollZoom.enable();
     mapboxMap.dragPan.enable();
-    const lng = searchParams.get('lng');
-    const lat = searchParams.get('lat');
+    const lng = searchParams.get('lng') + '';
+    const lat = searchParams.get('lat') + '';
     const id = searchParams.get('id');
 
     if (id) setHoverId(id);
@@ -279,7 +278,7 @@ function MapboxMap() {
       const featureId: string = '' + feature.id;
 
       // @ts-expect-error: Type detected as geometry but oddly cannot see coordinates property
-      centerMap(feature.geometry.coordinates[0]);
+      centerMap(feature.geometry.coordinates[0] as LngLat[]);
       const activeClicked = clickIdRef.current;
 
       if (activeClicked.length) {
