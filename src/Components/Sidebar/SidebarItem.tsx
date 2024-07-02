@@ -1,7 +1,7 @@
 import { ListItem, ListItemButton, ListItemText, ListItemIcon, Box } from '@mui/material';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { ReactNode } from 'react';
-import { setSelectedContent } from '../../redux/slices/sidebarSlice';
+import { setSelectedContent } from '../../redux/slices/dataSlice';
 import { useAppDispatch } from '../../redux/hooks';
 import { SidebarOptions } from '../../types';
 

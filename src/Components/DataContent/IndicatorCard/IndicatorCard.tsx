@@ -1,10 +1,11 @@
-import { Box, Card, Grid, Paper, Typography, styled } from '@mui/material';
-import { Classifier, IndicatorIds } from '../../../types';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Box, Card, Grid, Typography, styled } from '@mui/material';
+import { Classifier } from '../../../types';
+import { useEffect, useRef, useState } from 'react';
 import IndicatorScale from './IndicatorScale';
 import IndicatorClassifierBuckets from './IndicatorClassifierBuckets';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
+import { shouldNotForwardPropsWithKeys } from '../../../utils';
 
 type Props = {
   index: number;
@@ -17,12 +18,16 @@ type Props = {
   classifier: Classifier;
   expandable: boolean;
   expanded: boolean;
-  toggleExpand: () => void;
+  toggleExpand: (_index: number) => void;
+};
+
+type ItemProps = {
+  expanded: boolean;
 };
 
 const Item = styled(Card, {
-  shouldForwardProp: (prop) => prop !== 'expanded',
-})(({ theme, expanded }) => ({
+  shouldForwardProp: shouldNotForwardPropsWithKeys<ItemProps>(['expanded']),
+})<ItemProps>(({ expanded, theme }) => ({
   ...theme.typography.body2,
   backgroundColor: expanded ? theme.palette.secondary.light : 'white',
   padding: theme.spacing(1),
@@ -52,7 +57,7 @@ const ExpandDropdown = styled(Box)(({ theme }) => ({
 
 function IndicatorCard(props: Props) {
   const [divWidth, setDivWidth] = useState(0);
-  const divRef = useRef(null);
+  const divRef = useRef<HTMLDivElement | null>(null);
 
   const { index, isLast, category, value, regionalAverage, min, max, classifier, expandable, expanded, toggleExpand } =
     props;
@@ -60,11 +65,11 @@ function IndicatorCard(props: Props) {
   const width = expandable ? divWidth : 300;
 
   useEffect(() => {
-    if (!divRef.current) return;
-
     const getWidth = () => {
+      if (!divRef.current) return;
       setDivWidth(divRef.current.offsetWidth);
     };
+
     getWidth();
     window.addEventListener('resize', getWidth);
 

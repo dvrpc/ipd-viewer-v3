@@ -1,4 +1,5 @@
 import { Box, styled } from '@mui/material';
+import { IndicatorLabels } from '../../types';
 
 export const indicatorFieldLabelMapping = {
   'Racial Minority': 'rm_pct',
@@ -10,7 +11,7 @@ export const indicatorFieldLabelMapping = {
   'Older Adults': 'oa_pct',
   Female: 'f_pct',
   Youth: 'y_pct',
-};
+} as Record<IndicatorLabels, string>;
 
 export const expandableIndicatorMap = {
   Disabled: false,

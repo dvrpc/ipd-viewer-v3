@@ -1,27 +1,27 @@
-import { useRef, useEffect, useState } from 'react';
-import mapboxgl, { Coordinate, LngLat, LngLatBounds, Map, NavigationControl, Popup } from 'mapbox-gl';
+import { useRef, useEffect, useState, useCallback } from 'react';
+import mapboxgl, { LngLat, LngLatBounds, Map, NavigationControl, Popup } from 'mapbox-gl';
 import { Box } from '@mui/material';
 import sources from './mapSources';
 import getLayers from './mapLayers';
-import { MouseEvent, IpdTractData, SourceLayerOptions } from '../../types';
+import { MouseEvent, IpdTractData, SourceLayerOptions, BoundaryData } from '../../types';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { setIsLoading, setSelectedTractData, setTractBreakdown } from '../../redux/slices/dataSlice';
-import { mapOptionLayerMap, sourceLayerMapOptionMap } from '../../consts';
 import {
-  decodeSearchParams,
-  encodeSearchParams,
-  getCountyTractData,
-  getMunicipalityTractData,
-} from './utils';
-import { setSelectedMapOption, setSelectedMunicipality } from '../../redux/slices/sidebarSlice';
+  setIsLoading,
+  setSelectedTractData,
+  setTractBreakdown,
+  setSelectedMapOption,
+  setSelectedMunicipality,
+} from '../../redux/slices/dataSlice';
+import { mapOptionLayerMap, sourceLayerMapOptionMap } from '../../consts';
+import { decodeSearchParams, encodeSearchParams, getCountyTractData, getMunicipalityTractData } from './utils';
+
 import RemoveSelectionPopup from './RemoveSelectionPopup';
 import Legend from './Legend';
 import { getCensusBreakdown } from '../../api/acs';
 import { useSearchParams } from 'react-router-dom';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
-
 
 const geocoder = new MapboxGeocoder({
   accessToken: mapboxgl.accessToken,
@@ -43,7 +43,7 @@ function MapboxMap() {
   const [hoverId, _setHoverId] = useState<string>('');
   const [clickId, _setClickId] = useState<string>('');
   const [loaded, setLoaded] = useState(false);
-  const sidebarFilters = useAppSelector((state) => state.sidebar);
+  const sidebarFilters = useAppSelector((state) => state.data.sidebarFilters);
 
   const searchParamsRef = useRef(searchParams);
   const clickIdRef = useRef(clickId);
@@ -146,30 +146,45 @@ function MapboxMap() {
     );
   };
 
-  /** Sets selected tract */
-  const setSelected = (selected: boolean, layer: string, properties: any, id?: string) => {
+  const populateDataFromBoundarySelection = (
+    selected: boolean,
+    layer: string,
+    properties: BoundaryData,
+    id?: string,
+  ) => {
     const mapboxMap = map.current;
     if (!mapboxMap) return;
 
-    const isDefaultLayer = layer === 'ipd-fill';
-
     mapboxMap.setFeatureState(
       {
-        source: isDefaultLayer ? 'ipd' : 'boundaries',
-        ...(!isDefaultLayer && { sourceLayer: layer }),
+        source: 'boundaries',
+        sourceLayer: layer,
         id: id ? id : hoverIdRef.current,
       },
       { selected: selected },
     );
 
-    if (isDefaultLayer) {
-      populateCensusBreakdown(properties.geoid20);
-      dispatch(setSelectedTractData([properties]));
-    } else if (layer === 'municipalities') {
+    if (layer === 'municipalities') {
       populateTractsFromMunicipalitySelection(properties.geoid, properties.name);
     } else {
       populateTractsFromCountySelection(properties.name);
     }
+  };
+
+  const populateDataFromTractSelection = (selected: boolean, properties: IpdTractData, id?: string) => {
+    const mapboxMap = map.current;
+    if (!mapboxMap) return;
+
+    mapboxMap.setFeatureState(
+      {
+        source: 'ipd',
+        id: id ? id : hoverIdRef.current,
+      },
+      { selected: selected },
+    );
+
+    populateCensusBreakdown(properties.geoid20);
+    dispatch(setSelectedTractData([properties]));
   };
 
   const centerMap = (coordinates: LngLat[]) => {
@@ -189,9 +204,8 @@ function MapboxMap() {
     });
   };
 
-
   const setMapFromUrlParams = () => {
-    console.log(loaded)
+    console.log(loaded);
     const mapboxMap = map.current;
     if (!mapboxMap || loaded) return;
     mapboxMap.scrollZoom.enable();
@@ -201,7 +215,6 @@ function MapboxMap() {
     const id = searchParams.get('id');
 
     if (id) setHoverId(id);
-    // const obj = Object.fromEntries(searchParams.entries()
     const lnglat = new LngLat(parseFloat(lng), parseFloat(lat));
     const point = mapboxMap.project(lnglat);
 
@@ -211,7 +224,7 @@ function MapboxMap() {
       orignalEvent: {},
     });
 
-    setLoaded(true)
+    setLoaded(true);
   };
 
   useEffect(() => {
@@ -274,7 +287,6 @@ function MapboxMap() {
 
       const isDefaultLayer = layer === 'ipd-fill';
       const feature = e.features[0];
-      const properties = feature.properties as IpdTractData;
       const featureId: string = '' + feature.id;
 
       // @ts-expect-error: Type detected as geometry but oddly cannot see coordinates property
@@ -300,7 +312,13 @@ function MapboxMap() {
       const layerId = isDefaultLayer ? 'ipd-click' : layer === 'municipalities' ? 'municipality-click' : 'county-click';
       mapboxMap.setLayoutProperty(layerId, 'visibility', 'visible');
 
-      setSelected(true, layer, properties);
+      if (isDefaultLayer) {
+        const properties = feature.properties as IpdTractData;
+        populateDataFromTractSelection(true, properties);
+      } else {
+        const properties = feature.properties as BoundaryData;
+        populateDataFromBoundarySelection(true, layer, properties);
+      }
       setClickId(featureId);
     };
 
@@ -309,9 +327,12 @@ function MapboxMap() {
       mapboxMap.addControl(new NavigationControl());
       // mapboxMap.addControl(new CustomNavigationControl());
 
-      const paramLayer = searchParams.get('layer') as SourceLayerOptions
-      if ((paramLayer === 'municipalities' || paramLayer === 'county') && sidebarFilters.selectedMapOptionPrevious === '') {
-        dispatch(setSelectedMapOption(sourceLayerMapOptionMap[paramLayer]))
+      const paramLayer = searchParams.get('layer') as SourceLayerOptions;
+      if (
+        (paramLayer === 'municipalities' || paramLayer === 'county') &&
+        sidebarFilters.selectedMapOptionPrevious === ''
+      ) {
+        dispatch(setSelectedMapOption(sourceLayerMapOptionMap[paramLayer]));
       }
       const layers = getLayers(paramLayer ? paramLayer : 'ipd-fill');
 
@@ -330,37 +351,31 @@ function MapboxMap() {
       mapboxMap.once('idle', () => setMapFromUrlParams());
     });
 
-
-
     // mapboxMap.on('idle', () => {
     //   const spinner = mapboxMap.getContainer().querySelector('.lds-ring');
     //   spinner?.classList.remove('lds-ring-active');
     // });
   }, []);
 
-  useEffect(() => {
+  const updateLayerVisibilityForIndicatorChange = useCallback(() => {
     if (!map.current) return;
     if (sidebarFilters.selectedIndicatorPrevious === '') return;
 
     const mapboxMap = map.current;
     mapboxMap.setLayoutProperty(sidebarFilters.selectedIndicatorPrevious, 'visibility', 'none');
     mapboxMap.setLayoutProperty(sidebarFilters.selectedIndicator, 'visibility', 'visible');
-  }, [sidebarFilters.selectedIndicator]);
+  }, [map, sidebarFilters.selectedIndicatorPrevious, sidebarFilters.selectedIndicator]);
 
-  useEffect(() => {
+  const updateMapForSelectionChange = useCallback(() => {
     if (!map.current) return;
 
-    const previousMapOption = sidebarFilters.selectedMapOptionPrevious
+    const previousMapOption = sidebarFilters.selectedMapOptionPrevious;
     if (previousMapOption === '') return;
 
     const mapboxMap = map.current;
     mapboxMap.setLayoutProperty(mapOptionLayerMap[previousMapOption], 'visibility', 'none');
     mapboxMap.setLayoutProperty(mapOptionLayerMap[sidebarFilters.selectedMapOption], 'visibility', 'visible');
-    mapboxMap.setLayoutProperty(
-      mapOptionLayerMap[previousMapOption].split('-')[0] + '-click',
-      'visibility',
-      'none',
-    );
+    mapboxMap.setLayoutProperty(mapOptionLayerMap[previousMapOption].split('-')[0] + '-click', 'visibility', 'none');
 
     const previousDefaultLayer = sidebarFilters.selectedMapOptionPrevious === 'Census Tracts';
 
@@ -370,8 +385,15 @@ function MapboxMap() {
         sourceLayer: sidebarFilters.selectedMapOptionPrevious === 'Municipalities' ? 'municipalities' : 'county',
       }),
     });
-    // mapboxMap.setLayoutProperty(mapOptionLayerMap[sidebarFilters.selectedMapOption].split('-')[0] + '-click', 'visibility', 'visible')
-  }, [sidebarFilters.selectedMapOption]);
+  }, [map, sidebarFilters.selectedMapOption, sidebarFilters.selectedMapOptionPrevious]);
+
+  useEffect(() => {
+    updateLayerVisibilityForIndicatorChange();
+  }, [sidebarFilters.selectedIndicator, updateLayerVisibilityForIndicatorChange]);
+
+  useEffect(() => {
+    updateMapForSelectionChange();
+  }, [sidebarFilters.selectedMapOption, updateMapForSelectionChange]);
 
   return (
     <>

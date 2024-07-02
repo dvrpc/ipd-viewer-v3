@@ -2,13 +2,7 @@ import { memo, useState } from 'react';
 import { Grid } from '@mui/material';
 import _summaryByIndicator from '../../assets/json/summaryByIndicator.json';
 import _ipdMinMax from '../../assets/json/ipdMinMax.json';
-import {
-  IpdTractData,
-  IndicatorPercentages,
-  SummaryByIndicator,
-  IpdMinMax,
-  Classifier,
-} from '../../types';
+import { IpdTractData, IndicatorPercentages, SummaryByIndicator, IpdMinMax, Classifier, Entries } from '../../types';
 
 import IndicatorCard from './IndicatorCard/IndicatorCard';
 import IndicatorExpandableContent from './IndicatorCard/IndicatorExpandableContent';
@@ -16,7 +10,7 @@ import { indicatorFieldLabelMapping } from './consts';
 
 const ipdMinMax: IpdMinMax = _ipdMinMax;
 const summaryByIndicator: SummaryByIndicator = _summaryByIndicator;
-const indicatorFieldLabels = Object.entries(indicatorFieldLabelMapping);
+const indicatorFieldLabels = Object.entries(indicatorFieldLabelMapping) as Entries<typeof indicatorFieldLabelMapping>;
 
 interface Props {
   tractData: IpdTractData[];
@@ -74,7 +68,6 @@ const IndicatorChartGrid = memo(function IndicatorChartGrid(props: Props) {
               </>
             )}
             {isLast && <IndicatorExpandableContent label={indicatorFieldLabels[index][0]} open={hasSecond} />}
-            {/* {expandedIndicators.map(index => <IndicatorExpandableContent label={indicatorFieldLabels[index][0]} open/>)} */}
           </>
         );
       })}

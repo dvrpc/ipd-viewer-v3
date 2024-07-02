@@ -1,6 +1,7 @@
-import axios, { AxiosResponse } from 'axios';
+import axios from 'axios';
+import type { AxiosResponse } from 'axios';
 import { censusVariableMap, emptyCensusBreakdown } from '../consts';
-import { CensusTranslatedVariables, CensusVariables } from '../types';
+import { CensusVariables } from '../types';
 
 const apiKey = import.meta.env.VITE_CENSUS_API_KEY;
 

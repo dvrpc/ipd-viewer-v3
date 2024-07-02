@@ -1,5 +1,4 @@
 import { Card, Collapse, Grid, styled } from '@mui/material';
-import { useAppSelector } from '../../../redux/hooks';
 import { IndicatorLabels } from '../../../types';
 import Breakdown from './Breakdown';
 import {
@@ -37,7 +36,7 @@ function IndicatorExpandableContent(props: Props) {
     'Limited English Proficiency (LEP)': <div></div>,
     Disabled: <Breakdown labelMap={disabilityBreakdown} />,
     'Indicators of Potential Disadvantage': <></>,
-  };
+  } as unknown as Record<IndicatorLabels, JSX.Element>;
 
   const content = indicatorContentMap[label];
 

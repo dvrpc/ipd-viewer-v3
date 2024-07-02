@@ -9,7 +9,7 @@ interface Props {
 
 function MunicipalitySummary(props: Props) {
   const { tractData } = props;
-  const munName = useAppSelector((state) => state.sidebar.selectedMunicipality);
+  const munName = useAppSelector((state) => state.data.sidebarFilters.selectedMunicipality);
   const coName = tractData[0].co_name;
   const estimatedPop = tractData.reduce((n, { tot_pp }) => n + parseInt(tot_pp), 0);
 

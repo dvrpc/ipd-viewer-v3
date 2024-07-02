@@ -1,7 +1,7 @@
 import { Box, Typography, styled } from '@mui/material';
 import { useAppSelector } from '../../redux/hooks';
 
-const StyledLegendWrapper = styled(Box)(({
+const StyledLegendWrapper = styled(Box)({
   zIndex: 1,
   backgroundColor: 'white',
   position: 'relative',
@@ -13,47 +13,53 @@ const StyledLegendWrapper = styled(Box)(({
   display: 'flex',
   bacground: 'white',
   flexDirection: 'column',
-  alignItems: 'center'
-}));
+  alignItems: 'center',
+});
 
 const classificationColorMap = {
   'Well Above Average': '#253494',
   'Above Average': '#2c7fb8',
-  'Average': '#41b6c4',
+  Average: '#41b6c4',
   'Below Average': '#a1dab4',
   'Well Below Average': '#ffffcc',
-  'No Data': '#E0E0E0'
-}
+  'No Data': '#E0E0E0',
+};
 
 function Legend() {
-  const selectedIndicator = useAppSelector(state => state.sidebar.selectedIndicator)
+  const selectedIndicator = useAppSelector((state) => state.data.sidebarFilters.selectedIndicator);
 
   const isIpd = selectedIndicator === 'ipd_default';
   return (
     <Box position="absolute" width={`60%`} bottom={16} zIndex={1}>
       <StyledLegendWrapper height={isIpd ? 165 : 200}>
-        <Box borderBottom='1px solid rgba(0, 0, 0, 0.12)' width='100%' textAlign='center' marginTop={1} paddingBottom={1}>
-          <Typography variant='h3'>IPD Compositve Value</Typography>
+        <Box
+          borderBottom="1px solid rgba(0, 0, 0, 0.12)"
+          width="100%"
+          textAlign="center"
+          marginTop={1}
+          paddingBottom={1}
+        >
+          <Typography variant="h3">IPD Compositve Value</Typography>
         </Box>
 
-        {isIpd ? <img src="src/assets/ipd-score-legend.png" width={185} height={122} alt='ipd score legend' />
-          : <Box marginTop={1}>
+        {isIpd ? (
+          <img src="src/assets/ipd-score-legend.png" width={185} height={122} alt="ipd score legend" />
+        ) : (
+          <Box marginTop={1}>
             {Object.entries(classificationColorMap).map(([classification, color]) => {
               return (
-                <Box key={classification} display='flex' alignItems='center'>
+                <Box key={classification} display="flex" alignItems="center">
                   <svg width={16} height={16}>
-                    <circle
-                      r={8}
-                      cx={8}
-                      cy={8}
-                      fill={color}
-                    ></circle>
+                    <circle r={8} cx={8} cy={8} fill={color}></circle>
                   </svg>
-                  <Typography paddingLeft={1} variant='body1'>{classification}</Typography>
+                  <Typography paddingLeft={1} variant="body1">
+                    {classification}
+                  </Typography>
                 </Box>
-              )
+              );
             })}
-          </Box>}
+          </Box>
+        )}
       </StyledLegendWrapper>
     </Box>
   );

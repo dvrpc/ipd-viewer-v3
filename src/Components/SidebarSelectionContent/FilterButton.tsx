@@ -3,7 +3,7 @@ import { Checkbox, ListItem, ListItemButton, ListItemIcon, ListItemText } from '
 interface Props {
   text: string;
   active: boolean;
-  updateButtonGroup: (indicator: string) => void;
+  updateButtonGroup: (_indicator: string) => void;
 }
 
 function FilterButton(props: Props) {

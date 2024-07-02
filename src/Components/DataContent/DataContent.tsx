@@ -4,10 +4,9 @@ import TractSummary from './TractSummary';
 import MunicipalitySummary from './MunicipalitySummary';
 import CountySummary from './CountySummary';
 import ViewSwitch from './ViewSwitch';
-import { useEffect, useState } from 'react';
-import { setSelectedLayer } from '../../redux/slices/dataSlice';
 import IndicatorChartGrid from './IndicatorChartGrid';
 import TractTableGroup from './TractTableGroup';
+import { setIsChart } from '../../redux/slices/dataSlice';
 
 const ScrollableDataContent = styled(Box)(({ theme }) => ({
   ...theme.typography.body2,
@@ -18,27 +17,12 @@ const ScrollableDataContent = styled(Box)(({ theme }) => ({
 }));
 
 export function DataContent() {
-  const dispatch = useAppDispatch();
   const tractData = useAppSelector((state) => state.data.selectedTractData);
   const selectedLayer = useAppSelector((state) => state.data.selectedLayer);
-  const selectedMapOption = useAppSelector((state) => state.sidebar.selectedMapOption);
-
   const isLoading = useAppSelector((state) => state.data.isLoading);
-  const [isChart, setIsChart] = useState<boolean>(tractData.length === 1);
+  const isChart = useAppSelector((state) => state.data.isChart);
 
-  useEffect(() => {
-    if (isChart && tractData.length > 1) {
-      setIsChart(false);
-    }
-
-    if (!isChart && tractData.length === 1) {
-      setIsChart(true);
-    }
-
-    if (selectedLayer !== selectedMapOption) {
-      dispatch(setSelectedLayer(selectedMapOption));
-    }
-  }, [tractData]);
+  const dispatch = useAppDispatch();
 
   const summaryMap = {
     'Census Tracts': <TractSummary tractData={tractData[0]} />,
@@ -47,7 +31,7 @@ export function DataContent() {
   };
 
   const handleToggle = () => {
-    setIsChart(!isChart);
+    dispatch(setIsChart(!isChart));
   };
 
   return (

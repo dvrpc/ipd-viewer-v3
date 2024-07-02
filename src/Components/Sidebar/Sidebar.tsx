@@ -6,7 +6,7 @@ import LayersIcon from '@mui/icons-material/Layers';
 import { useEffect, useState } from 'react';
 import SidebarItem from './SidebarItem';
 import { useAppSelector } from '../../redux/hooks';
-import { SidebarOptions } from '../../types';
+import { Entries, SidebarOptions } from '../../types';
 import { HEADER_HEIGHT } from '../../consts';
 
 const drawerWidth = 240;
@@ -65,10 +65,10 @@ const items: Items = {
   Filters: <TuneIcon />,
   'Map Options': <LayersIcon />,
   '': <></>,
-};
+} as Record<SidebarOptions, JSX.Element>;
 
 function Sidebar() {
-  const sidebarSelection = useAppSelector((state) => state.sidebar.selectedContent);
+  const sidebarSelection = useAppSelector((state) => state.data.sidebarFilters.selectedContent);
   const [open, setOpen] = useState(false);
 
   const handleMouseOver = () => {
@@ -89,6 +89,8 @@ function Sidebar() {
     }
   }, [sidebarSelection]);
 
+  const itemEntries = Object.entries(items) as Entries<Items>;
+
   return (
     <Drawer
       className="sidebar"
@@ -98,9 +100,9 @@ function Sidebar() {
       onMouseLeave={handleMouseLeave}
     >
       <List>
-        {Object.entries(items).map(([text, icon], index) => {
+        {itemEntries.map(([text, icon], index) => {
           if (text === '') return <></>;
-          return <SidebarItem key={index} drawerOpen={open} text={text as SidebarOptions} index={index} icon={icon} />;
+          return <SidebarItem key={index} drawerOpen={open} text={text} index={index} icon={icon} />;
         })}
       </List>
     </Drawer>

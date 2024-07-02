@@ -51,6 +51,10 @@ export type MouseEvent = MapMouseEvent & {
   features?: MapboxGeoJSONFeature[];
 } & EventData;
 
+export interface BoundaryData {
+  geoid: string;
+  name: string;
+}
 export interface IpdTractData {
   objectId: number;
   year: string;
@@ -174,3 +178,7 @@ export interface IpdMinMax {
 
 export type CensusVariables = keyof typeof censusVariableMap;
 export type CensusTranslatedVariables = (typeof censusVariableMap)[CensusVariables];
+
+export type Entries<T> = {
+  [K in keyof T]: [key: K, value: T[K]];
+}[keyof T][];

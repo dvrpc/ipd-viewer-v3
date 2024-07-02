@@ -6,9 +6,8 @@ import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import IndicatorRadioGroup from './IndicatorRadioGroup';
 import { DRAWER_WIDTH, HEADER_HEIGHT } from '../../consts';
 import CloseIcon from '@mui/icons-material/Close';
-import { setSelectedContent } from '../../redux/slices/sidebarSlice';
+import { setSelectedContent } from '../../redux/slices/dataSlice';
 import MapOptionRadioGroup from './MapOptionRadioGroup';
-
 
 const openedMixin = (theme: Theme): CSSObject => ({
   width: DRAWER_WIDTH,
@@ -79,7 +78,7 @@ const selectionContentTitleMap = {
 function SidebarSelectionContent() {
   const dispatch = useAppDispatch();
 
-  const sidebarSelection = useAppSelector((state) => state.sidebar.selectedContent);
+  const sidebarSelection = useAppSelector((state) => state.data.sidebarFilters.selectedContent);
   const open = sidebarSelection !== '';
 
   const selectionContent = selectionContentMap[sidebarSelection];

@@ -3,7 +3,6 @@ import { HEADER_HEIGHT } from '../../consts';
 import HomeIcon from '@mui/icons-material/Home';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import { useLocation, useNavigate } from 'react-router-dom';
-import PrintButton from '../Print/PrintButton';
 import { useAppSelector } from '../../redux/hooks';
 import PrintComponent from '../Print/PrintComponent';
 
@@ -40,7 +39,7 @@ function Header() {
       zIndex={10}
     >
       <Box display="flex" paddingLeft={2}>
-        <img src="src/assets/dvrpclogo_full_white.png" height={35} />
+        <img src="src/assets/dvrpclogo_full_white.png" height={35} alt="dvrpc logo" />
         <Typography variant="h1" color="white" paddingLeft={2}>
           Equity Analysis for the Greater Philadelphia Region
         </Typography>

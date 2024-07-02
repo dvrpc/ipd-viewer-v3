@@ -1,4 +1,3 @@
-
 import { useReactToPrint } from 'react-to-print';
 import { Button, Typography, styled } from '@mui/material';
 import PrintIcon from '@mui/icons-material/Print';
@@ -15,11 +14,9 @@ const StyledPrintButton = styled(Button)(({ theme }) => ({
   paddingLeft: 12,
 }));
 
-
-
 // Create Document Component
 const PrintComponent = () => {
-  const componentRef = useRef();
+  const componentRef = useRef<HTMLDivElement>(null);
 
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,

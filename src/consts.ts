@@ -3,7 +3,6 @@ import {
   IndicatorIds,
   IndicatorInfo,
   IndicatorLabels,
-  LayerOptions,
   MapOptions,
   SourceLayerOptions,
 } from './types';
@@ -97,8 +96,8 @@ export const mapOptionLayerMap = {
 
 export const sourceLayerMapOptionMap = {
   'ipd-fill': 'Census Tracts',
-  'municipalities': 'Municipalities',
-  'county': 'Counties',
+  municipalities: 'Municipalities',
+  county: 'Counties',
 } as Record<SourceLayerOptions, MapOptions>;
 
 export const censusVariableMap = {
