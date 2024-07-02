@@ -28,7 +28,7 @@ const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
     backgroundColor: theme.palette.primary.dark,
     color: theme.palette.common.white,
-    fontWeight: 700
+    fontWeight: 700,
   },
   [`&.${tableCellClasses.body}`]: {
     fontSize: 14,
@@ -63,8 +63,8 @@ function TractIndicatorTable(props: Props) {
     return {
       geoid: tractData.geoid20,
       indicator: label,
-      tractValue: tractValue,
-      regionalAverage: regionalAverage,
+      tractValue: tractValue.toFixed(1),
+      regionalAverage: regionalAverage.toFixed(1),
       diff: diff,
       classification: tractData[tractClassificationField],
       score: tractData[tractScoreField] as number,
@@ -89,9 +89,7 @@ function TractIndicatorTable(props: Props) {
               <StyledTableCell component="th" scope="row">
                 {row.indicator}
               </StyledTableCell>
-              <StyledTableCell align="right">
-                {`${row.tractValue}%`}
-              </StyledTableCell>
+              <StyledTableCell align="right">{`${row.tractValue}%`}</StyledTableCell>
               <StyledTableCell align="right">{`${row.regionalAverage}%`}</StyledTableCell>
               <StyledTableCell align="right">{row.classification}</StyledTableCell>
               <StyledTableCell>

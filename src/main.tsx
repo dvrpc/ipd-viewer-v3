@@ -1,4 +1,3 @@
-import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import 'mapbox-gl/dist/mapbox-gl.css';
@@ -8,23 +7,23 @@ import { ThemeProvider } from '@emotion/react';
 import theme from './theme.ts';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import Layout from './Layout.tsx';
-import HomePage from './Pages/HomePage.tsx';
-import Dashboard from './Pages/Dashboard.tsx';
+import HomePage from './Pages/HomePage/HomePage.tsx';
+import Dashboard from './Pages/Dashboard/Dashboard.tsx';
 
 const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
       {
-        path: "/",
+        path: '/',
         element: <HomePage />,
       },
       {
-        path: "/map",
-        element: <Dashboard />
-      }
-    ]
-  }
+        path: '/map',
+        element: <Dashboard />,
+      },
+    ],
+  },
 ]);
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
@@ -33,6 +32,6 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <ThemeProvider theme={theme}>
       <RouterProvider router={router} />
     </ThemeProvider>
-  </Provider>
+  </Provider>,
   // </React.StrictMode>
 );

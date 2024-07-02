@@ -12,6 +12,7 @@ import {
   setTractBreakdown,
   setSelectedMapOption,
   setSelectedMunicipality,
+  setSelectedContent,
 } from '../../redux/slices/dataSlice';
 import { mapOptionLayerMap, sourceLayerMapOptionMap } from '../../consts';
 import { decodeSearchParams, encodeSearchParams, getCountyTractData, getMunicipalityTractData } from './utils';
@@ -87,6 +88,12 @@ function MapboxMap() {
     if (breakdown) dispatch(setTractBreakdown(breakdown));
   };
 
+  const closeSidebar = () => {
+    if (sidebarFilters.selectedContent !== '') {
+      dispatch(setSelectedContent(''));
+    }
+  };
+
   //TODO: refacotr
   const handleRemoveSelection = () => {
     const mapboxMap = map.current;
@@ -112,6 +119,7 @@ function MapboxMap() {
       [-74.32525634765625, 40.614734298694216],
     ]);
     setSearchParams(new URLSearchParams());
+    closeSidebar();
   };
 
   const resetFeatureStates = () => {
@@ -205,7 +213,6 @@ function MapboxMap() {
   };
 
   const setMapFromUrlParams = () => {
-    console.log(loaded);
     const mapboxMap = map.current;
     if (!mapboxMap || loaded) return;
     mapboxMap.scrollZoom.enable();
@@ -227,6 +234,88 @@ function MapboxMap() {
     setLoaded(true);
   };
 
+  const hoverGeoFill = (e: MouseEvent, layer: string) => {
+    if (!e.features) return;
+    const mapboxMap = map.current;
+    if (!mapboxMap) return;
+
+    mapboxMap.getCanvas().style.cursor = 'pointer';
+
+    if (e.features.length > 0) {
+      if (hoverIdRef.current) {
+        setHover(false, layer);
+      }
+
+      setHoverId('' + e.features[0].id);
+      setHover(true, layer);
+
+      const ipdData = e.features[0].properties;
+      if (!ipdData) return;
+      const tooltipHTML = `<p>Municipality: ${ipdData.mun1}</p><p>Census Tract: ${ipdData.namelsad}</p>`;
+      popup.setLngLat(e.lngLat.wrap()).setHTML(tooltipHTML).addTo(mapboxMap);
+    }
+  };
+
+  // When the mouse leaves the state-fill layer, update the feature state of the
+  // previously hovered feature.
+  const leaveGeoFill = (layer: string) => {
+    if (!map) return;
+    const mapboxMap = map.current;
+    if (!mapboxMap) return;
+
+    mapboxMap.getCanvas().style.cursor = '';
+    popup.remove();
+
+    if (hoverIdRef.current.length) {
+      setHover(false, layer);
+    }
+
+    setHoverId('');
+  };
+
+  const clickFill = (e: MouseEvent, layer: SourceLayerOptions) => {
+    if (!e.features?.length) return;
+    const mapboxMap = map.current;
+    if (!mapboxMap) return;
+
+    const isDefaultLayer = layer === 'ipd-fill';
+    const feature = e.features[0];
+    const featureId: string = '' + feature.id;
+
+    // @ts-expect-error: Type detected as geometry but oddly cannot see coordinates property
+    centerMap(feature.geometry.coordinates[0] as LngLat[]);
+    const activeClicked = clickIdRef.current;
+
+    if (activeClicked.length) {
+      resetFeatureStates();
+    }
+
+    if (typeof e.lngLat == 'object') {
+      //for some unknown reason on load it comes in as e.latLng instead of e.lngLat. This is a workaround to prevent breaking
+      const newSearchParams = encodeSearchParams({
+        ...decodeSearchParams(searchParamsRef.current),
+        lat: e.lngLat.lat + '',
+        lng: e.lngLat.lng + '',
+        layer: layer,
+        id: featureId,
+      });
+      setSearchParams(newSearchParams);
+    }
+
+    const layerId = isDefaultLayer ? 'ipd-click' : layer === 'municipalities' ? 'municipality-click' : 'county-click';
+    mapboxMap.setLayoutProperty(layerId, 'visibility', 'visible');
+
+    if (isDefaultLayer) {
+      const properties = feature.properties as IpdTractData;
+      populateDataFromTractSelection(true, properties);
+    } else {
+      const properties = feature.properties as BoundaryData;
+      populateDataFromBoundarySelection(true, layer, properties);
+    }
+    setClickId(featureId);
+    closeSidebar();
+  };
+
   useEffect(() => {
     if (!mapContainer.current) {
       return;
@@ -246,81 +335,6 @@ function MapboxMap() {
     });
 
     const mapboxMap = map.current;
-
-    const hoverGeoFill = (e: MouseEvent, layer: string) => {
-      if (!e.features) return;
-
-      mapboxMap.getCanvas().style.cursor = 'pointer';
-
-      if (e.features.length > 0) {
-        if (hoverIdRef.current) {
-          setHover(false, layer);
-        }
-
-        setHoverId('' + e.features[0].id);
-        setHover(true, layer);
-
-        const ipdData = e.features[0].properties;
-        if (!ipdData) return;
-        const tooltipHTML = `<p>Municipality: ${ipdData.mun1}</p><p>Census Tract: ${ipdData.namelsad}</p>`;
-        popup.setLngLat(e.lngLat.wrap()).setHTML(tooltipHTML).addTo(mapboxMap);
-      }
-    };
-
-    // When the mouse leaves the state-fill layer, update the feature state of the
-    // previously hovered feature.
-    const leaveGeoFill = (layer: string) => {
-      if (!map) return;
-
-      mapboxMap.getCanvas().style.cursor = '';
-      popup.remove();
-
-      if (hoverIdRef.current.length) {
-        setHover(false, layer);
-      }
-
-      setHoverId('');
-    };
-
-    const clickFill = (e: MouseEvent, layer: SourceLayerOptions) => {
-      if (!e.features?.length) return;
-
-      const isDefaultLayer = layer === 'ipd-fill';
-      const feature = e.features[0];
-      const featureId: string = '' + feature.id;
-
-      // @ts-expect-error: Type detected as geometry but oddly cannot see coordinates property
-      centerMap(feature.geometry.coordinates[0] as LngLat[]);
-      const activeClicked = clickIdRef.current;
-
-      if (activeClicked.length) {
-        resetFeatureStates();
-      }
-
-      if (typeof e.lngLat == 'object') {
-        //for some unknown reason on load it comes in as e.latLng instead of e.lngLat. This is a workaround to prevent breaking
-        const newSearchParams = encodeSearchParams({
-          ...decodeSearchParams(searchParamsRef.current),
-          lat: e.lngLat.lat + '',
-          lng: e.lngLat.lng + '',
-          layer: layer,
-          id: featureId,
-        });
-        setSearchParams(newSearchParams);
-      }
-
-      const layerId = isDefaultLayer ? 'ipd-click' : layer === 'municipalities' ? 'municipality-click' : 'county-click';
-      mapboxMap.setLayoutProperty(layerId, 'visibility', 'visible');
-
-      if (isDefaultLayer) {
-        const properties = feature.properties as IpdTractData;
-        populateDataFromTractSelection(true, properties);
-      } else {
-        const properties = feature.properties as BoundaryData;
-        populateDataFromBoundarySelection(true, layer, properties);
-      }
-      setClickId(featureId);
-    };
 
     mapboxMap.on('load', () => {
       mapboxMap.addControl(geocoder, 'top-right');

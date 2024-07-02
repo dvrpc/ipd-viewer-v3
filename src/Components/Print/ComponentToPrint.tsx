@@ -1,41 +1,68 @@
-import { forwardRef } from "react";
-import { useAppSelector } from "../../redux/hooks";
-import { Box, Typography } from "@mui/material";
-import TractSummary from "../DataContent/TractSummary";
-import IndicatorChartGrid from "../DataContent/IndicatorChartGrid";
+import { forwardRef } from 'react';
+import { useAppSelector } from '../../redux/hooks';
+import { Box, Grid, Typography } from '@mui/material';
+import TractSummary from '../DataContent/TractSummary';
+import IndicatorChartGrid from '../DataContent/IndicatorChartGrid';
 import '../../index.css';
-import TractIndicatorTable from "../DataContent/TractIndicatorTable";
+import TractIndicatorTable from '../DataContent/TractIndicatorTable';
+import { indicatorAbbreviationsMap } from '../../consts';
+import { Entries } from '../../types';
 
-export const ComponentToPrint = forwardRef(function ComponentToPrint(props, ref) {
-    const tractData = useAppSelector((state) => state.data.selectedTractData);
-    if (tractData.length === 0) return <></>;
-    return (
-        <Box ref={ref} className="print-container" margin={0} padding={0}>
-            <TractSummary tractData={tractData[0]} />
-            <div className="page-break" />
-            {tractData.length === 1 && <>
-                <IndicatorChartGrid tractData={tractData} expandable={false} />
-                <div className="page-break" />
-            </>}
-            {/* <TractTableGroup tractData={tractData} print={true} /> */}
-            {tractData.map((tract, index) => (
-                <>
-                    <Box key={index + '_' + tract.geoid20} paddingBottom={1}>
-                        <Box paddingX={1} display="flex" justifyContent="space-between">
-                            <Box display="flex">
-                                <Typography variant="h3" fontWeight={700}>
-                                    {`${index + 1}/${tractData.length}`}&nbsp;
-                                </Typography>
-                                <Typography variant="h3">{`| Census Tract: ${tract.name}`}</Typography>
-                            </Box>
-
-                            <Typography variant="body1">{`Population: ${tract.tot_pp}`}</Typography>
-                        </Box>
-                        <TractIndicatorTable tractData={tract} />
-                    </Box>
-                    <div className="page-break" />
-                </>
-            ))}
+export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref) {
+  const tractData = useAppSelector((state) => state.data.selectedTractData);
+  if (tractData.length === 0) return <></>;
+  return (
+    <Box ref={ref} className="print-container" margin={0} padding={0}>
+      <img src="src/assets/printout_map.png" alt="ipd map" />
+      <Box textAlign="center" margin={2}>
+        <Typography variant="h1">Equity Analysis for the Greater Philadelphia Region</Typography>
+        <Box textAlign="left" margin={2}>
+          <Typography variant="body1">
+            The IPD analysis identifies populations of interest under Title VI and EJ using U.S. Census American
+            Community Survey (ACS) 2018-2022 five-year estimates data and maps these populations in each of the Census
+            tracts in the region via GIS. Each population group is an “indicator” in the analysis and includes the
+            following:{' '}
+          </Typography>
         </Box>
-    );
+        <Grid container spacing={2}>
+          {(Object.entries(indicatorAbbreviationsMap) as Entries<typeof indicatorAbbreviationsMap>).map(
+            ([id, label]) => (
+              <Grid key={id} item xs={4}>
+                <Typography fontSize={15} variant="body1">
+                  &#x2022;{` ${label}`}
+                </Typography>
+              </Grid>
+            ),
+          )}
+        </Grid>
+      </Box>
+      <TractSummary tractData={tractData[0]} />
+      <div className="page-break" />
+      {tractData.length === 1 && (
+        <>
+          <IndicatorChartGrid tractData={tractData} expandable={false} />
+          <div className="page-break" />
+        </>
+      )}
+      {/* <TractTableGroup tractData={tractData} print={true} /> */}
+      {tractData.map((tract, index) => (
+        <>
+          <Box key={index + '_' + tract.geoid20} paddingBottom={1}>
+            <Box paddingX={1} display="flex" justifyContent="space-between">
+              <Box display="flex">
+                <Typography variant="h3" fontWeight={700}>
+                  {`${index + 1}/${tractData.length}`}&nbsp;
+                </Typography>
+                <Typography variant="h3">{`| Census Tract: ${tract.name}`}</Typography>
+              </Box>
+
+              <Typography variant="body1">{`Population: ${tract.tot_pp}`}</Typography>
+            </Box>
+            <TractIndicatorTable tractData={tract} />
+          </Box>
+          <div className="page-break" />
+        </>
+      ))}
+    </Box>
+  );
 });

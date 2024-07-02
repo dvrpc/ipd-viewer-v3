@@ -1,6 +1,6 @@
 import { Box, Paper, Typography, styled, Grid } from '@mui/material';
-import { HEADER_HEIGHT, indicatorAbbreviationsMap } from '../consts';
-import { Entries } from '../types';
+import { HEADER_HEIGHT, indicatorAbbreviationsMap } from '../../consts';
+import { Entries } from '../../types';
 
 const StyledBlogWrapper = styled(Box)(({ theme }) => ({
   display: 'flex',
@@ -13,7 +13,6 @@ const StyledBlogWrapper = styled(Box)(({ theme }) => ({
   width: 'calc(100% - 400px)',
   left: 400,
   top: HEADER_HEIGHT,
-  scrollMarginTop: HEADER_HEIGHT,
 }));
 
 const BlogPaper = styled(Paper)({
@@ -21,6 +20,7 @@ const BlogPaper = styled(Paper)({
   width: '60%',
   padding: 16,
   textAlign: 'center',
+  scrollMarginTop: HEADER_HEIGHT,
 });
 
 const StyledParagraphWrapper = styled(Box)(({ theme }) => ({
