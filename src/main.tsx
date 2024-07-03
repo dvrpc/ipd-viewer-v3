@@ -10,21 +10,26 @@ import Layout from './Layout.tsx';
 import HomePage from './Pages/HomePage/HomePage.tsx';
 import Dashboard from './Pages/Dashboard/Dashboard.tsx';
 
-const router = createBrowserRouter([
+const router = createBrowserRouter(
+  [
+    {
+      element: <Layout />,
+      children: [
+        {
+          path: '/',
+          element: <HomePage />,
+        },
+        {
+          path: '/map',
+          element: <Dashboard />,
+        },
+      ],
+    },
+  ],
   {
-    element: <Layout />,
-    children: [
-      {
-        path: '/',
-        element: <HomePage />,
-      },
-      {
-        path: '/map',
-        element: <Dashboard />,
-      },
-    ],
+    basename: process.env.NODE_ENV === 'production' ? '/webmaps/ipd-v3/' : '/',
   },
-]);
+);
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   // <React.StrictMode>
