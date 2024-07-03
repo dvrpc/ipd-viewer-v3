@@ -1,6 +1,7 @@
 import { Box, Paper, Typography, styled, Grid } from '@mui/material';
 import { HEADER_HEIGHT, indicatorAbbreviationsMap } from '../../consts';
 import { Entries } from '../../types';
+import histogramMethodUrl from '../../assets/histogram_method.png'
 
 const StyledBlogWrapper = styled(Box)(({ theme }) => ({
   display: 'flex',
@@ -203,7 +204,7 @@ function HomePageBlog() {
           </Typography>
         </StyledParagraphWrapper>
         <img
-          src="src/assets/histogram_method.png"
+          src={histogramMethodUrl}
           width={400}
           height={300}
           alt="Standard Deviations and Corresponding Scores"

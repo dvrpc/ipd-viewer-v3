@@ -5,6 +5,7 @@ import LocationOnIcon from '@mui/icons-material/LocationOn';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAppSelector } from '../../redux/hooks';
 import PrintComponent from '../Print/PrintComponent';
+import dvrpcLogoUrl from '../../assets/dvrpclogo_full_white.png';
 
 const StyledHomeButton = styled(Button)(({ theme }) => ({
   marginRight: 12,
@@ -39,7 +40,7 @@ function Header() {
       zIndex={10}
     >
       <Box display="flex" paddingLeft={2}>
-        <img src="src/assets/dvrpclogo_full_white.png" height={35} alt="dvrpc logo" />
+        <img src={dvrpcLogoUrl} height={35} alt="dvrpc logo" />
         <Typography variant="h1" color="white" paddingLeft={2}>
           Equity Analysis for the Greater Philadelphia Region
         </Typography>

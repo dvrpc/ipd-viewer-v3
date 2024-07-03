@@ -4,17 +4,18 @@ import { TitleWrapper } from './consts';
 
 interface Props {
   tractData: IpdTractData;
+  print: boolean;
 }
 
 function TractSummary(props: Props) {
-  const { tractData } = props;
+  const { tractData, print } = props;
 
   const municipalityList = [tractData.mun1];
   if (tractData.mun2) municipalityList.push(tractData.mun2);
   if (tractData.mun3) municipalityList.push(tractData.mun3);
 
   return (
-    <TitleWrapper>
+    <TitleWrapper print={print}>
       <Typography variant="h2">
         {'Census Tract: '}
         <a

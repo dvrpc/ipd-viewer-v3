@@ -1,5 +1,6 @@
 import { Box, Typography, styled } from '@mui/material';
 import { useAppSelector } from '../../redux/hooks';
+import ipdScoreLegendUrl from '../../assets/ipd-score-legend.png'
 
 const StyledLegendWrapper = styled(Box)({
   zIndex: 1,
@@ -43,7 +44,7 @@ function Legend() {
         </Box>
 
         {isIpd ? (
-          <img src="src/assets/ipd-score-legend.png" width={185} height={122} alt="ipd score legend" />
+          <img src={ipdScoreLegendUrl} width={185} height={122} alt="ipd score legend" />
         ) : (
           <Box marginTop={1}>
             {Object.entries(classificationColorMap).map(([classification, color]) => {

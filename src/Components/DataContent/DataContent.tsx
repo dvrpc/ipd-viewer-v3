@@ -25,9 +25,9 @@ export function DataContent() {
   const dispatch = useAppDispatch();
 
   const summaryMap = {
-    'Census Tracts': <TractSummary tractData={tractData[0]} />,
-    Municipalities: <MunicipalitySummary tractData={tractData} />,
-    Counties: <CountySummary tractData={tractData} />,
+    'Census Tracts': <TractSummary tractData={tractData[0]} print={false} />,
+    Municipalities: <MunicipalitySummary tractData={tractData} print={false} />,
+    Counties: <CountySummary tractData={tractData} print={false} />,
   };
 
   const handleToggle = () => {
