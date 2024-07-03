@@ -16,7 +16,6 @@ export async function getIpdTractDataFromWhereClause(clause: string) {
       data.features.forEach((feature: { attributes: IpdTractData }) => {
         tracts.push(feature.attributes);
       });
-      console.log(data);
     } else {
       if (res.status === 404) throw new Error('404, Not found');
       if (res.status === 500) throw new Error('500, internal server error');

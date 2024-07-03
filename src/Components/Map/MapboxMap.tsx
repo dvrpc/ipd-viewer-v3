@@ -89,9 +89,7 @@ function MapboxMap() {
   };
 
   const closeSidebar = () => {
-    if (sidebarFilters.selectedContent !== '') {
-      dispatch(setSelectedContent(''));
-    }
+    dispatch(setSelectedContent(''));
   };
 
   //TODO: refacotr
@@ -282,6 +280,8 @@ function MapboxMap() {
     const feature = e.features[0];
     const featureId: string = '' + feature.id;
 
+    closeSidebar();
+
     // @ts-expect-error: Type detected as geometry but oddly cannot see coordinates property
     centerMap(feature.geometry.coordinates[0] as LngLat[]);
     const activeClicked = clickIdRef.current;
@@ -313,7 +313,6 @@ function MapboxMap() {
       populateDataFromBoundarySelection(true, layer, properties);
     }
     setClickId(featureId);
-    closeSidebar();
   };
 
   useEffect(() => {

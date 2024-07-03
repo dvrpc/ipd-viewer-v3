@@ -17,7 +17,6 @@ export async function getTractDataFromId(objectId: string) {
 }
 
 export const decodeSearchParams = (searchParams: URLSearchParams) => {
-  console.log(searchParams);
   return [...searchParams.entries()].reduce((acc, [key, val]) => {
     try {
       return {

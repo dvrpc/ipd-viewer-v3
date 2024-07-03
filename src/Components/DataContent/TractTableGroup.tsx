@@ -6,12 +6,10 @@ import '../../index.css';
 
 interface Props {
   tractData: IpdTractData[];
-  print?: boolean
 }
 
 const TractTableGroup = memo(function TractTableGroup(props: Props) {
-  const { tractData, print } = props;
-  console.log(print)
+  const { tractData } = props;
 
   const tableGroup = tractData.map((tract, index) => (
     <Box key={index + '_' + tract.geoid20} paddingBottom={1} >
