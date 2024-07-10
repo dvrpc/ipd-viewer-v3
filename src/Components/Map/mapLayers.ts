@@ -201,6 +201,8 @@ function getLayers(initialLayer: SourceLayerOptions): LayerMap {
     layout: {
       visibility: initialLayer === 'county' ? 'visible' : 'none',
     },
+    filter: ['==', 'dvrpc', 'Yes'],
+
   };
   layers['county-outline'] = {
     id: 'county-outline',
@@ -218,6 +220,8 @@ function getLayers(initialLayer: SourceLayerOptions): LayerMap {
         0, //else
       ],
     },
+    filter: ['==', 'dvrpc', 'Yes'],
+
   };
   layers['county-click'] = {
     id: 'county-click',
@@ -231,6 +235,8 @@ function getLayers(initialLayer: SourceLayerOptions): LayerMap {
     layout: {
       visibility: 'none',
     },
+    filter: ['==', 'dvrpc', 'Yes'],
+
   };
 
   return layers;
