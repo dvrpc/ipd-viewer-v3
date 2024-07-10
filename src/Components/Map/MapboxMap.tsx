@@ -212,7 +212,7 @@ function MapboxMap() {
 
   const setMapFromUrlParams = () => {
     const mapboxMap = map.current;
-    if (!mapboxMap || loaded) return;
+    if (!mapboxMap || loaded || searchParams.size === 0) return;
     mapboxMap.scrollZoom.enable();
     mapboxMap.dragPan.enable();
     const lng = searchParams.get('lng') + '';
@@ -320,13 +320,15 @@ function MapboxMap() {
       return;
     }
 
+    const noParams = searchParams.size === 0
+
     map.current = new Map({
       container: mapContainer.current,
       style: 'mapbox://styles/crvanpollard/clmqidmqj04uh01ma2mkla3yz',
       center: [-75.2273, 40.071],
       trackResize: true,
-      scrollZoom: false,
-      dragPan: false,
+      scrollZoom: noParams,
+      dragPan: noParams,
       bounds: [
         [-76.09405517578125, 39.49211914385648],
         [-74.32525634765625, 40.614734298694216],

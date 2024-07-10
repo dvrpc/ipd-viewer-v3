@@ -3,7 +3,7 @@ import { CSSObject, List, Theme, styled } from '@mui/material';
 import MuiDrawer from '@mui/material/Drawer';
 import TuneIcon from '@mui/icons-material/Tune';
 import LayersIcon from '@mui/icons-material/Layers';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import SidebarItem from './SidebarItem';
 import { useAppSelector } from '../../redux/hooks';
 import { Entries, SidebarOptions } from '../../types';
@@ -101,7 +101,7 @@ function Sidebar() {
     >
       <List>
         {itemEntries.map(([text, icon], index) => {
-          if (text === '') return <></>;
+          if (text === '') return <Fragment key={index}></Fragment>;
           return <SidebarItem key={index} drawerOpen={open} text={text} index={index} icon={icon} />;
         })}
       </List>
