@@ -1,18 +1,5 @@
 import { Box, Typography, styled } from "@mui/material";
 
-// const StyledBlogWrapper = styled(Box)(({ theme }) => ({
-//     display: 'flex',
-//     alignItems: 'center',
-//     marginTop: theme.spacing(2),
-//     flexDirection: 'column',
-//     gap: theme.spacing(2),
-//     paddingBottom: theme.spacing(4),
-//     position: 'relative',
-//     width: 'calc(100% - 400px)',
-//     left: 400,
-//     top: HEADER_HEIGHT,
-//   }));
-
 const IndicatorChartKeyWrapper = styled(Box)(({ theme }) => ({
     textAlign: 'center',
     paddingTop: theme.spacing(1),
