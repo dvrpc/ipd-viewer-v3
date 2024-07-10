@@ -13,6 +13,7 @@ const ScrollableDataContent = styled(Box)(({ theme }) => ({
   paddingLeft: 16,
   paddingRight: 16,
   paddingTop: 16,
+  paddingBottom: 32,
   overflowY: 'auto',
 }));
 
