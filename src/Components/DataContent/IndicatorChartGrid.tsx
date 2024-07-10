@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { Fragment, memo, useState } from 'react';
 import { Grid } from '@mui/material';
 import _summaryByIndicator from '../../assets/json/summaryByIndicator.json';
 import _ipdMinMax from '../../assets/json/ipdMinMax.json';
@@ -46,9 +46,8 @@ const IndicatorChartGrid = memo(function IndicatorChartGrid(props: Props) {
         const hasSecond = expandedIndicators.filter((i) => i == index).length > 0;
         const isLast = index == indicatorFieldLabels.length - 1;
         return (
-          <>
+          <Fragment key={index}>
             <IndicatorCard
-              key={index}
               index={index}
               isLast={isLast}
               category={label}
@@ -68,7 +67,7 @@ const IndicatorChartGrid = memo(function IndicatorChartGrid(props: Props) {
               </>
             )}
             {isLast && <IndicatorExpandableContent label={indicatorFieldLabels[index][0]} open={hasSecond} />}
-          </>
+          </Fragment>
         );
       })}
     </Grid>

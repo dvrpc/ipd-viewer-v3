@@ -7,12 +7,14 @@ import ViewSwitch from './ViewSwitch';
 import IndicatorChartGrid from './IndicatorChartGrid';
 import TractTableGroup from './TractTableGroup';
 import { setIsChart } from '../../redux/slices/dataSlice';
+import IndicatorChartKey from './IndicatorChartKey';
 
 const ScrollableDataContent = styled(Box)(({ theme }) => ({
   ...theme.typography.body2,
   paddingLeft: 16,
   paddingRight: 16,
   paddingTop: 16,
+  paddingBottom: 32,
   overflowY: 'auto',
 }));
 
@@ -48,6 +50,7 @@ export function DataContent() {
             untoggleable={tractData.length > 1}
           />
           {summaryMap[selectedLayer]}
+          {isChart && <IndicatorChartKey />}
           <ScrollableDataContent>
             {isChart ? (
               <IndicatorChartGrid tractData={tractData} expandable={true} />

@@ -1,3 +1,4 @@
+import { Fragment } from "react/jsx-runtime";
 import { Classifier } from "../../../types";
 
 interface Props {
@@ -28,7 +29,7 @@ function IndicatorClassifierBuckets(props: Props) {
         <svg width={width} height={50}>
             {[...Array(5).keys()].map((i) => {
                 return (
-                    <>
+                    <Fragment key={i}>
                         <rect
                             width={(width - 10) / 5}
                             height={rectHeight}
@@ -43,7 +44,7 @@ function IndicatorClassifierBuckets(props: Props) {
                                 {classifier}
                             </text>
                         )}
-                    </>
+                    </Fragment>
                 );
             })}
         </svg>

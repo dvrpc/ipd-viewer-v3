@@ -56,7 +56,7 @@ function IndicatorScale(props: Props) {
         y1={centerY - 5}
         y2={centerY + 5}
         stroke="gray"
-        strokeWidth={strokeWidth}
+        strokeWidth={2}
       />
       <text textAnchor="middle" x={regionalAverageX} y={centerY + 20}>{`${regionalAverage.toFixed(1)}%`}</text>
     </svg>

@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef, Fragment } from 'react';
 import { useAppSelector } from '../../redux/hooks';
 import { Box, Grid, Typography } from '@mui/material';
 import TractSummary from '../DataContent/TractSummary';
@@ -59,7 +59,7 @@ export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref
       )}
       {/* <TractTableGroup tractData={tractData} print={true} /> */}
       {tractData.map((tract, index) => (
-        <>
+        <Fragment key={index}>
           <Box key={index + '_' + tract.geoid20} paddingBottom={1}>
             <Box paddingX={1} display="flex" justifyContent="space-between">
               <Box display="flex">
@@ -74,7 +74,7 @@ export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref
             <TractIndicatorTable tractData={tract} />
           </Box>
           <div className="page-break" />
-        </>
+        </Fragment>
       ))}
     </Box>
   );
