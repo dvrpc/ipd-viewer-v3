@@ -1,6 +1,6 @@
 import { Box, Typography, styled } from '@mui/material';
 import { useAppSelector } from '../../redux/hooks';
-import ipdScoreLegendUrl from '../../assets/ipd-score-legend.png'
+import ipdScoreLegendUrl from '../../assets/ipd-score-legend.png';
 
 const StyledLegendWrapper = styled(Box)({
   zIndex: 1,
@@ -31,7 +31,7 @@ function Legend() {
 
   const isIpd = selectedIndicator === 'ipd_default';
   return (
-    <Box position="absolute" width={`60%`} bottom={16} zIndex={1}>
+    <Box position="absolute" left={`calc(60% - 212px)`} bottom={16} zIndex={1}>
       <StyledLegendWrapper height={isIpd ? 165 : 200}>
         <Box
           borderBottom="1px solid rgba(0, 0, 0, 0.12)"
