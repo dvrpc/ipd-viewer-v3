@@ -16,7 +16,7 @@ import {
 } from '../../redux/slices/dataSlice';
 import { mapOptionLayerMap, sourceLayerMapOptionMap } from '../../consts';
 import { decodeSearchParams, encodeSearchParams, getCountyTractData, getMunicipalityTractData } from './utils';
-
+import '../../index.css';
 import RemoveSelectionPopup from './RemoveSelectionPopup';
 import Legend from './Legend';
 import { getCensusBreakdown } from '../../api/acs';
@@ -232,7 +232,7 @@ function MapboxMap() {
     setLoaded(true);
   };
 
-  const hoverGeoFill = (e: MouseEvent, layer: string) => {
+  const hoverGeoFill = (e: MouseEvent, layer: SourceLayerOptions) => {
     if (!e.features) return;
     const mapboxMap = map.current;
     if (!mapboxMap) return;
@@ -249,7 +249,24 @@ function MapboxMap() {
 
       const ipdData = e.features[0].properties;
       if (!ipdData) return;
-      const tooltipHTML = `<p>Municipality: ${ipdData.mun1}</p><p>Census Tract: ${ipdData.namelsad}</p>`;
+
+      const isDefaultLayer = layer === 'ipd-fill';
+      const primaryText: string = isDefaultLayer
+        ? ipdData.namelsad
+        : layer === 'municipalities'
+          ? ipdData.name
+          : ipdData.name + ' County';
+
+      const secondaryText: string = isDefaultLayer
+        ? ipdData.mun1
+        : layer === 'municipalities'
+          ? ipdData.cty + ' County'
+          : '';
+
+      const tooltipHTML = `<div class='tooltip-text-wrapper'>
+        <span class='tooltip-primary-text'>${primaryText}</span>
+        ${secondaryText && `<span class='tooltip-secondary-text'>${secondaryText}</span>`}
+      <div>`;
       popup.setLngLat(e.lngLat.wrap()).setHTML(tooltipHTML).addTo(mapboxMap);
     }
   };
@@ -320,7 +337,7 @@ function MapboxMap() {
       return;
     }
 
-    const noParams = searchParams.size === 0
+    const noParams = searchParams.size === 0;
 
     map.current = new Map({
       container: mapContainer.current,

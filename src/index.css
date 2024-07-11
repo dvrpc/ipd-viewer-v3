@@ -229,6 +229,21 @@ body {
   animation: rotate 0.8s infinite cubic-bezier(0.45, 0.05, 0.55, 0.95);
 }
 
+.tooltip-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: -8px;
+}
+
+.tooltip-primary-text {
+  font-size: 18px;
+}
+
+.tooltip-secondary-text {
+  font-size: 14x;
+}
+
 /* Animation */
 @-webkit-keyframes rotate {
   from {
