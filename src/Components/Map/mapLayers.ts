@@ -1,5 +1,5 @@
 import { AnyLayer } from 'mapbox-gl';
-import { LayerMap, SourceLayerOptions } from '../../types';
+import { IndicatorIds, LayerMap, SourceLayerOptions } from '../../types';
 // default layers - everything that needs to be visible/interactive on load
 
 const ipdScoreFields = {
@@ -12,9 +12,9 @@ const ipdScoreFields = {
   older_adults: 'oa_score',
   racial_minority: 'rm_score',
   youth: 'y_score',
-};
+} as Record<IndicatorIds, string>;
 
-function getIpdClassLayer(id: string, field: string): AnyLayer {
+function getIpdClassLayer(id: string, field: string, visible: boolean): AnyLayer {
   return {
     id: id,
     type: 'fill',
@@ -29,12 +29,12 @@ function getIpdClassLayer(id: string, field: string): AnyLayer {
       'fill-opacity': 0.8,
     },
     layout: {
-      visibility: 'none',
+      visibility: visible ? 'visible' : 'none',
     },
   };
 }
 
-function getLayers(initialLayer: SourceLayerOptions): LayerMap {
+function getLayers(initialLayer: SourceLayerOptions, initialIndicator: IndicatorIds): LayerMap {
   const layers: LayerMap = {
     ipd_score: {
       id: 'ipd_default',
@@ -70,6 +70,9 @@ function getLayers(initialLayer: SourceLayerOptions): LayerMap {
         ],
         'fill-opacity': 0.8,
       },
+      layout: {
+        visibility: initialIndicator ? 'none' : 'visible',
+      },
     },
 
     countyOutline: {
@@ -103,7 +106,7 @@ function getLayers(initialLayer: SourceLayerOptions): LayerMap {
   };
 
   Object.entries(ipdScoreFields).forEach(([id, field]) => {
-    layers[field] = getIpdClassLayer(id, field);
+    layers[field] = getIpdClassLayer(id, field, id === initialIndicator);
   });
 
   layers['ipd-fill'] = {
