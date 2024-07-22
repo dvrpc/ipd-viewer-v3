@@ -6,6 +6,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useAppSelector } from '../../redux/hooks';
 import PrintComponent from '../Print/PrintComponent';
 import dvrpcLogoUrl from '../../assets/dvrpclogo_full_white.png';
+import { useDispatch } from 'react-redux';
+import { resetState } from '../../redux/slices/dataSlice';
 
 const StyledHomeButton = styled(Button)(({ theme }) => ({
   marginRight: 12,
@@ -17,6 +19,7 @@ const StyledHomeButton = styled(Button)(({ theme }) => ({
 }));
 
 function Header() {
+  const dispatch = useDispatch();
   const location = useLocation();
   const navigate = useNavigate();
   const tractData = useAppSelector((state) => state.data.selectedTractData);
@@ -24,6 +27,7 @@ function Header() {
 
   const handleClick = () => {
     navigate(isHome ? '/map' : '/');
+    dispatch(resetState())
   };
 
   return (
