@@ -126,7 +126,11 @@ export const dataSlice = createSlice({
         },
       };
     },
+    resetState: () => {
+      return initialState
+    },
   },
+
 });
 
 // Action creators are generated for each case reducer function
@@ -140,6 +144,7 @@ export const {
   setSelectedIndicator,
   setSelectedMapOption,
   setSelectedMunicipality,
+  resetState
 } = dataSlice.actions;
 
 export default dataSlice.reducer;

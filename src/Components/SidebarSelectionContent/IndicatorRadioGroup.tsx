@@ -3,6 +3,8 @@ import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { Entries, IndicatorIds } from '../../types';
 import { DRAWER_WIDTH, indicatorOptionMap } from '../../consts';
 import { setSelectedIndicator } from '../../redux/slices/dataSlice';
+import { useSearchParams } from 'react-router-dom';
+import { decodeSearchParams, encodeSearchParams } from '../Map/utils';
 
 const CIRCLE_RADIUS = 12;
 
@@ -33,9 +35,18 @@ const additionalIcon = (
 function IndicatorRadioGroup() {
   const dispatch = useAppDispatch();
   const selectedIndicator = useAppSelector((state) => state.data.sidebarFilters.selectedIndicator);
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const handleSelect = (id: IndicatorIds) => {
     dispatch(setSelectedIndicator(id));
+    const newSearchParams = encodeSearchParams({
+      ...decodeSearchParams(searchParams),
+      indicator: id
+    });
+    if (id === 'ipd_default') {
+      newSearchParams.delete('indicator')
+    }
+    setSearchParams(newSearchParams);
   };
 
   const indicatorOptionMapEntries = Object.entries(indicatorOptionMap) as Entries<typeof indicatorOptionMap>;

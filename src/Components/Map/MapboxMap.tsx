@@ -3,7 +3,7 @@ import mapboxgl, { LngLat, LngLatBounds, Map, NavigationControl, Popup } from 'm
 import { Box } from '@mui/material';
 import sources from './mapSources';
 import getLayers from './mapLayers';
-import { MouseEvent, IpdTractData, SourceLayerOptions, BoundaryData } from '../../types';
+import { MouseEvent, IpdTractData, SourceLayerOptions, BoundaryData, IndicatorIds } from '../../types';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import {
@@ -13,6 +13,7 @@ import {
   setSelectedMapOption,
   setSelectedMunicipality,
   setSelectedContent,
+  setSelectedIndicator,
 } from '../../redux/slices/dataSlice';
 import { mapOptionLayerMap, sourceLayerMapOptionMap } from '../../consts';
 import { decodeSearchParams, encodeSearchParams, getCountyTractData, getMunicipalityTractData } from './utils';
@@ -310,7 +311,7 @@ function MapboxMap() {
     if (typeof e.lngLat == 'object') {
       //for some unknown reason on load it comes in as e.latLng instead of e.lngLat. This is a workaround to prevent breaking
       const newSearchParams = encodeSearchParams({
-        ...decodeSearchParams(searchParamsRef.current),
+        ...decodeSearchParams(searchParams),
         lat: e.lngLat.lat + '',
         lng: e.lngLat.lng + '',
         layer: layer,
@@ -360,13 +361,18 @@ function MapboxMap() {
       // mapboxMap.addControl(new CustomNavigationControl());
 
       const paramLayer = searchParams.get('layer') as SourceLayerOptions;
+      const initialIndicator = searchParams.get('indicator') as IndicatorIds
       if (
         (paramLayer === 'municipalities' || paramLayer === 'county') &&
         sidebarFilters.selectedMapOptionPrevious === ''
       ) {
         dispatch(setSelectedMapOption(sourceLayerMapOptionMap[paramLayer]));
       }
-      const layers = getLayers(paramLayer ? paramLayer : 'ipd-fill');
+
+      if (initialIndicator) {
+        dispatch(setSelectedIndicator(initialIndicator))
+      }
+      const layers = getLayers(paramLayer ? paramLayer : 'ipd-fill', initialIndicator);
 
       for (const source in sources) mapboxMap.addSource(source, sources[source]);
       for (const layer in layers) mapboxMap.addLayer(layers[layer], 'road-label');
