@@ -9,6 +9,7 @@ import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import Layout from './Layout.tsx';
 import HomePage from './Pages/HomePage/HomePage.tsx';
 import Dashboard from './Pages/Dashboard/Dashboard.tsx';
+import IndicatorPage from './Pages/IndicatorPage/IndicatorPage.tsx';
 
 const router = createBrowserRouter(
   [
@@ -22,6 +23,10 @@ const router = createBrowserRouter(
         {
           path: '/map',
           element: <Dashboard />,
+        },
+        {
+          path: '/indicators',
+          element: <IndicatorPage />,
         },
       ],
     },

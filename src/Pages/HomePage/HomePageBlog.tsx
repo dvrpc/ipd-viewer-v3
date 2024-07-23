@@ -1,34 +1,8 @@
-import { Box, Paper, Typography, styled, Grid } from '@mui/material';
+import { Typography, Grid } from '@mui/material';
 import { HEADER_HEIGHT, indicatorAbbreviationsMap } from '../../consts';
 import { Entries } from '../../types';
-import histogramMethodUrl from '../../assets/histogram_method.png'
-
-const StyledBlogWrapper = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  alignItems: 'center',
-  marginTop: theme.spacing(2),
-  flexDirection: 'column',
-  gap: theme.spacing(2),
-  paddingBottom: theme.spacing(4),
-  position: 'relative',
-  width: 'calc(100% - 400px)',
-  left: 400,
-  top: HEADER_HEIGHT,
-}));
-
-const BlogPaper = styled(Paper)({
-  maxWidth: 1000,
-  width: '60%',
-  padding: 16,
-  textAlign: 'center',
-  scrollMarginTop: HEADER_HEIGHT,
-});
-
-const StyledParagraphWrapper = styled(Box)(({ theme }) => ({
-  display: 'inline-block',
-  textAlign: 'left',
-  padding: theme.spacing(3),
-}));
+import histogramMethodUrl from '../../assets/histogram_method.png';
+import { BlogPaper, StyledBlogWrapper, StyledParagraphWrapper } from '../consts';
 
 function HomePageBlog() {
   return (
@@ -203,12 +177,7 @@ function HomePageBlog() {
             of zero are manually assigned to bin 0, instead of bin 1.
           </Typography>
         </StyledParagraphWrapper>
-        <img
-          src={histogramMethodUrl}
-          width={400}
-          height={300}
-          alt="Standard Deviations and Corresponding Scores"
-        />
+        <img src={histogramMethodUrl} width={400} height={300} alt="Standard Deviations and Corresponding Scores" />
       </BlogPaper>
       <BlogPaper id="disclaimer">
         <Typography variant="h2">Data Disclaimer</Typography>

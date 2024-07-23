@@ -1,26 +1,9 @@
-import { Card, Typography, styled, Link, Box, Button } from '@mui/material';
-import { HEADER_HEIGHT } from '../../consts';
+import { Typography, Link, Box } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import MapIcon from '@mui/icons-material/Map';
-
+import InfoIcon from '@mui/icons-material/Info';
 import TableChartIcon from '@mui/icons-material/TableChart';
-const StyledCard = styled(Card)({
-  position: 'fixed',
-  top: HEADER_HEIGHT,
-  height: `calc(100% - ${HEADER_HEIGHT}px)`,
-  width: 400,
-});
-
-const StyledLinkButton = styled(Button)(({ theme }) => ({
-  backgroundColor: theme.palette.primary.main,
-  color: 'white',
-  '&:hover': {
-    background: theme.palette.primary.light,
-    color: 'black',
-  },
-  width: '100%',
-  height: '80px',
-}));
+import { StyledCard, StyledLinkButton, StyledLinkButtonWrapper } from '../consts';
 
 function LandingPageNavigator() {
   const navigate = useNavigate();
@@ -31,8 +14,8 @@ function LandingPageNavigator() {
       '_blank',
     );
   };
-  const handleClick = () => {
-    navigate('/map');
+  const handleClick = (route: string) => {
+    navigate(route);
   };
   return (
     <StyledCard>
@@ -60,8 +43,8 @@ function LandingPageNavigator() {
         </Link>
       </Box>
       <Box display="flex" flexDirection="column" gap={2} paddingX={2} paddingTop={2}>
-        <StyledLinkButton onClick={handleClick} variant="contained">
-          <Box display="flex" justifyContent="space-between" width="100%" paddingX={4}>
+        <StyledLinkButton onClick={() => handleClick('/map')} variant="contained">
+          <StyledLinkButtonWrapper>
             <MapIcon sx={{ fontSize: '50px' }} />
             <Box display="flex" flexDirection="column">
               <Typography fontWeight={700} marginLeft={1} variant="body1">
@@ -71,10 +54,23 @@ function LandingPageNavigator() {
                 Explore IPD Scoring and Analysis
               </Typography>
             </Box>
-          </Box>
+          </StyledLinkButtonWrapper>
+        </StyledLinkButton>
+        <StyledLinkButton onClick={() => handleClick('/indicators')} variant="contained">
+          <StyledLinkButtonWrapper>
+            <InfoIcon sx={{ fontSize: '50px' }} />
+            <Box display="flex" flexDirection="column">
+              <Typography fontWeight={700} marginLeft={1} variant="body1">
+                IPD Indicators
+              </Typography>
+              <Typography fontWeight={700} marginLeft={1} variant="body1">
+                Populations Identified for Equity Alayses
+              </Typography>
+            </Box>
+          </StyledLinkButtonWrapper>
         </StyledLinkButton>
         <StyledLinkButton variant="contained" onClick={handleDataDownloadClick}>
-          <Box display="flex" justifyContent="space-between" width="100%" paddingX={4}>
+          <StyledLinkButtonWrapper>
             <TableChartIcon sx={{ fontSize: '50px' }} />
             <Box display="flex" flexDirection="column">
               <Typography fontWeight={700} marginLeft={1} variant="body1">
@@ -84,7 +80,7 @@ function LandingPageNavigator() {
                 Access and download the data
               </Typography>
             </Box>
-          </Box>
+          </StyledLinkButtonWrapper>
         </StyledLinkButton>
       </Box>
     </StyledCard>
