@@ -8,8 +8,9 @@ import PrintComponent from '../Print/PrintComponent';
 import dvrpcLogoUrl from '../../assets/dvrpclogo_full_white.png';
 import { useDispatch } from 'react-redux';
 import { resetState } from '../../redux/slices/dataSlice';
+import InfoIcon from '@mui/icons-material/Info';
 
-const StyledHomeButton = styled(Button)(({ theme }) => ({
+const StyledButton = styled(Button)(({ theme }) => ({
   marginRight: 12,
   backgroundColor: theme.palette.secondary.light,
   '&:hover': {
@@ -23,11 +24,13 @@ function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const tractData = useAppSelector((state) => state.data.selectedTractData);
+  const isMap = location.pathname === '/map';
   const isHome = location.pathname === '/';
+  const isIndicators = location.pathname === '/';
 
-  const handleClick = () => {
-    navigate(isHome ? '/map' : '/');
-    dispatch(resetState())
+  const handleClick = (route: string) => {
+    navigate(route);
+    dispatch(resetState());
   };
 
   return (
@@ -49,24 +52,41 @@ function Header() {
           Equity Analysis for the Greater Philadelphia Region
         </Typography>
       </Box>
-      {isHome ? (
-        <StyledHomeButton onClick={handleClick} variant="contained">
-          <LocationOnIcon />
-          <Typography marginLeft={1} variant="body1">
-            View Map
-          </Typography>
-        </StyledHomeButton>
-      ) : (
-        <Box>
-          {tractData.length > 0 && <PrintComponent />}
-          <StyledHomeButton onClick={handleClick} variant="contained">
+      <Box display="flex" flexDirection="row">
+        {isHome || isMap ? (
+          <StyledButton onClick={() => handleClick('/indicators')} variant="contained">
+            <InfoIcon />
+            <Typography marginLeft={1} variant="body1">
+              IPD Indicators
+            </Typography>
+          </StyledButton>
+        ) : (
+          <StyledButton onClick={() => handleClick('/')} variant="contained">
             <HomeIcon />
             <Typography marginLeft={1} variant="body1">
               Home
             </Typography>
-          </StyledHomeButton>
-        </Box>
-      )}
+          </StyledButton>
+        )}
+        {!isMap ? (
+          <StyledButton onClick={() => handleClick('/map')} variant="contained">
+            <LocationOnIcon />
+            <Typography marginLeft={1} variant="body1">
+              View Map
+            </Typography>
+          </StyledButton>
+        ) : (
+          <Box>
+            {tractData.length > 0 && <PrintComponent />}
+            <StyledButton onClick={() => handleClick('/')} variant="contained">
+              <HomeIcon />
+              <Typography marginLeft={1} variant="body1">
+                Home
+              </Typography>
+            </StyledButton>
+          </Box>
+        )}
+      </Box>
     </Box>
   );
 }
