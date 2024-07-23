@@ -26,7 +26,6 @@ function Header() {
   const tractData = useAppSelector((state) => state.data.selectedTractData);
   const isMap = location.pathname === '/map';
   const isHome = location.pathname === '/';
-  const isIndicators = location.pathname === '/';
 
   const handleClick = (route: string) => {
     navigate(route);

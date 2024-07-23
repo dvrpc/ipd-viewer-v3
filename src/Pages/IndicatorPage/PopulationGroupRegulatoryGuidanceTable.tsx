@@ -51,7 +51,7 @@ function PopulationGroupRegularatoryGuidanceTable() {
         </TableHead>
         <TableBody>
           {indicatorOptions.map((indicator) => (
-            <StyledTableRow>
+            <StyledTableRow key={indicator.label}>
               <StyledTableCell>{indicator.label}</StyledTableCell>
               <StyledTableCell>{indicator.ej && <CheckIcon />}</StyledTableCell>
               <StyledTableCell>{indicator.title6 && <CheckIcon />}</StyledTableCell>

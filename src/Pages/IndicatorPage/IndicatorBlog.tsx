@@ -21,7 +21,7 @@ function IndicatorBlog() {
             The IPD analysis identifies populations of interest under Title VI and EJ using U.S. Census American
             Community Survey (ACS) 2018-2022 five-year estimates data and maps these populations in each of the Census
             tracts in the region via GIS. Each population group is an “indicator” in the analysis and information about
-            those "indicators" can be found below:
+            those “indicators“ can be found below:
           </Typography>
         </StyledParagraphWrapper>
 
@@ -299,7 +299,7 @@ function IndicatorBlog() {
             </a>
             ,{' '}
             <a href="https://www.gpo.gov/fdsys/pkg/FR-2000-08-16/pdf/00-20938.pdf" target="_blank" rel="noreferrer">
-              Executive Order 13166, "Improving Access to Services for Persons with Limited English Proficiency"
+              Executive Order 13166, “Improving Access to Services for Persons with Limited English Proficiency“
             </a>
             ,{' '}
             <a href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
@@ -438,7 +438,7 @@ function IndicatorBlog() {
             >
               sex data from the ACS
             </a>{' '}
-            and captures the Census Bureau's estimate of all persons identifying as female when given the choice of male
+            and captures the Census Bureau’s estimate of all persons identifying as female when given the choice of male
             or female on the survey form. For more information on why the Census collects this data, check out their
             topic page on sex{' '}
             <a

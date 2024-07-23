@@ -9,8 +9,7 @@ import {
   TableContainer,
   Paper,
 } from '@mui/material';
-import CheckIcon from '@mui/icons-material/Check';
-import { indicatorAbbreviationsMap, indicatorOptionMap } from '../../consts';
+import { indicatorAbbreviationsMap } from '../../consts';
 import _meansByCounty from '../../assets/json/meansByCounty.json';
 import { IndicatorPercentages, MeansByCounty } from '../../types';
 
@@ -59,7 +58,7 @@ function IndicatorCountyMeansTable(props: Props) {
         </TableHead>
         <TableBody>
           {Object.entries(meansByCounty).map(([county, values]) => (
-            <StyledTableRow>
+            <StyledTableRow key={county}>
               <StyledTableCell>{county}</StyledTableCell>
               <StyledTableCell>{`${values[field]}%`}</StyledTableCell>
             </StyledTableRow>
