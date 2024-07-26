@@ -22,21 +22,25 @@ interface Props {
   open: boolean;
 }
 
+const placeholderDescription = "Insert Description Here"
+
+const indicatorContentMap = {
+  'Racial Minority': <Breakdown description={placeholderDescription} link="../#racial_minority" labelMap={racialMinorityBreakdown} />,
+  'Ethnic Minority': <></>,
+  'Low Income': <Breakdown description={placeholderDescription} link="../#ethnic_minority" labelMap={lowIncomeBreakdown} />,
+  Youth: <Breakdown description={placeholderDescription} link="../#youth" labelMap={youthBreakdown} />,
+  'Older Adults': <Breakdown description={placeholderDescription} link="../#older_adults" labelMap={olderAdultsBreakdown} />,
+  Female: <div></div>,
+  'Foreign-Born': <div></div>,
+  'Limited English Proficiency (LEP)': <div></div>,
+  Disabled: <Breakdown description={placeholderDescription} link="../#disabled" labelMap={disabilityBreakdown} />,
+  'Indicators of Potential Disadvantage': <></>,
+} as unknown as Record<IndicatorLabels, JSX.Element>;
+
+
 function IndicatorExpandableContent(props: Props) {
   const { label, open } = props;
 
-  const indicatorContentMap = {
-    'Racial Minority': <Breakdown labelMap={racialMinorityBreakdown} />,
-    'Ethnic Minority': <></>,
-    'Low Income': <Breakdown labelMap={lowIncomeBreakdown} />,
-    Youth: <Breakdown labelMap={youthBreakdown} />,
-    'Older Adults': <Breakdown labelMap={olderAdultsBreakdown} />,
-    Female: <div></div>,
-    'Foreign-Born': <div></div>,
-    'Limited English Proficiency (LEP)': <div></div>,
-    Disabled: <Breakdown labelMap={disabilityBreakdown} />,
-    'Indicators of Potential Disadvantage': <></>,
-  } as unknown as Record<IndicatorLabels, JSX.Element>;
 
   const content = indicatorContentMap[label];
 
