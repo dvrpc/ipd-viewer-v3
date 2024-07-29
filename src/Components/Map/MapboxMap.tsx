@@ -375,7 +375,10 @@ function MapboxMap() {
       const layers = getLayers(paramLayer ? paramLayer : 'ipd-fill', initialIndicator);
 
       for (const source in sources) mapboxMap.addSource(source, sources[source]);
-      for (const layer in layers) mapboxMap.addLayer(layers[layer], 'road-label');
+      for (const layer in layers) {
+        const beforeId = layers[layer].type === 'fill' ? 'waterway-shadow' : 'road-label'
+        mapboxMap.addLayer(layers[layer], beforeId);
+      }
 
       mapboxMap.on('mousemove', 'ipd-fill', (e) => hoverGeoFill(e, 'ipd-fill'));
       mapboxMap.on('mouseleave', 'ipd-fill', () => leaveGeoFill('ipd-fill'));
