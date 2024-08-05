@@ -1,3 +1,4 @@
+import Footer from '../../Components/Footer/Footer';
 import IndicatorBlog from './IndicatorBlog';
 import IndicatorPageNavigator from './IndicatorPageNavigator';
 
@@ -6,6 +7,7 @@ function IndicatorPage() {
     <>
       <IndicatorPageNavigator />
       <IndicatorBlog />
+      <Footer />
     </>
   );
 }

@@ -10,6 +10,7 @@ import {
 export const HEADER_HEIGHT = 60;
 export const SIDEBAR_WIDTH = 66;
 export const DRAWER_WIDTH = 360;
+export const NAVIGATOR_WIDTH = 400;
 
 export const indicatorOptionMap = {
   racial_minority: {

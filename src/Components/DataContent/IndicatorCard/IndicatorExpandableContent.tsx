@@ -10,7 +10,7 @@ import {
 } from './consts';
 
 const Item = styled(Card)(({ theme }) => ({
-  backgroundColor: theme.palette.secondary.light,
+  backgroundColor: theme.palette.primary.light,
   ...theme.typography.body2,
   padding: theme.spacing(1),
   textAlign: 'center',

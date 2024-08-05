@@ -11,6 +11,17 @@ body {
   flex-shrink: 0;
 }
 
+.dvrpc-logo {
+  fill: #fff;
+  height: 46px;
+  margin-top: 12px;
+}
+
+.indicator-list {
+  text-align: left;
+  font-size: 15px;
+}
+
 .main-content {
   display: flex;
   flex-grow: 1;

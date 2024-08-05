@@ -7,7 +7,7 @@ import '../../index.css';
 import TractIndicatorTable from '../DataContent/TractIndicatorTable';
 import { indicatorAbbreviationsMap } from '../../consts';
 import { Entries } from '../../types';
-import printoutMapUrl from '../../assets/printout_map.png'
+import printoutMapUrl from '../../assets/images/printout_map.png'
 import MunicipalitySummary from '../DataContent/MunicipalitySummary';
 import CountySummary from '../DataContent/CountySummary';
 

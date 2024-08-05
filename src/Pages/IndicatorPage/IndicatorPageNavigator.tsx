@@ -1,9 +1,8 @@
 import { Typography, Link, Box } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import MapIcon from '@mui/icons-material/Map';
-import HomeIcon from '@mui/icons-material/Home';
 import TableChartIcon from '@mui/icons-material/TableChart';
-import { StyledCard, StyledLinkButton, StyledLinkButtonWrapper } from '../consts';
+import { StyledCard, StyledLinkButton, StyledLinkButtonTextWrapper, StyledLinkButtonWrapper } from '../consts';
 
 function LandingPageNavigator() {
   const navigate = useNavigate();
@@ -21,7 +20,7 @@ function LandingPageNavigator() {
     <StyledCard>
       <Box display="flex" marginTop={2} flexDirection="column" gap={2} marginBottom={2} paddingX={2}>
         <Typography textAlign="center" variant="h2">
-          Navigate To Section
+          Jump To Section
         </Typography>
         <Link variant="h3" href="#concentrations">
           Concentrations of Populations Identified for Equity Analyses
@@ -58,40 +57,27 @@ function LandingPageNavigator() {
         <StyledLinkButton onClick={() => handleClick('/map')} variant="contained">
           <StyledLinkButtonWrapper>
             <MapIcon sx={{ fontSize: '50px' }} />
-            <Box display="flex" flexDirection="column">
-              <Typography fontWeight={700} marginLeft={1} variant="body1">
+            <StyledLinkButtonTextWrapper>
+              <Typography fontWeight={700} variant="h3">
                 VIEW MAP
               </Typography>
-              <Typography fontWeight={700} marginLeft={1} variant="body1">
+              <Typography fontWeight={700} variant="body1">
                 Explore IPD Scoring and Analysis
               </Typography>
-            </Box>
-          </StyledLinkButtonWrapper>
-        </StyledLinkButton>
-        <StyledLinkButton onClick={() => handleClick('/')} variant="contained">
-          <StyledLinkButtonWrapper>
-            <HomeIcon sx={{ fontSize: '50px' }} />
-            <Box display="flex" flexDirection="column">
-              <Typography fontWeight={700} marginLeft={1} variant="body1">
-                Home
-              </Typography>
-              <Typography fontWeight={700} marginLeft={1} variant="body1">
-                Application Info (Placeholder)
-              </Typography>
-            </Box>
+            </StyledLinkButtonTextWrapper>
           </StyledLinkButtonWrapper>
         </StyledLinkButton>
         <StyledLinkButton variant="contained" onClick={handleDataDownloadClick}>
           <StyledLinkButtonWrapper>
             <TableChartIcon sx={{ fontSize: '50px' }} />
-            <Box display="flex" flexDirection="column">
-              <Typography fontWeight={700} marginLeft={1} variant="body1">
+            <StyledLinkButtonTextWrapper>
+              <Typography fontWeight={700} variant="h3">
                 DATA DOWNLOAD
               </Typography>
-              <Typography fontWeight={700} marginLeft={1} variant="body1">
+              <Typography fontWeight={700} variant="body1">
                 Access and download the data
               </Typography>
-            </Box>
+            </StyledLinkButtonTextWrapper>
           </StyledLinkButtonWrapper>
         </StyledLinkButton>
       </Box>

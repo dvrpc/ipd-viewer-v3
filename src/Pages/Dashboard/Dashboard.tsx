@@ -23,7 +23,7 @@ function Dashboard() {
         height={`calc(100% - ${HEADER_HEIGHT}px)`}
       >
         <MapboxMap />
-        <Box className="data-content" boxShadow={2} zIndex={1} width="40%">
+        <Box className="data-content" boxShadow={2} zIndex={1} width="40%" bgcolor='white'>
           {Object.keys(tractData).length ? <DataContent /> : <LandingContent />}
         </Box>
       </Box>

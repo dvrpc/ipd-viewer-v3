@@ -1,20 +1,20 @@
-import { Box, Button, Typography, styled } from '@mui/material';
+import { Box, Button, Link, Typography, styled } from '@mui/material';
 import { HEADER_HEIGHT } from '../../consts';
 import HomeIcon from '@mui/icons-material/Home';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAppSelector } from '../../redux/hooks';
 import PrintComponent from '../Print/PrintComponent';
-import dvrpcLogoUrl from '../../assets/dvrpclogo_full_white.png';
 import { useDispatch } from 'react-redux';
 import { resetState } from '../../redux/slices/dataSlice';
-import InfoIcon from '@mui/icons-material/Info';
+import '../../index.css'
+import DVRPC_MINI from "../../assets/images/dvrpc-mini.svg";
 
 const StyledButton = styled(Button)(({ theme }) => ({
   marginRight: 12,
-  backgroundColor: theme.palette.secondary.light,
+  backgroundColor: theme.palette.primary.light,
   '&:hover': {
-    background: theme.palette.primary.light,
+    background: theme.palette.primary.main,
   },
   paddingLeft: 12,
 }));
@@ -24,8 +24,7 @@ function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const tractData = useAppSelector((state) => state.data.selectedTractData);
-  const isMap = location.pathname === '/map';
-  const isHome = location.pathname === '/';
+  const isHome = location.pathname === '/'
 
   const handleClick = (route: string) => {
     navigate(route);
@@ -41,33 +40,28 @@ function Header() {
       justifyContent="space-between"
       width="100%"
       height={HEADER_HEIGHT}
-      bgcolor="#434343"
+      // bgcolor="#434343"
       boxShadow={2}
       zIndex={10}
+      sx={{
+        background: 'linear-gradient(to right, #293890, #41B7C4)'
+      }}
     >
-      <Box display="flex" paddingLeft={2}>
-        <img src={dvrpcLogoUrl} height={35} alt="dvrpc logo" />
+      <Box display="flex" paddingLeft={2} alignItems='center'>
+        <Link href="https://www.dvrpc.org/" target="_blank" marginTop='12px'>
+          <img
+            src={DVRPC_MINI}
+            alt="dvrpc logo"
+            height='46px'
+          />
+        </Link>
+
         <Typography variant="h1" color="white" paddingLeft={2}>
           Equity Analysis for the Greater Philadelphia Region
         </Typography>
       </Box>
       <Box display="flex" flexDirection="row">
-        {isHome || isMap ? (
-          <StyledButton onClick={() => handleClick('/indicators')} variant="contained">
-            <InfoIcon />
-            <Typography marginLeft={1} variant="body1">
-              IPD Indicators
-            </Typography>
-          </StyledButton>
-        ) : (
-          <StyledButton onClick={() => handleClick('/')} variant="contained">
-            <HomeIcon />
-            <Typography marginLeft={1} variant="body1">
-              Home
-            </Typography>
-          </StyledButton>
-        )}
-        {!isMap ? (
+        {isHome ? (
           <StyledButton onClick={() => handleClick('/map')} variant="contained">
             <LocationOnIcon />
             <Typography marginLeft={1} variant="body1">
