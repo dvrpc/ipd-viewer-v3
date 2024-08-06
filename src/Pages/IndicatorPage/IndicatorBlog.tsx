@@ -1,5 +1,11 @@
 import { Box, Link, Typography, styled } from '@mui/material';
-import { BlogPaper, StyledBlogContainer, StyledBlogWrapper, StyledParagraphWrapper } from '../consts';
+import {
+  BlogPaper,
+  StyledBlogContainer,
+  StyledBlogWrapper,
+  StyledParagraphWrapper,
+  StyledSectionTitle,
+} from '../consts';
 import indicator_grouping_explanation_url from '../../assets/images/indicator_grouping_explanation.png';
 import PopulationGroupRegularatoryGuidanceTable from './PopulationGroupRegulatoryGuidanceTable';
 import IndicatorCountyMeansTable from './IndicatorCountyMeansTable';
@@ -15,13 +21,15 @@ function IndicatorBlog() {
     <StyledBlogContainer>
       <StyledBlogWrapper>
         <BlogPaper id="concentrations">
-          <Typography variant="h2">Concentrations of Populations Identified for Equity Analyses</Typography>
+          <StyledSectionTitle variant="h3">
+            Concentrations of Populations Identified for Equity Analyses
+          </StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The IPD analysis identifies populations of interest under Title VI and EJ using U.S. Census American
               Community Survey (ACS) 2018-2022 five-year estimates data and maps these populations in each of the Census
-              tracts in the region via GIS. Each population group is an “indicator” in the analysis and information about
-              those “indicators“ can be found below:
+              tracts in the region via GIS. Each population group is an “indicator” in the analysis and information
+              about those “indicators“ can be found below:
             </Typography>
           </StyledParagraphWrapper>
 
@@ -77,7 +85,7 @@ function IndicatorBlog() {
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="racial_minority">
-          <Typography variant="h2">Racial Minority</Typography>
+          <StyledSectionTitle variant="h3">Racial Minority</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Racial Minority indicator addresses the populations included in{' '}
@@ -128,7 +136,7 @@ function IndicatorBlog() {
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="ethnic_minority">
-          <Typography variant="h2">Ethnic Minority</Typography>
+          <StyledSectionTitle variant="h3">Ethnic Minority</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Ethnic Minority indicator addresses the populations included in{' '}
@@ -185,7 +193,7 @@ function IndicatorBlog() {
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="low_income">
-          <Typography variant="h2">Low Income</Typography>
+          <StyledSectionTitle variant="h3">Low Income</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Low-Income indicator addresses the populations included in{' '}
@@ -224,8 +232,8 @@ function IndicatorBlog() {
               >
                 income data from the ACS
               </Link>{' '}
-              and includes all persons in the region who have a household income below 200% of the national poverty level.
-              For more information on why the Census collects this data, check out their topic page on income{' '}
+              and includes all persons in the region who have a household income below 200% of the national poverty
+              level. For more information on why the Census collects this data, check out their topic page on income{' '}
               <Link
                 href="https://www.census.gov/acs/www/about/why-we-ask-each-question/income/"
                 target="_blank"
@@ -241,7 +249,7 @@ function IndicatorBlog() {
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="foreign_born">
-          <Typography variant="h2">Foreign-Born</Typography>
+          <StyledSectionTitle variant="h3">Foreign-Born</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The foreign-born indicator addresses the populations included in{' '}
@@ -273,8 +281,8 @@ function IndicatorBlog() {
                 national origin data from the ACS
               </Link>{' '}
               and includes all persons in the region who indicated they were born outside of the United States in their
-              Census form. For more information on why the Census collects this data, check out their topic page on place
-              of birth, citizenship, and year of entry{' '}
+              Census form. For more information on why the Census collects this data, check out their topic page on
+              place of birth, citizenship, and year of entry{' '}
               <Link
                 href="https://www.census.gov/acs/www/about/why-we-ask-each-question/citizenship/"
                 target="_blank"
@@ -290,7 +298,7 @@ function IndicatorBlog() {
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="lep">
-          <Typography variant="h2">Limited English Proficiency (LEP)</Typography>
+          <StyledSectionTitle variant="h3">Limited English Proficiency (LEP)</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Limited English Proficiency indicator addresses the populations included in{' '}
@@ -298,7 +306,11 @@ function IndicatorBlog() {
                 Title VI of the Civil Rights Act
               </Link>
               ,{' '}
-              <Link href="https://www.gpo.gov/fdsys/pkg/FR-2000-08-16/pdf/00-20938.pdf" target="_blank" rel="noreferrer">
+              <Link
+                href="https://www.gpo.gov/fdsys/pkg/FR-2000-08-16/pdf/00-20938.pdf"
+                target="_blank"
+                rel="noreferrer"
+              >
                 Executive Order 13166, “Improving Access to Services for Persons with Limited English Proficiency“
               </Link>
               ,{' '}
@@ -342,13 +354,13 @@ function IndicatorBlog() {
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="disabled">
-          <Typography variant="h2">Disabled</Typography>
+          <StyledSectionTitle variant="h3">Disabled</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Disabled indicator addresses the populations included in{' '}
               <Link href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
-                FHWA’s Title VI and Additional Nondiscrimination Requirements under Section 504 of the Rehabilitation Act
-                of 1973 and Americans With Disabilities Act of 1990
+                FHWA’s Title VI and Additional Nondiscrimination Requirements under Section 504 of the Rehabilitation
+                Act of 1973 and Americans With Disabilities Act of 1990
               </Link>
               , which protects persons with a disability against discrimination.
             </Typography>
@@ -380,7 +392,7 @@ function IndicatorBlog() {
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="older_adults">
-          <Typography variant="h2">Older Adults</Typography>
+          <StyledSectionTitle variant="h3">Older Adults</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Older Adults indicator addresses the populations included in{' '}
@@ -416,17 +428,21 @@ function IndicatorBlog() {
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="female">
-          <Typography variant="h2">Female</Typography>
+          <StyledSectionTitle variant="h3">Female</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Female indicator addresses{' '}
-              <Link href="https://www.fhwa.dot.gov/legsregs/directives/fapg/cfr0200.htm" target="_blank" rel="noreferrer">
+              <Link
+                href="https://www.fhwa.dot.gov/legsregs/directives/fapg/cfr0200.htm"
+                target="_blank"
+                rel="noreferrer"
+              >
                 FHWA’s Additional Nondiscrimination Requirement
               </Link>{' '}
-              under Section 162 (a) of the Federal-Aid Highway Act of 1973 (23 USC 324) that no person shall be subject to
-              discrimination on the basis of sex under any program or activity receiving Federal assistance. This
-              additional Nondiscrimination Requirement is connected to Title IX of the Civil Rights Act, which designates
-              women as a protected class.
+              under Section 162 (a) of the Federal-Aid Highway Act of 1973 (23 USC 324) that no person shall be subject
+              to discrimination on the basis of sex under any program or activity receiving Federal assistance. This
+              additional Nondiscrimination Requirement is connected to Title IX of the Civil Rights Act, which
+              designates women as a protected class.
             </Typography>
             <br />
             <Typography variant="body1">
@@ -438,9 +454,9 @@ function IndicatorBlog() {
               >
                 sex data from the ACS
               </Link>{' '}
-              and captures the Census Bureau’s estimate of all persons identifying as female when given the choice of male
-              or female on the survey form. For more information on why the Census collects this data, check out their
-              topic page on sex{' '}
+              and captures the Census Bureau’s estimate of all persons identifying as female when given the choice of
+              male or female on the survey form. For more information on why the Census collects this data, check out
+              their topic page on sex{' '}
               <Link
                 href="https://www.census.gov/acs/www/about/why-we-ask-each-question/sex/"
                 target="_blank"
@@ -456,7 +472,7 @@ function IndicatorBlog() {
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="youth">
-          <Typography variant="h2">Youth</Typography>
+          <StyledSectionTitle variant="h3">Youth</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Youth indicator addresses{' '}

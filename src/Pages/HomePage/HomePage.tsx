@@ -7,7 +7,6 @@ function HomePage() {
     <>
       <HomePageNavigator />
       <HomePageBlog />
-      <Footer />
     </>
   );
 }

@@ -1,17 +1,25 @@
 import { Typography, Grid, Link } from '@mui/material';
 import histogramMethodUrl from '../../assets/images/histogram_method.png';
-import { BlogPaper, StyledBlogContainer, StyledBlogWrapper, StyledParagraphWrapper } from '../consts';
+import {
+  BlogPaper,
+  StyledBlogContainer,
+  StyledBlogWrapper,
+  StyledParagraphWrapper,
+  StyledSectionTitle,
+} from '../consts';
 
 function HomePageBlog() {
   return (
     <StyledBlogContainer>
       <StyledBlogWrapper>
         <BlogPaper id="purpose">
-          <Typography variant="h2">Purpose of the Indicators of Potential Disadvantage (IPD)</Typography>
+          <StyledSectionTitle variant="h3">
+            Purpose of the Indicators of Potential Disadvantage (IPD)
+          </StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
-              This webmap is intended to be a resource for DVRPC staff, partner agencies, and residents of the nine-county
-              Greater Philadelphia region.
+              This webmap is intended to be a resource for DVRPC staff, partner agencies, and residents of the
+              nine-county Greater Philadelphia region.
             </Typography>
             <br />
             <Typography variant="body1">
@@ -24,8 +32,8 @@ function HomePageBlog() {
               Under{' '}
               <Link href="https://www.justice.gov/crt/fcs/TitleVI-Overview" target="_blank" rel="noreferrer">
                 Title VI of the Civil Rights Act
-              </Link>
-              {' '} and the{' '}
+              </Link>{' '}
+              and the{' '}
               <Link
                 href="https://www.archives.gov/files/federal-register/executive-orders/pdf/12898.pdf"
                 target="_blank"
@@ -33,8 +41,9 @@ function HomePageBlog() {
               >
                 Executive Order on Environmental Justice (#12898)
               </Link>
-              , Metropolitan Planning Organizations (MPOs) are directed to create a method for ensuring that equity issues
-              are investigated and evaluated in transportation decision-making. There is additional guidance from the{' '}
+              , Metropolitan Planning Organizations (MPOs) are directed to create a method for ensuring that equity
+              issues are investigated and evaluated in transportation decision-making. There is additional guidance from
+              the{' '}
               <Link
                 href="https://www.fhwa.dot.gov/environment/environmental_justice/equity/"
                 target="_blank"
@@ -62,14 +71,14 @@ function HomePageBlog() {
               >
                 FTA’s Title VI requirements and guidelines (2012)
               </Link>
-              . The Indicators of Potential Disadvantage (IPD) analysis is used throughout DVRPC to demonstrate compliance
-              with Title VI of the Civil Rights Act and support the fair treatment of population groups identified through
-              Environmental Justice.
+              . The Indicators of Potential Disadvantage (IPD) analysis is used throughout DVRPC to demonstrate
+              compliance with Title VI of the Civil Rights Act and support the fair treatment of population groups
+              identified through Environmental Justice.
             </Typography>
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="analysis">
-          <Typography variant="h2">DVRPC Analysis</Typography>
+          <StyledSectionTitle variant="h3">DVRPC Analysis</StyledSectionTitle>
           <StyledParagraphWrapper sx={{ paddingBottom: 1 }}>
             <Typography variant="body1">
               The IPD analysis identifies populations of interest under Title VI and EJ using U.S. Census American
@@ -80,35 +89,71 @@ function HomePageBlog() {
           </StyledParagraphWrapper>
           <Grid container marginLeft={2}>
             <Grid item xs={4}>
-              <ul className='indicator-list'>
-                <li><Typography fontSize={15} variant="body1" textAlign='left'>Racial Minority</Typography></li>
-                <li><Typography fontSize={15} variant="body1" textAlign='left'>Ethnic Minority</Typography></li>
-                <li><Typography fontSize={15} variant="body1" textAlign='left'>Low-Income</Typography></li>
+              <ul className="indicator-list">
+                <li>
+                  <Typography fontSize={15} variant="body1" textAlign="left">
+                    Racial Minority
+                  </Typography>
+                </li>
+                <li>
+                  <Typography fontSize={15} variant="body1" textAlign="left">
+                    Ethnic Minority
+                  </Typography>
+                </li>
+                <li>
+                  <Typography fontSize={15} variant="body1" textAlign="left">
+                    Low-Income
+                  </Typography>
+                </li>
               </ul>
             </Grid>
             <Grid item xs={4}>
-              <ul className='indicator-list'>
-                <li><Typography fontSize={15} variant="body1" textAlign='left'>Foreign-Born</Typography></li>
-                <li><Typography fontSize={15} variant="body1" textAlign='left'>Limited English Proficiency</Typography></li>
-                <li><Typography fontSize={15} variant="body1" textAlign='left'>Disabled</Typography></li>
+              <ul className="indicator-list">
+                <li>
+                  <Typography fontSize={15} variant="body1" textAlign="left">
+                    Foreign-Born
+                  </Typography>
+                </li>
+                <li>
+                  <Typography fontSize={15} variant="body1" textAlign="left">
+                    Limited English Proficiency
+                  </Typography>
+                </li>
+                <li>
+                  <Typography fontSize={15} variant="body1" textAlign="left">
+                    Disabled
+                  </Typography>
+                </li>
               </ul>
             </Grid>
             <Grid item xs={4}>
-              <ul className='indicator-list'>
-                <li><Typography fontSize={15} variant="body1" textAlign='left'>Older Adults</Typography></li>
-                <li><Typography fontSize={15} variant="body1" textAlign='left'>Female</Typography></li>
-                <li><Typography fontSize={15} variant="body1" textAlign='left'>Youth</Typography></li>
+              <ul className="indicator-list">
+                <li>
+                  <Typography fontSize={15} variant="body1" textAlign="left">
+                    Older Adults
+                  </Typography>
+                </li>
+                <li>
+                  <Typography fontSize={15} variant="body1" textAlign="left">
+                    Female
+                  </Typography>
+                </li>
+                <li>
+                  <Typography fontSize={15} variant="body1" textAlign="left">
+                    Youth
+                  </Typography>
+                </li>
               </ul>
             </Grid>
           </Grid>
         </BlogPaper>
         <BlogPaper id="guidelines">
-          <Typography variant="h2">Equity Guidelines from Federal Agencies</Typography>
+          <StyledSectionTitle variant="h3">Equity Guidelines from Federal Agencies</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               <span style={{ fontWeight: 'bold' }}>
                 Use this resource as a foundational start to identify populations for your equity analyses.
-              </span>
+              </span>{' '}
               For more guidance on how to conduct an equity analysis using this data, please see&nbsp;
               <Link
                 href="https://www.fhwa.dot.gov/environment/environmental_justice/equity/"
@@ -148,7 +193,7 @@ function HomePageBlog() {
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="methodology">
-          <Typography variant="h2">Methodology</Typography>
+          <StyledSectionTitle variant="h3">Methodology</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The IPD analysis methodology generates an “IPD score”, which is used to meet the nondiscrimination
@@ -157,17 +202,17 @@ function HomePageBlog() {
             </Typography>
             <br />
             <Typography variant="body1">
-              The score calculation is determined by standard deviations relative to an indicator’s regional average. This
-              score classifies the concentration of the populations of interest under Title VI and EJ present in every
-              census tract in the region. These population groups are represented in the nine indicators in the IPD
-              analysis.
+              The score calculation is determined by standard deviations relative to an indicator’s regional average.
+              This score classifies the concentration of the populations of interest under Title VI and EJ present in
+              every census tract in the region. These population groups are represented in the nine indicators in the
+              IPD analysis.
             </Typography>
             <br />
             <Typography variant="body1">
               The data for each of the indicators in the IPD analysis are split five bins: well below average (score of
               0); below average (score of 1); average (score of 2); above average (score of 3); and well above average
-              (score of 4). See Figure 1 below. A summary score of all nine indicators for each Census tract (ranging from
-              0-36) is used to show regional concentrations of populations of interest under Title VI and EJ.
+              (score of 4). See Figure 1 below. A summary score of all nine indicators for each Census tract (ranging
+              from 0-36) is used to show regional concentrations of populations of interest under Title VI and EJ.
             </Typography>
             <br />
             <Typography variant="body1">
@@ -175,8 +220,8 @@ function HomePageBlog() {
               regional average (mean) for that indicator. Bins 4, 3, 1, and 0 are then built out from the regional
               average; Bins 1 and 3 go another full standard deviation out from bin 2, and bins 0 and 4 contain any
               remaining tracts further out from 1 or 3, respectively. In cases where the regional average is so low that
-              bin 1 would contain Census tracts with 0% of an indicator’s designated population, the tract with estimates
-              of zero are manually assigned to bin 0, instead of bin 1.
+              bin 1 would contain Census tracts with 0% of an indicator’s designated population, the tract with
+              estimates of zero are manually assigned to bin 0, instead of bin 1.
             </Typography>
             <br />
             <Typography variant="body1">
@@ -184,14 +229,14 @@ function HomePageBlog() {
               regional average (mean) for that indicator. Bins 4, 3, 1, and 0 are then built out from the regional
               average; Bins 1 and 3 go another full standard deviation out from bin 2, and bins 0 and 4 contain any
               remaining tracts further out from 1 or 3, respectively. In cases where the regional average is so low that
-              bin 1 would contain Census tracts with 0% of an indicator’s designated population, the tract with estimates
-              of zero are manually assigned to bin 0, instead of bin 1.
+              bin 1 would contain Census tracts with 0% of an indicator’s designated population, the tract with
+              estimates of zero are manually assigned to bin 0, instead of bin 1.
             </Typography>
           </StyledParagraphWrapper>
           <img src={histogramMethodUrl} width={400} height={300} alt="Standard Deviations and Corresponding Scores" />
         </BlogPaper>
         <BlogPaper id="disclaimer">
-          <Typography variant="h2">Data Disclaimer</Typography>
+          <StyledSectionTitle variant="h3">Data Disclaimer</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               This webpage is a public resource using ACS data. The Delaware Valley Regional Planning Commission (DVRPC)
@@ -204,24 +249,25 @@ function HomePageBlog() {
             <br />
             <Typography variant="body1">
               DVRPC fully complies with Title VI of the Civil Rights Act of 1964, the Civil Rights Restoration Act of
-              1987, Executive Order 12898 on Environmental Justice, and related nondiscrimination statutes and regulations
-              in all programs and activities. DVRPC’s website, www.dvrpc.org , may be translated into multiple languages.
-              Publications and other public documents can be made available in alternative languages and formats, if
-              requested. DVRPC public meetings are always held in ADA-accessible facilities, and in transit-accessible
-              locations when possible.
+              1987, Executive Order 12898 on Environmental Justice, and related nondiscrimination statutes and
+              regulations in all programs and activities. DVRPC’s website, www.dvrpc.org , may be translated into
+              multiple languages. Publications and other public documents can be made available in alternative languages
+              and formats, if requested. DVRPC public meetings are always held in ADA-accessible facilities, and in
+              transit-accessible locations when possible.
             </Typography>
             <br />
             <Typography variant="body1">
-              Auxiliary services can be provided to individuals who submit a request at least seven days prior to a public
-              meeting. Requests will be accommodated to the greatest extent possible. Any person who believes they have
-              been aggrieved by an unlawful discriminatory practice by DVRPC under Title VI has a right to file a formal
-              complaint. Any such complaint may be in writing and filed with DVRPC’s Title VI Compliance Manager and/or
-              the appropriate state or federal agency within 180 days of the alleged discriminatory occurrence.
+              Auxiliary services can be provided to individuals who submit a request at least seven days prior to a
+              public meeting. Requests will be accommodated to the greatest extent possible. Any person who believes
+              they have been aggrieved by an unlawful discriminatory practice by DVRPC under Title VI has a right to
+              file a formal complaint. Any such complaint may be in writing and filed with DVRPC’s Title VI Compliance
+              Manager and/or the appropriate state or federal agency within 180 days of the alleged discriminatory
+              occurrence.
             </Typography>
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="contact">
-          <Typography variant="h2">Contact Information</Typography>
+          <StyledSectionTitle variant="h3">Contact Information</StyledSectionTitle>
           <Grid container spacing={2} textAlign="left" padding={3}>
             <Grid item xs={6} textAlign="left">
               <Typography variant="body1">

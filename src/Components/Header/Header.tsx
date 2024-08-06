@@ -7,8 +7,8 @@ import { useAppSelector } from '../../redux/hooks';
 import PrintComponent from '../Print/PrintComponent';
 import { useDispatch } from 'react-redux';
 import { resetState } from '../../redux/slices/dataSlice';
-import '../../index.css'
-import DVRPC_MINI from "../../assets/images/dvrpc-mini.svg";
+import '../../index.css';
+import DVRPC_MINI from '../../assets/images/dvrpc-mini.svg';
 
 const StyledButton = styled(Button)(({ theme }) => ({
   marginRight: 12,
@@ -24,7 +24,7 @@ function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const tractData = useAppSelector((state) => state.data.selectedTractData);
-  const isHome = location.pathname === '/'
+  const isHome = location.pathname === '/';
 
   const handleClick = (route: string) => {
     navigate(route);
@@ -42,18 +42,14 @@ function Header() {
       height={HEADER_HEIGHT}
       // bgcolor="#434343"
       boxShadow={2}
-      zIndex={10}
+      zIndex={1}
       sx={{
-        background: 'linear-gradient(to right, #293890, #41B7C4)'
+        background: 'linear-gradient(to right, #293890, #41B7C4)',
       }}
     >
-      <Box display="flex" paddingLeft={2} alignItems='center'>
-        <Link href="https://www.dvrpc.org/" target="_blank" marginTop='12px'>
-          <img
-            src={DVRPC_MINI}
-            alt="dvrpc logo"
-            height='46px'
-          />
+      <Box display="flex" paddingLeft={2} alignItems="center">
+        <Link href="https://www.dvrpc.org/" target="_blank" marginTop="12px">
+          <img src={DVRPC_MINI} alt="dvrpc logo" height="46px" />
         </Link>
 
         <Typography variant="h1" color="white" paddingLeft={2}>

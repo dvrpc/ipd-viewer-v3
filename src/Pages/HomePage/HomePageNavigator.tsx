@@ -20,25 +20,24 @@ function LandingPageNavigator() {
   return (
     <StyledCard>
       <Box display="flex" marginTop={2} flexDirection="column" gap={2} marginBottom={2} paddingX={2} overflow={'auto'}>
-        <Typography textAlign="center" variant="h2">
-          Jump To Section
-        </Typography>
-        <Link variant="h3" href="#">
+        <Typography variant="h2">Home</Typography>
+        <Typography variant="h3">Jump To Section</Typography>
+        <Link variant="body2" href="#">
           Purpose of the Indicators of Potential Disadvantage (IPD)
         </Link>
-        <Link variant="h3" href="#analysis">
+        <Link variant="body2" href="#analysis">
           DVRPC Analysis
         </Link>
-        <Link variant="h3" href="#guidelines">
+        <Link variant="body2" href="#guidelines">
           Equity Guidelines from Federal Agencies
         </Link>
-        <Link variant="h3" href="#methodology">
+        <Link variant="body2" href="#methodology">
           Methodology
         </Link>
-        <Link variant="h3" href="#disclaimer">
+        <Link variant="body2" href="#disclaimer">
           Data Disclaimer
         </Link>
-        <Link variant="h3" href="#contact">
+        <Link variant="body2" href="#contact">
           Contact
         </Link>
       </Box>
