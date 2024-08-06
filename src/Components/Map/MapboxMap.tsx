@@ -27,7 +27,7 @@ mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
 const geocoder = new MapboxGeocoder({
   accessToken: mapboxgl.accessToken,
-  placeholder: 'Zoom to location',
+  placeholder: 'Search to location',
   bbox: [-76.09405517578125, 39.49211914385648, -74.32525634765625, 40.614734298694216],
   marker: false,
 });
@@ -379,6 +379,27 @@ function MapboxMap() {
         const beforeId = layers[layer].type === 'fill' ? 'waterway-shadow' : 'road-label'
         mapboxMap.addLayer(layers[layer], beforeId);
       }
+
+      const all = mapboxMap.getStyle().layers;
+
+      console.log(all)
+      const currentStyle = mapboxMap.getStyle();
+      console.log(currentStyle)
+      mapboxMap.setLayoutProperty('settlement-minor-label', 'text-field', [
+        'format',
+        ['get', 'name'],
+        {
+          'text-halo-width': 0
+        },
+      ])
+
+      mapboxMap.setLayoutProperty('settlement-subdivision-label', 'text-field', [
+        'format',
+        ['get', 'name'],
+        {
+          'text-color': 'blue',
+        },
+      ])
 
       mapboxMap.on('mousemove', 'ipd-fill', (e) => hoverGeoFill(e, 'ipd-fill'));
       mapboxMap.on('mouseleave', 'ipd-fill', () => leaveGeoFill('ipd-fill'));

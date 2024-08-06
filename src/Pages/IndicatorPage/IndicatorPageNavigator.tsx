@@ -19,8 +19,8 @@ function LandingPageNavigator() {
   return (
     <StyledCard>
       <Box display="flex" marginTop={2} flexDirection="column" gap={2} marginBottom={2} paddingX={2}>
-        <Typography textAlign="center" variant="h2">
-          Jump To Section
+        <Typography variant="h2">
+          IPD Indicators
         </Typography>
         <Link variant="h3" href="#concentrations">
           Concentrations of Populations Identified for Equity Analyses

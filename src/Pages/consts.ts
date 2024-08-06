@@ -39,7 +39,7 @@ export const StyledParagraphWrapper = styled(Box)(({ theme }) => ({
 }));
 
 export const StyledCard = styled(Card)(({ theme }) => ({
-  position: 'sticky',
+  position: 'fixed',
   top: HEADER_HEIGHT + 32,
   width: NAVIGATOR_WIDTH,
   overflowY: 'auto',

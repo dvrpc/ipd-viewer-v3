@@ -36,11 +36,11 @@ function IndicatorClassifierBuckets(props: Props) {
                             x={rectWidth * i + 5}
                             y={5}
                             fill={i === classiferIndex ? classiferColors[i] : 'white'}
-                            stroke="black"
+                            stroke="gray"
                             strokeWidth={1}
                         />
                         {i === classiferIndex && (
-                            <text textAnchor="middle" x={width / 2} y={rectHeight + 20}>
+                            <text textAnchor="middle" x={width / 2} y={rectHeight + 22}>
                                 {classifier}
                             </text>
                         )}

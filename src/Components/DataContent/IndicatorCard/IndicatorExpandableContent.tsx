@@ -8,6 +8,7 @@ import {
   racialMinorityBreakdown,
   youthBreakdown,
 } from './consts';
+import { BASE_URL } from '../../../consts';
 
 const Item = styled(Card)(({ theme }) => ({
   backgroundColor: theme.palette.primary.light,
@@ -24,22 +25,20 @@ interface Props {
 
 const placeholderDescription = 'Insert Description Here';
 
-const baseUrl = process.env.NODE_ENV === 'production' ? '/webmaps/ipd-v3/' : '/'
-
 const indicatorContentMap = {
   'Racial Minority': (
-    <Breakdown description={placeholderDescription} link={baseUrl + "indicators/#racial_minority"} labelMap={racialMinorityBreakdown} />
+    <Breakdown description={placeholderDescription} link={BASE_URL + "indicators/#racial_minority"} labelMap={racialMinorityBreakdown} />
   ),
   'Ethnic Minority': <></>,
-  'Low Income': <Breakdown description={placeholderDescription} link={baseUrl + "indicators//#low_income"} labelMap={lowIncomeBreakdown} />,
-  Youth: <Breakdown description={placeholderDescription} link={baseUrl + "indicators//#youth"} labelMap={youthBreakdown} />,
+  'Low Income': <Breakdown description={placeholderDescription} link={BASE_URL + "indicators/#low_income"} labelMap={lowIncomeBreakdown} />,
+  Youth: <Breakdown description={placeholderDescription} link={BASE_URL + "indicators/#youth"} labelMap={youthBreakdown} />,
   'Older Adults': (
-    <Breakdown description={placeholderDescription} link={baseUrl + "indicators//#older_adults"} labelMap={olderAdultsBreakdown} />
+    <Breakdown description={placeholderDescription} link={BASE_URL + "indicators/#older_adults"} labelMap={olderAdultsBreakdown} />
   ),
   Female: <div></div>,
   'Foreign-Born': <div></div>,
   'Limited English Proficiency (LEP)': <div></div>,
-  Disabled: <Breakdown description={placeholderDescription} link={baseUrl + "indicators/#disabled"} labelMap={disabilityBreakdown} />,
+  Disabled: <Breakdown description={placeholderDescription} link={BASE_URL + "indicators/#disabled"} labelMap={disabilityBreakdown} />,
   'Indicators of Potential Disadvantage': <></>,
 } as unknown as Record<IndicatorLabels, JSX.Element>;
 
