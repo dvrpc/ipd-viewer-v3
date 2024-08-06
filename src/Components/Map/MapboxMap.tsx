@@ -380,27 +380,6 @@ function MapboxMap() {
         mapboxMap.addLayer(layers[layer], beforeId);
       }
 
-      const all = mapboxMap.getStyle().layers;
-
-      console.log(all)
-      const currentStyle = mapboxMap.getStyle();
-      console.log(currentStyle)
-      mapboxMap.setLayoutProperty('settlement-minor-label', 'text-field', [
-        'format',
-        ['get', 'name'],
-        {
-          'text-halo-width': 0
-        },
-      ])
-
-      mapboxMap.setLayoutProperty('settlement-subdivision-label', 'text-field', [
-        'format',
-        ['get', 'name'],
-        {
-          'text-color': 'blue',
-        },
-      ])
-
       mapboxMap.on('mousemove', 'ipd-fill', (e) => hoverGeoFill(e, 'ipd-fill'));
       mapboxMap.on('mouseleave', 'ipd-fill', () => leaveGeoFill('ipd-fill'));
       mapboxMap.on('mousemove', 'municipality-fill', (e) => hoverGeoFill(e, 'municipalities'));
