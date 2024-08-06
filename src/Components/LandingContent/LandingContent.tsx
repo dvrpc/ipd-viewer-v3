@@ -1,5 +1,5 @@
 import { Box, Link, Typography } from '@mui/material';
-import { HEADER_HEIGHT } from '../../consts';
+import { BASE_URL, HEADER_HEIGHT } from '../../consts';
 
 function LandingContent() {
   return (
@@ -21,7 +21,7 @@ function LandingContent() {
           groups of interest on a scale from “well below average” to “well above average” in every census tract in the region.
         </Typography>
         <Typography variant='body1'>
-          For more information, see the <Link href="/#methodology">Methodology section</Link>
+          For more information, see the <Link href={BASE_URL + "#methodology"}>Methodology section</Link>
         </Typography>
       </Box>
 

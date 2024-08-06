@@ -29,7 +29,7 @@ const Item = styled(Card, {
   shouldForwardProp: shouldNotForwardPropsWithKeys<ItemProps>(['expanded']),
 })<ItemProps>(({ expanded, theme }) => ({
   ...theme.typography.body2,
-  backgroundColor: expanded ? theme.palette.secondary.light : 'white',
+  backgroundColor: expanded ? theme.palette.primary.light : 'white',
   padding: theme.spacing(1),
   textAlign: 'center',
   color: theme.palette.text.secondary,

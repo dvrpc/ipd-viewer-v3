@@ -1,6 +1,6 @@
 const scaleEdgeLength = 7;
 const strokeWidth = 1;
-const buffer = 50;
+const buffer = 55;
 const height = 75;
 
 interface Props {
@@ -20,7 +20,7 @@ function IndicatorScale(props: Props) {
   const regionalAverageX = (regionalAverage * scaleWidth) / 100 + buffer;
 
   return (
-    <svg width={width} height={height} style={{ transition: 'all 0.5s' }}>
+    <svg width={width} height={height} style={{ transition: 'all 0.5s', fontSize: '14px', fill: '#7d7f7c' }} >
       <line
         x1={buffer}
         y1={centerY - scaleEdgeLength}
@@ -48,8 +48,8 @@ function IndicatorScale(props: Props) {
         Max
       </text>
 
-      <circle cx={valueX} cy={centerY} r={8} />
-      <text textAnchor="middle" x={valueX} y={centerY - 12}>{`${value.toFixed(1)}%`}</text>
+      <circle cx={valueX} cy={centerY} r={8} fill="black" />
+      <text textAnchor="middle" fill="black" x={valueX} y={centerY - 12}>{`${value.toFixed(1)}%`}</text>
       <line
         x1={regionalAverageX}
         x2={regionalAverageX}

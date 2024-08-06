@@ -1,6 +1,6 @@
 import { Box, Typography, styled } from '@mui/material';
 import { useAppSelector } from '../../redux/hooks';
-import ipdScoreLegendUrl from '../../assets/ipd-score-legend.png';
+import ipdScoreLegendUrl from '../../assets/images/ipd-score-legend.png';
 
 const StyledLegendWrapper = styled(Box)({
   zIndex: 1,

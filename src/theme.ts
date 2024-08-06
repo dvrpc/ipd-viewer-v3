@@ -9,28 +9,36 @@ const theme = createTheme({
     h2: {
       fontSize: '22px',
       fontWeight: 700,
-      color: '#434343',
     },
     h3: {
       fontSize: '18px',
-      color: '#434343',
     },
     body1: {
       fontSize: '14px'
-    }
+    },
+    body2: {
+      fontSize: '16px'
+    },
   },
   palette: {
     primary: {
-      main: '#989898',
+      main: '#e4e4e4',
       dark: '#434343',
-      light: '#ededed',
-    },
-    secondary: {
-      main: '#8a8a8a',
-      dark: '#0c0c0c',
       light: '#f5f5f5',
     },
+    secondary: {
+      main: '#3169A8',
+      dark: '#293890',
+      light: '#3B9FBA',
+    },
   },
+  components: {
+    MuiLink: {
+      defaultProps: {
+        color: '#3169A8'
+      }
+    }
+  }
 });
 
 export default theme;

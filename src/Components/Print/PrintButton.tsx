@@ -3,9 +3,9 @@ import PrintIcon from '@mui/icons-material/Print';
 
 const StyledPrintButton = styled(Button)(({ theme }) => ({
   marginRight: 12,
-  backgroundColor: theme.palette.secondary.light,
+  backgroundColor: theme.palette.primary.light,
   '&:hover': {
-    background: theme.palette.primary.light,
+    background: theme.palette.primary.main,
   },
   paddingLeft: 12,
 }));

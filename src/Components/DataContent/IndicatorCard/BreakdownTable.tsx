@@ -9,10 +9,11 @@ interface Props {
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
-        backgroundColor: theme.palette.primary.dark,
+        backgroundColor: theme.palette.secondary.main,
         color: theme.palette.common.white,
         width: 90,
         textAlign: 'center',
+        fontWeight: 700
     },
     [`&.${tableCellClasses.body}`]: {
         fontSize: 14,

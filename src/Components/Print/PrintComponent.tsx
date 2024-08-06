@@ -7,7 +7,7 @@ import { useRef } from 'react';
 
 const StyledPrintButton = styled(Button)(({ theme }) => ({
   marginRight: 12,
-  backgroundColor: theme.palette.secondary.light,
+  backgroundColor: theme.palette.primary.light,
   '&:hover': {
     background: theme.palette.primary.light,
   },

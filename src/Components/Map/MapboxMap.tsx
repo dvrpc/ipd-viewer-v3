@@ -27,7 +27,7 @@ mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
 const geocoder = new MapboxGeocoder({
   accessToken: mapboxgl.accessToken,
-  placeholder: 'Zoom to location',
+  placeholder: 'Search to location',
   bbox: [-76.09405517578125, 39.49211914385648, -74.32525634765625, 40.614734298694216],
   marker: false,
 });
