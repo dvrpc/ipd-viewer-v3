@@ -120,6 +120,8 @@ function getLayers(initialLayer: SourceLayerOptions, initialIndicator: Indicator
     layout: {
       visibility: initialLayer === 'ipd-fill' ? 'visible' : 'none',
     },
+    filter: ['>', 'tot_pp', 0],
+
   };
   layers['ipd-outline'] = {
     id: 'ipd-outline',
@@ -136,6 +138,7 @@ function getLayers(initialLayer: SourceLayerOptions, initialIndicator: Indicator
         0, //else
       ],
     },
+    filter: ['>', 'tot_pp', 0],
   };
   layers['ipd-click'] = {
     id: 'ipd-click',
@@ -148,6 +151,7 @@ function getLayers(initialLayer: SourceLayerOptions, initialIndicator: Indicator
     layout: {
       visibility: 'none',
     },
+    filter: ['>', 'tot_pp', 0],
   };
   layers['municipality-fill'] = {
     id: 'municipality-fill',

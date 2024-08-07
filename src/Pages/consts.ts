@@ -1,4 +1,4 @@
-import { Box, Button, Card, Paper, Typography, styled } from '@mui/material';
+import { Box, Card, Paper, Typography, styled } from '@mui/material';
 import { HEADER_HEIGHT, NAVIGATOR_WIDTH } from '../consts';
 
 export const StyledBlogContainer = styled(Box)({
@@ -47,32 +47,9 @@ export const StyledCard = styled(Card)(({ theme }) => ({
   left: theme.spacing(4).valueOf(),
   padding: theme.spacing(2),
   paddingBottom: theme.spacing(4),
+  maxHeight: '75%',
+  overflow: 'auto'
 }));
-
-export const StyledLinkButton = styled(Button)(({ theme }) => ({
-  backgroundColor: theme.palette.secondary.light,
-  color: 'white',
-  '&:hover': {
-    background: theme.palette.primary.light,
-    color: 'black',
-  },
-  width: '100%',
-  height: '80px',
-}));
-
-export const StyledLinkButtonWrapper = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  width: '100%',
-  paddingX: theme.spacing(4),
-  gap: theme.spacing(2),
-  alignItems: 'center',
-}));
-
-export const StyledLinkButtonTextWrapper = styled(Box)({
-  display: 'flex',
-  flexDirection: 'column',
-  textAlign: 'left',
-});
 
 export const StyledSectionTitle = styled(Typography)({
   fontSize: '22px',

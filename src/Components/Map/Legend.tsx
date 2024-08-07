@@ -40,7 +40,7 @@ function Legend() {
           marginTop={1}
           paddingBottom={1}
         >
-          <Typography variant="h3">IPD Compositve Value</Typography>
+          <Typography variant="h3">IPD Composite Value</Typography>
         </Box>
 
         {isIpd ? (

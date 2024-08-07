@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import MapIcon from '@mui/icons-material/Map';
 import InfoIcon from '@mui/icons-material/Info';
 import TableChartIcon from '@mui/icons-material/TableChart';
-import { StyledCard, StyledLinkButton, StyledLinkButtonTextWrapper, StyledLinkButtonWrapper } from '../consts';
+import { StyledCard } from '../consts';
+import LinkButton from '../LinkButton';
 
 function LandingPageNavigator() {
   const navigate = useNavigate();
@@ -17,9 +18,11 @@ function LandingPageNavigator() {
   const handleClick = (route: string) => {
     navigate(route);
   };
+  const full = false;
+
   return (
     <StyledCard>
-      <Box display="flex" marginTop={2} flexDirection="column" gap={2} marginBottom={2} paddingX={2} overflow={'auto'}>
+      <Box display="flex" marginTop={2} flexDirection="column" gap={1.5} paddingX={2} overflow={'auto'}>
         <Typography variant="h2">Home</Typography>
         <Typography variant="h3">Jump To Section</Typography>
         <Link variant="body2" href="#">
@@ -41,46 +44,25 @@ function LandingPageNavigator() {
           Contact
         </Link>
       </Box>
-      <Box display="flex" flexDirection="column" gap={2} paddingX={2} paddingTop={2}>
-        <StyledLinkButton onClick={() => handleClick('/map')} variant="contained">
-          <StyledLinkButtonWrapper>
-            <MapIcon sx={{ fontSize: '50px' }} />
-            <StyledLinkButtonTextWrapper>
-              <Typography fontWeight={700} variant="h3">
-                VIEW MAP
-              </Typography>
-              <Typography fontWeight={700} variant="body1">
-                Explore IPD Scoring and Analysis
-              </Typography>
-            </StyledLinkButtonTextWrapper>
-          </StyledLinkButtonWrapper>
-        </StyledLinkButton>
-        <StyledLinkButton onClick={() => handleClick('/indicators')} variant="contained">
-          <StyledLinkButtonWrapper>
-            <InfoIcon sx={{ fontSize: '50px' }} />
-            <StyledLinkButtonTextWrapper>
-              <Typography fontWeight={700} variant="h3">
-                IPD Indicators
-              </Typography>
-              <Typography fontWeight={700} variant="body1">
-                Populations Identified for Equity Alayses
-              </Typography>
-            </StyledLinkButtonTextWrapper>
-          </StyledLinkButtonWrapper>
-        </StyledLinkButton>
-        <StyledLinkButton variant="contained" onClick={handleDataDownloadClick}>
-          <StyledLinkButtonWrapper>
-            <TableChartIcon sx={{ fontSize: '50px' }} />
-            <StyledLinkButtonTextWrapper>
-              <Typography fontWeight={700} variant="h3">
-                DATA DOWNLOAD
-              </Typography>
-              <Typography fontWeight={700} variant="body1">
-                Access and download the data
-              </Typography>
-            </StyledLinkButtonTextWrapper>
-          </StyledLinkButtonWrapper>
-        </StyledLinkButton>
+      <Box display="flex" flexDirection='column' gap={2} paddingX={2} paddingTop={2}>
+        <LinkButton
+          Icon={MapIcon}
+          handleClick={() => handleClick('/map')}
+          title='VIEW MAP'
+          description='Explore IPD Scoring and Analysis'
+        />
+        <LinkButton
+          Icon={InfoIcon}
+          handleClick={() => handleClick('/indicators')}
+          title='IPD Indicators'
+          description='Populations Identified for Equity Analyses'
+        />
+        <LinkButton
+          Icon={TableChartIcon}
+          handleClick={handleDataDownloadClick}
+          title='DATA DOWNLOAD'
+          description='Access and download the data'
+        />
       </Box>
     </StyledCard>
   );
