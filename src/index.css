@@ -331,3 +331,58 @@ body {
     text-align: center;
   }
 }
+
+#map-error-toast-container {
+  width: 400px; /* Set a default minimum width */
+  position: fixed; /* Sit on top of the screen */
+  z-index: 100; /* Add a z-index if needed */
+  right: 48px; /* Center the snackbar */
+  top: 76px; /* 30px from the bottom */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.map-error-toast {
+  /* visibility: hidden; Hidden by default. Visible on click */
+  width: 400px; /* Set a default minimum width */
+  background-color: #ed4337; /* Black background color */
+  color: #fff; /* White text color */
+  text-align: left; /* Centered text */
+  border-radius: 8px; /* Rounded borders */
+  box-shadow:
+    1px 2px 1px -1px rgba(0, 0, 0, 0.2),
+    1px 1px 1px 0px rgba(0, 0, 0, 0.14),
+    1px 1px 3px 0px rgba(0, 0, 0, 0.12);
+  padding: 16px; /* Padding */
+  position: relative;
+  animation: slide-left 1s;
+  -webkit-animation: slide-left 1s;
+}
+
+@keyframes slide-left {
+  from {
+    margin-left: 100%;
+    opacity: 0;
+  }
+  to {
+    margin-left: 0%;
+    opacity: 1;
+  }
+}
+
+.map-error-toast-close {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  display: inline-block;
+  background: #ed4337;
+  width: 28px;
+  font-size: 24px;
+}
+
+.map-error-toast-close:hover {
+  background: #f77e75;
+  border-radius: 4px;
+  color: #fff;
+}

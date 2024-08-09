@@ -18,7 +18,6 @@ function LandingPageNavigator() {
   const handleClick = (route: string) => {
     navigate(route);
   };
-  const full = false;
 
   return (
     <StyledCard>

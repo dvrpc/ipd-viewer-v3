@@ -22,6 +22,7 @@ import RemoveSelectionPopup from './RemoveSelectionPopup';
 import Legend from './Legend';
 import { getCensusBreakdown } from '../../api/acs';
 import { useSearchParams } from 'react-router-dom';
+import { showMapErrorToast } from '../../utils';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -361,7 +362,7 @@ function MapboxMap() {
       // mapboxMap.addControl(new CustomNavigationControl());
 
       const paramLayer = searchParams.get('layer') as SourceLayerOptions;
-      const initialIndicator = searchParams.get('indicator') as IndicatorIds
+      const initialIndicator = searchParams.get('indicator') as IndicatorIds;
       if (
         (paramLayer === 'municipalities' || paramLayer === 'county') &&
         sidebarFilters.selectedMapOptionPrevious === ''
@@ -370,13 +371,13 @@ function MapboxMap() {
       }
 
       if (initialIndicator) {
-        dispatch(setSelectedIndicator(initialIndicator))
+        dispatch(setSelectedIndicator(initialIndicator));
       }
       const layers = getLayers(paramLayer ? paramLayer : 'ipd-fill', initialIndicator);
 
       for (const source in sources) mapboxMap.addSource(source, sources[source]);
       for (const layer in layers) {
-        const beforeId = layers[layer].type === 'fill' ? 'waterway-shadow' : 'road-label'
+        const beforeId = layers[layer].type === 'fill' ? 'waterway-shadow' : 'road-label';
         mapboxMap.addLayer(layers[layer], beforeId);
       }
 
@@ -390,6 +391,11 @@ function MapboxMap() {
       mapboxMap.on('click', 'municipality-fill', (e) => clickFill(e, 'municipalities'));
       mapboxMap.on('click', 'county-fill', (e) => clickFill(e, 'county'));
       mapboxMap.once('idle', () => setMapFromUrlParams());
+
+      mapboxMap.on('error', (e) => {
+        console.log(e);
+        showMapErrorToast(e);
+      });
     });
 
     // mapboxMap.on('idle', () => {
