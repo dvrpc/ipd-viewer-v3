@@ -332,58 +332,46 @@ body {
   }
 }
 
+#map-error-toast-container {
+  width: 400px; /* Set a default minimum width */
+  position: fixed; /* Sit on top of the screen */
+  z-index: 100; /* Add a z-index if needed */
+  right: 48px; /* Center the snackbar */
+  top: 76px; /* 30px from the bottom */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .map-error-toast {
   /* visibility: hidden; Hidden by default. Visible on click */
   width: 400px; /* Set a default minimum width */
-  margin-left: -200px; /* Divide value of min-width by 2 */
   background-color: #ed4337; /* Black background color */
   color: #fff; /* White text color */
-  text-align: center; /* Centered text */
+  text-align: left; /* Centered text */
   border-radius: 8px; /* Rounded borders */
   box-shadow:
     1px 2px 1px -1px rgba(0, 0, 0, 0.2),
     1px 1px 1px 0px rgba(0, 0, 0, 0.14),
     1px 1px 3px 0px rgba(0, 0, 0, 0.12);
   padding: 16px; /* Padding */
-  position: fixed; /* Sit on top of the screen */
-  z-index: 100; /* Add a z-index if needed */
-  left: 50%; /* Center the snackbar */
-  top: 30px; /* 30px from the bottom */
+  position: relative;
+  animation: slide-left 1s;
+  -webkit-animation: slide-left 1s;
 }
 
-/* Show the snackbar when clicking on a button (class added with JavaScript) */
-#map-error-toast.show {
-  visibility: visible; /* Show the snackbar */
-  /* Add animation: Take 0.5 seconds to fade in and out the snackbar.
-  However, delay the fade out process for 2.5 seconds */
-  -webkit-animation: fadein 0.5s;
-  animation: fadein 0.5s;
-}
-
-/* Animations to fade the snackbar in and out */
-@-webkit-keyframes fadein {
+@keyframes slide-left {
   from {
-    top: 0;
+    margin-left: 100%;
     opacity: 0;
   }
   to {
-    top: 30px;
+    margin-left: 0%;
     opacity: 1;
   }
 }
 
-@keyframes fadein {
-  from {
-    top: 0;
-    opacity: 0;
-  }
-  to {
-    top: 30px;
-    opacity: 1;
-  }
-}
-
-#map-error-toast-close {
+.map-error-toast-close {
   position: absolute;
   right: 4px;
   top: 4px;
@@ -393,7 +381,7 @@ body {
   font-size: 24px;
 }
 
-#map-error-toast-close:hover {
+.map-error-toast-close:hover {
   background: #f77e75;
   border-radius: 4px;
   color: #fff;

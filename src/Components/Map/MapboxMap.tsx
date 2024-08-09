@@ -46,7 +46,6 @@ function MapboxMap() {
   const [hoverId, _setHoverId] = useState<string>('');
   const [clickId, _setClickId] = useState<string>('');
   const [loaded, setLoaded] = useState(false);
-  const [mapError, setMapError] = useState<mapboxgl.ErrorEvent & mapboxgl.EventData>();
   const sidebarFilters = useAppSelector((state) => state.data.sidebarFilters);
 
   const searchParamsRef = useRef(searchParams);
