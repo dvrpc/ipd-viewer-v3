@@ -1,4 +1,5 @@
 import {
+  CensusBreakdown,
   CensusTranslatedVariables,
   IndicatorIds,
   IndicatorInfo,
@@ -12,7 +13,7 @@ export const SIDEBAR_WIDTH = 66;
 export const DRAWER_WIDTH = 360;
 export const NAVIGATOR_WIDTH = 400;
 
-export const BASE_URL = process.env.NODE_ENV === 'production' ? '/webmaps/ipd-v3/' : '/'
+export const BASE_URL = process.env.NODE_ENV === 'production' ? '/webmaps/ipd-v3/' : '/';
 
 export const indicatorOptionMap = {
   racial_minority: {
@@ -137,4 +138,4 @@ export const censusVariableMap = {
 
 export const emptyCensusBreakdown = Object.fromEntries(
   Object.values(censusVariableMap).map((field) => [field as CensusTranslatedVariables, 0]),
-) as Record<CensusTranslatedVariables, number>;
+) as CensusBreakdown;

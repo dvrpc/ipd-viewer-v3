@@ -1,17 +1,15 @@
 import { forwardRef, Fragment } from 'react';
 import { useAppSelector } from '../../redux/hooks';
 import { Box, Grid, Typography } from '@mui/material';
-import TractSummary from '../DataContent/TractSummary';
-import IndicatorChartGrid from '../DataContent/IndicatorChartGrid';
+import TractSummary from '../../Pages/Dashboard/DataContent/TractSummary';
+import IndicatorChartGrid from '../../Pages/Dashboard/DataContent/IndicatorChartGrid';
 import '../../index.css';
-import TractIndicatorTable from '../DataContent/TractIndicatorTable';
+import TractIndicatorTable from '../../Pages/Dashboard/DataContent/TractIndicatorTable';
 import { indicatorAbbreviationsMap } from '../../consts';
 import { Entries } from '../../types';
-import printoutMapUrl from '../../assets/images/printout_map.png'
-import MunicipalitySummary from '../DataContent/MunicipalitySummary';
-import CountySummary from '../DataContent/CountySummary';
-
-
+import printoutMapUrl from '../../assets/images/printout_map.png';
+import MunicipalitySummary from '../../Pages/Dashboard/DataContent/MunicipalitySummary';
+import CountySummary from '../../Pages/Dashboard/DataContent/CountySummary';
 
 export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref) {
   const tractData = useAppSelector((state) => state.data.selectedTractData);
@@ -26,7 +24,7 @@ export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref
   if (tractData.length === 0) return <></>;
   return (
     <Box ref={ref} className="print-container" margin={0} padding={0}>
-      <img src={printoutMapUrl} alt="ipd map" width='100%' height={450} />
+      <img src={printoutMapUrl} alt="ipd map" width="100%" height={450} />
       <Box textAlign="center" margin={2}>
         <Box textAlign="left" margin={2}>
           <Typography variant="body1">

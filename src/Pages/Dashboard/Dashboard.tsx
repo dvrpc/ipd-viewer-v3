@@ -1,15 +1,15 @@
 import { Box } from '@mui/material';
-import MapboxMap from '../../Components/Map/MapboxMap';
-import Sidebar from '../../Components/Sidebar/Sidebar';
-import { DataContent } from '../../Components/DataContent/DataContent';
-import SidebarSelectionContent from '../../Components/SidebarSelectionContent/SidebarSelectionContent';
+import MapboxMap from './Map/MapboxMap';
+import Sidebar from './Sidebar/Sidebar';
+import { DataContent } from './DataContent/DataContent';
+import SidebarSelectionContent from './SidebarSelectionContent/SidebarSelectionContent';
 import { HEADER_HEIGHT, SIDEBAR_WIDTH } from '../../consts';
 import { useAppSelector } from '../../redux/hooks';
-import LandingContent from '../../Components/LandingContent/LandingContent';
+import LandingContent from './LandingContent/LandingContent';
 import '../../App.css';
 
 function Dashboard() {
-  const tractData = useAppSelector((state) => state.data.selectedTractData);
+  const selectedId = useAppSelector((state) => state.data.selectedId);
   return (
     <>
       <SidebarSelectionContent />
@@ -23,8 +23,8 @@ function Dashboard() {
         height={`calc(100% - ${HEADER_HEIGHT}px)`}
       >
         <MapboxMap />
-        <Box className="data-content" boxShadow={2} zIndex={1} width="40%" bgcolor='white'>
-          {Object.keys(tractData).length ? <DataContent /> : <LandingContent />}
+        <Box className="data-content" boxShadow={2} zIndex={1} width="40%" bgcolor="white">
+          {selectedId ? <DataContent /> : <LandingContent />}
         </Box>
       </Box>
     </>
