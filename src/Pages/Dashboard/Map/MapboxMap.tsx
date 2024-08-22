@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
-import mapboxgl, { Coordinate, LngLat, LngLatBounds, Map, NavigationControl } from 'mapbox-gl';
+import mapboxgl, { LngLat, LngLatBounds, Map, NavigationControl } from 'mapbox-gl';
 import { Box } from '@mui/material';
 import sources from './mapSources';
 import getLayers from './mapLayers';
