@@ -8,8 +8,8 @@ import IndicatorChartGrid from './IndicatorChartGrid';
 import TractTableGroup from './TractTableGroup';
 import { setIsChart } from '../../../redux/slices/dataSlice';
 import IndicatorChartKey from './IndicatorChartKey';
-import { useGetMunicipalityTractDataQuery } from '../../../redux/services/ipd';
 import TractIndicatorTable from './TractIndicatorTable';
+import { useGetBoundaryTractDataQuery } from '../../../redux/services/ipd';
 
 const ScrollableDataContent = styled(Box)(({ theme }) => ({
   ...theme.typography.body2,
@@ -25,8 +25,8 @@ export function DataContent() {
   const selectedLayer = useAppSelector((state) => state.data.selectedLayer);
   const selectedId = useAppSelector((state) => state.data.selectedId);
   const isChart = useAppSelector((state) => state.data.isChart);
-  const { isLoading } = useGetMunicipalityTractDataQuery(selectedId);
 
+  const { isLoading } = useGetBoundaryTractDataQuery(selectedId);
   const dispatch = useAppDispatch();
 
   const summaryMap = {
@@ -39,6 +39,25 @@ export function DataContent() {
     dispatch(setIsChart(!isChart));
   };
 
+  const getContentToDisplay = () => {
+    if (isLoading) {
+      return (
+        <Box display="flex" justifyContent="center">
+          <CircularProgress />
+        </Box>
+      );
+    }
+    if (selectedLayer === 'Census Tracts') {
+      return isChart ? (
+        <IndicatorChartGrid tractData={tractData} expandable={true} />
+      ) : (
+        <TractIndicatorTable tractData={tractData} />
+      );
+    } else {
+      return <TractTableGroup />;
+    }
+  };
+
   return (
     <Box width="100%" height="100%">
       <Box display="flex" flexDirection="column" height="100%">
@@ -49,15 +68,7 @@ export function DataContent() {
         />
         {summaryMap[selectedLayer]}
         {isChart && <IndicatorChartKey />}
-        <ScrollableDataContent>
-          {selectedLayer !== 'Census Tracts' ? (
-            <TractTableGroup selectedLayer={selectedLayer} />
-          ) : isChart ? (
-            <IndicatorChartGrid tractData={tractData} expandable={true} />
-          ) : (
-            <TractIndicatorTable tractData={tractData} />
-          )}
-        </ScrollableDataContent>
+        <ScrollableDataContent>{getContentToDisplay()}</ScrollableDataContent>
       </Box>
     </Box>
   );

@@ -10,6 +10,7 @@ import '../../App.css';
 
 function Dashboard() {
   const selectedId = useAppSelector((state) => state.data.selectedId);
+
   return (
     <>
       <SidebarSelectionContent />

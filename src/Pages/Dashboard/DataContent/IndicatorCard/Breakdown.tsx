@@ -3,7 +3,6 @@ import { CensusTranslatedVariables } from '../../../../types';
 import { useAppSelector } from '../../../../redux/hooks';
 import BreakdownTable from './BreakdownTable';
 import { useGetCensusDataQuery } from '../../../../redux/services/census';
-import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 
 interface Props {
   description: string;

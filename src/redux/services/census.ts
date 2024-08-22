@@ -24,6 +24,7 @@ function combineCensusVariables(standardData: string[][], subjectData: string[][
 
 // Define a service using a base URL and expected endpoints
 export const censusApi = createApi({
+  reducerPath: 'census',
   baseQuery: fetchBaseQuery({ baseUrl: 'https://api.census.gov/data/2022/acs/acs5' }),
   endpoints: (build) => ({
     getCensusData: build.query<CensusBreakdown, string>({

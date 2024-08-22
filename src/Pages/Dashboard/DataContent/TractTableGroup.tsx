@@ -1,20 +1,14 @@
 import { memo } from 'react';
-import { IpdTractData, MapOptions } from '../../../types';
 import { Box, Typography } from '@mui/material';
 import TractIndicatorTable from './TractIndicatorTable';
 import '../../../index.css';
-import { useGetCountyTractDataQuery, useGetMunicipalityTractDataQuery } from '../../../redux/services/ipd';
+import { useGetBoundaryTractDataQuery } from '../../../redux/services/ipd';
 import { useAppSelector } from '../../../redux/hooks';
 
-interface Props {
-  selectedLayer: MapOptions;
-}
-
-const TractTableGroup = memo(function TractTableGroup(props: Props) {
-  const { selectedLayer } = props;
+const TractTableGroup = memo(function TractTableGroup() {
   const selectedId = useAppSelector((state) => state.data.selectedId);
 
-  const { data, isFetching } = useGetMunicipalityTractDataQuery(selectedId);
+  const { data } = useGetBoundaryTractDataQuery(selectedId);
 
   if (!data) return <></>;
 
@@ -33,6 +27,7 @@ const TractTableGroup = memo(function TractTableGroup(props: Props) {
       <TractIndicatorTable tractData={tract} />
     </Box>
   ));
+
   return (
     <>
       {tableGroup}

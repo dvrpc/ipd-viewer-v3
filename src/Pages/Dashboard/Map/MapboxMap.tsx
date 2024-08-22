@@ -3,7 +3,7 @@ import mapboxgl, { LngLat, LngLatBounds, Map, NavigationControl, Popup } from 'm
 import { Box } from '@mui/material';
 import sources from './mapSources';
 import getLayers from './mapLayers';
-import { MouseEvent, IpdTractData, SourceLayerOptions, BoundaryData, IndicatorIds } from '../../../types';
+import { MouseEvent, IpdTractData, SourceLayerOptions, BoundaryData, IndicatorIds, MapOptions } from '../../../types';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks';
 import {
@@ -13,9 +13,10 @@ import {
   setSelectedIndicator,
   setSelectedId,
   setSelectedTractData,
+  setSelectedLayer,
 } from '../../../redux/slices/dataSlice';
 import { mapOptionLayerMap, sourceLayerMapOptionMap } from '../../../consts';
-import { decodeSearchParams, encodeSearchParams, getCountyTractData, getMunicipalityTractData } from './utils';
+import { decodeSearchParams, encodeSearchParams } from './utils';
 import '../../../index.css';
 import RemoveSelectionPopup from './RemoveSelectionPopup';
 import Legend from './Legend';
@@ -45,10 +46,12 @@ function MapboxMap() {
   const [clickId, _setClickId] = useState<string>('');
   const [loaded, setLoaded] = useState(false);
   const sidebarFilters = useAppSelector((state) => state.data.sidebarFilters);
+  const selectedLayer = useAppSelector((state) => state.data.selectedLayer);
 
   const searchParamsRef = useRef(searchParams);
   const clickIdRef = useRef(clickId);
   const hoverIdRef = useRef(hoverId);
+  const selectedLayerRef = useRef(selectedLayer);
 
   const setHoverId = (id: string) => {
     hoverIdRef.current = id;
@@ -65,6 +68,11 @@ function MapboxMap() {
     _setSearchParams(params);
   };
 
+  const _setSelectedLayer = (layer: MapOptions) => {
+    selectedLayerRef.current = layer;
+    dispatch(setSelectedLayer(layer));
+  };
+
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<Map>();
 
@@ -78,6 +86,7 @@ function MapboxMap() {
     if (!mapboxMap) return;
     setClickId('');
     dispatch(setSelectedTractData({} as IpdTractData));
+    dispatch(setSelectedId(''));
     mapboxMap.removeFeatureState({
       source: 'ipd',
     });
@@ -151,6 +160,7 @@ function MapboxMap() {
     );
 
     if (layer === 'municipalities') {
+      dispatch(setSelectedMunicipality(properties.name));
       dispatch(setSelectedId(properties.geoid));
     } else {
       dispatch(setSelectedId(properties.name));
@@ -301,6 +311,11 @@ function MapboxMap() {
 
     const layerId = isDefaultLayer ? 'ipd-click' : layer === 'municipalities' ? 'municipality-click' : 'county-click';
     mapboxMap.setLayoutProperty(layerId, 'visibility', 'visible');
+
+    if (sourceLayerMapOptionMap[layer] !== selectedLayerRef.current) {
+      _setSelectedLayer(sourceLayerMapOptionMap[layer]);
+      setSelectedTractData({} as IpdTractData);
+    }
 
     if (isDefaultLayer) {
       const properties = feature.properties as IpdTractData;

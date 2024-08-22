@@ -7,7 +7,6 @@ import { IpdTractData, IndicatorPercentages, SummaryByIndicator, IpdMinMax, Clas
 import IndicatorCard from './IndicatorCard/IndicatorCard';
 import IndicatorExpandableContent from './IndicatorCard/IndicatorExpandableContent';
 import { indicatorFieldLabelMapping } from './consts';
-import { useGetCensusDataQuery } from '../../../redux/services/census';
 
 const ipdMinMax: IpdMinMax = _ipdMinMax;
 const summaryByIndicator: SummaryByIndicator = _summaryByIndicator;

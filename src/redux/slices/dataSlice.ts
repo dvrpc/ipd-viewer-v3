@@ -1,34 +1,34 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
-import { IpdTractData, CensusBreakdown, IndicatorIds, MapOptions, SidebarOptions } from '../../types';
+import { IpdTractData, IndicatorIds, MapOptions, SidebarOptions } from '../../types';
 
 interface DataState {
   isChart: boolean;
   selectedLayer: MapOptions;
   selectedTractData: IpdTractData;
   selectedId: string;
+  selectedMunicipality: string;
   sidebarFilters: {
     selectedContent: SidebarOptions;
     selectedIndicator: IndicatorIds;
     selectedIndicatorPrevious: IndicatorIds;
     selectedMapOption: MapOptions;
     selectedMapOptionPrevious: MapOptions | '';
-    selectedMunicipality: string;
   };
 }
 
 const initialState: DataState = {
-  isChart: false,
+  isChart: true,
   selectedLayer: 'Census Tracts',
   selectedTractData: {} as IpdTractData,
   selectedId: '',
+  selectedMunicipality: '',
   sidebarFilters: {
     selectedContent: '',
     selectedIndicator: 'ipd_default',
     selectedIndicatorPrevious: '',
     selectedMapOption: 'Census Tracts',
     selectedMapOptionPrevious: '',
-    selectedMunicipality: '',
   },
 };
 
@@ -40,7 +40,6 @@ export const dataSlice = createSlice({
       return {
         ...state,
         selectedTractData: action.payload,
-        isChart: true,
       };
     },
     setIsChart: (state, action: PayloadAction<boolean>) => {
@@ -59,6 +58,7 @@ export const dataSlice = createSlice({
       return {
         ...state,
         selectedLayer: action.payload,
+        isChart: action.payload === 'Census Tracts',
       };
     },
 
@@ -94,10 +94,7 @@ export const dataSlice = createSlice({
     setSelectedMunicipality: (state, action: PayloadAction<string>) => {
       return {
         ...state,
-        sidebarFilters: {
-          ...state.sidebarFilters,
-          selectedMunicipality: action.payload,
-        },
+        selectedMunicipality: action.payload,
       };
     },
     resetState: () => {

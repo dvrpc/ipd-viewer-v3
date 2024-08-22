@@ -1,6 +1,7 @@
 // Need to use the React-specific entry point to import createApi
 import { FetchBaseQueryError, createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { IpdTractData } from '../../types';
+import { RootState } from '../store';
 
 // Define a service using a base URL and expected endpoints
 
@@ -13,26 +14,22 @@ function extractFeatureAttributes(data: any) {
 }
 
 export const ipdApi = createApi({
+  reducerPath: 'ipd',
   baseQuery: fetchBaseQuery({
     baseUrl: 'https://arcgis.dvrpc.org/portal/rest/services/Demographics/ipd_2022/FeatureServer/0/',
   }),
   endpoints: (builder) => ({
-    getMunicipalityTractData: builder.query<IpdTractData[], string>({
-      async queryFn(mcd_geoid, _queryApi, _extraOptions, fetchWithBQ) {
+    getBoundaryTractData: builder.query<IpdTractData[], string>({
+      async queryFn(id, { getState }, _extraOptions, fetchWithBQ) {
         // get a random user
-        const response = await fetchWithBQ(
-          `query?where='${mcd_geoid}'+in+(mcdgeo1%2C+mcdgeo2%2C+mcdgeo3)&returnGeometry=false&outFields=*&SR=4236&geometryPrecision=9&f=json`,
-        );
-        const tracts = extractFeatureAttributes(response.data);
-        return response.data ? { data: tracts } : { error: response.error as FetchBaseQueryError };
-      },
-    }),
-    getCountyTractData: builder.query<IpdTractData[], string>({
-      async queryFn(county, _queryApi, _extraOptions, fetchWithBQ) {
-        // get a random user
-        const response = await fetchWithBQ(
-          `query?where=co_name%3D'${county}'&returnGeometry=false&outFields=*&SR=4236&geometryPrecision=9&f=json`,
-        );
+        const state = getState() as RootState;
+        const layer = state.data.selectedLayer;
+        const query =
+          layer === 'Municipalities'
+            ? `query?where='${id}'+in+(mcdgeo1%2C+mcdgeo2%2C+mcdgeo3)&returnGeometry=false&outFields=*&SR=4236&geometryPrecision=9&f=json`
+            : `query?where=co_name%3D'${id}'&returnGeometry=false&outFields=*&SR=4236&geometryPrecision=9&f=json`;
+
+        const response = await fetchWithBQ(query);
         const tracts = extractFeatureAttributes(response.data);
         return response.data ? { data: tracts } : { error: response.error as FetchBaseQueryError };
       },
@@ -40,4 +37,4 @@ export const ipdApi = createApi({
   }),
 });
 
-export const { useGetMunicipalityTractDataQuery, useGetCountyTractDataQuery } = ipdApi;
+export const { useGetBoundaryTractDataQuery } = ipdApi;

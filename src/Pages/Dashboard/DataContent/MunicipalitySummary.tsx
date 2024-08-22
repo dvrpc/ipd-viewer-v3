@@ -1,8 +1,7 @@
 import { useAppSelector } from '../../../redux/hooks';
-import { IpdTractData } from '../../../types';
 import { Typography } from '@mui/material';
 import { TitleWrapper } from './consts';
-import { useGetMunicipalityTractDataQuery } from '../../../redux/services/ipd';
+import { useGetBoundaryTractDataQuery } from '../../../redux/services/ipd';
 
 interface Props {
   print: boolean;
@@ -10,10 +9,10 @@ interface Props {
 
 function MunicipalitySummary(props: Props) {
   const { print } = props;
-  const munName = useAppSelector((state) => state.data.sidebarFilters.selectedMunicipality);
+  const munName = useAppSelector((state) => state.data.selectedMunicipality);
   const geoid = useAppSelector((state) => state.data.selectedId);
 
-  const { data } = useGetMunicipalityTractDataQuery(geoid);
+  const { data } = useGetBoundaryTractDataQuery(geoid);
 
   if (!data) return <></>;
 

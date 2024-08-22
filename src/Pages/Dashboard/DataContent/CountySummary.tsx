@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
 import { TitleWrapper } from './consts';
 import { useAppSelector } from '../../../redux/hooks';
-import { useGetCountyTractDataQuery } from '../../../redux/services/ipd';
+import { useGetBoundaryTractDataQuery } from '../../../redux/services/ipd';
 
 interface Props {
   print: boolean;
@@ -10,7 +10,7 @@ interface Props {
 function CountySummary(props: Props) {
   const { print } = props;
   const countyId = useAppSelector((state) => state.data.selectedId);
-  const { data } = useGetCountyTractDataQuery(countyId);
+  const { data } = useGetBoundaryTractDataQuery(countyId);
 
   if (!data) return <></>;
 
