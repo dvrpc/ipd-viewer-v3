@@ -9,6 +9,7 @@ import {
   youthBreakdown,
 } from './consts';
 import { BASE_URL } from '../../../../consts';
+import { useState } from 'react';
 
 const Item = styled(Card)(({ theme }) => ({
   backgroundColor: theme.palette.primary.light,
@@ -65,13 +66,14 @@ const indicatorContentMap = {
 } as unknown as Record<IndicatorLabels, JSX.Element>;
 
 function IndicatorExpandableContent(props: Props) {
+  const [showPadding, setShowPadding] = useState(false);
   const { label, open } = props;
 
   const content = indicatorContentMap[label];
 
   return (
-    <Grid key={label} item xs={12} sx={{ paddingTop: `0px ${!open && '!important'}` }}>
-      <Collapse in={open}>
+    <Grid key={label} item xs={12} sx={{ paddingTop: `0px ${!showPadding && '!important'}` }}>
+      <Collapse in={open} onEnter={() => setShowPadding(true)} onExited={() => setShowPadding(false)}>
         <Item>{content}</Item>
       </Collapse>
     </Grid>
