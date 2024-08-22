@@ -10,18 +10,26 @@ import { Entries } from '../../types';
 import printoutMapUrl from '../../assets/images/printout_map.png';
 import MunicipalitySummary from '../../Pages/Dashboard/DataContent/MunicipalitySummary';
 import CountySummary from '../../Pages/Dashboard/DataContent/CountySummary';
+import { useGetBoundaryTractDataQuery } from '../../redux/services/ipd';
 
 export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref) {
   const tractData = useAppSelector((state) => state.data.selectedTractData);
   const selectedLayer = useAppSelector((state) => state.data.selectedLayer);
+  const selectedId = useAppSelector((state) => state.data.selectedId);
+
+  const { data } = useGetBoundaryTractDataQuery(selectedId);
 
   const summaryMap = {
-    'Census Tracts': <TractSummary tractData={tractData[0]} print={true} />,
-    Municipalities: <MunicipalitySummary tractData={tractData} print={true} />,
-    Counties: <CountySummary tractData={tractData} print={true} />,
+    tract: <TractSummary tractData={tractData} print={true} />,
+    municipality: <MunicipalitySummary print={true} />,
+    county: <CountySummary print={true} />,
   };
 
-  if (tractData.length === 0) return <></>;
+  const isTract = selectedLayer === 'tract';
+  let tableData = isTract ? [tractData] : data;
+
+  if (selectedId === '' || !tableData) return <></>;
+
   return (
     <Box ref={ref} className="print-container" margin={0} padding={0}>
       <img src={printoutMapUrl} alt="ipd map" width="100%" height={450} />
@@ -49,20 +57,20 @@ export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref
       <br />
       {summaryMap[selectedLayer]}
       <div className="page-break" />
-      {tractData.length === 1 && (
+      {selectedLayer === 'tract' && (
         <>
           <IndicatorChartGrid tractData={tractData} expandable={false} />
           <div className="page-break" />
         </>
       )}
       {/* <TractTableGroup tractData={tractData} print={true} /> */}
-      {tractData.map((tract, index) => (
+      {tableData.map((tract, index) => (
         <Fragment key={index}>
           <Box key={index + '_' + tract.geoid20} paddingBottom={1}>
             <Box paddingX={1} display="flex" justifyContent="space-between">
               <Box display="flex">
                 <Typography variant="h3" fontWeight={700}>
-                  {`${index + 1}/${tractData.length}`}&nbsp;
+                  {`${index + 1}/${tableData.length}`}&nbsp;
                 </Typography>
                 <Typography variant="h3">{`| Census Tract: ${tract.name}`}</Typography>
               </Box>

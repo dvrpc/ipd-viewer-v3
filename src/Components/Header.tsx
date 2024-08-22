@@ -23,7 +23,7 @@ function Header() {
   const dispatch = useDispatch();
   const location = useLocation();
   const navigate = useNavigate();
-  const tractData = useAppSelector((state) => state.data.selectedTractData);
+  const selectedId = useAppSelector((state) => state.data.selectedId);
   const isHome = location.pathname === '/';
 
   const handleClick = (route: string) => {
@@ -66,7 +66,7 @@ function Header() {
           </StyledButton>
         ) : (
           <Box>
-            {tractData.length > 0 && <PrintComponent />}
+            {selectedId !== '' && <PrintComponent />}
             <StyledButton onClick={() => handleClick('/')} variant="contained">
               <HomeIcon />
               <Typography marginLeft={1} variant="body1">
