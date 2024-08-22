@@ -41,13 +41,6 @@ export function DataContent() {
   };
 
   const getContentToDisplay = () => {
-    if (isLoading) {
-      return (
-        <Box display="flex" justifyContent="center">
-          <CircularProgress />
-        </Box>
-      );
-    }
     if (selectedLayer === 'tract') {
       return isChart ? (
         <IndicatorChartGrid tractData={tractData} expandable={true} />
@@ -55,6 +48,13 @@ export function DataContent() {
         <TractIndicatorTable tractData={tractData} />
       );
     } else {
+      if (isLoading) {
+        return (
+          <Box display="flex" justifyContent="center">
+            <CircularProgress />
+          </Box>
+        );
+      }
       return <TractTableGroup />;
     }
   };

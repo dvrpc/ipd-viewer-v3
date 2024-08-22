@@ -163,8 +163,6 @@ function MapboxMap() {
     const map = mapRef.current;
     if (!map) return;
 
-    console.log(coordinates[0]);
-
     const bounds = coordinates.reduce(
       function (bounds: LngLatBounds, coord: LngLat) {
         return bounds.extend(coord);
@@ -266,7 +264,6 @@ function MapboxMap() {
 
     closeSidebar();
 
-    debugger;
     // @ts-expect-error: Type detected as geometry but oddly cannot see coordinates property
     let coordinates = feature.geometry.coordinates[0];
     if (coordinates[0].length > 2) {
