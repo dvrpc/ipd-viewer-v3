@@ -25,7 +25,7 @@ export const ipdApi = createApi({
         const state = getState() as RootState;
         const layer = state.data.selectedLayer;
         const query =
-          layer === 'Municipalities'
+          layer === 'municipality'
             ? `query?where='${id}'+in+(mcdgeo1%2C+mcdgeo2%2C+mcdgeo3)&returnGeometry=false&outFields=*&SR=4236&geometryPrecision=9&f=json`
             : `query?where=co_name%3D'${id}'&returnGeometry=false&outFields=*&SR=4236&geometryPrecision=9&f=json`;
 

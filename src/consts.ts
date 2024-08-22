@@ -4,8 +4,8 @@ import {
   IndicatorIds,
   IndicatorInfo,
   IndicatorLabels,
-  MapOptions,
-  SourceLayerOptions,
+  BoundaryTypeLabels,
+  BoundaryTypes,
 } from './types';
 
 export const HEADER_HEIGHT = 60;
@@ -90,19 +90,19 @@ export const indicatorAbbreviationsMap = {
   y: 'Youth',
 } as Record<string, IndicatorLabels>;
 
-export const mapOptions: MapOptions[] = ['Census Tracts', 'Municipalities', 'Counties'];
+export const mapOptions: BoundaryTypeLabels[] = ['Census Tracts', 'Municipalities', 'Counties'];
 
-export const mapOptionLayerMap = {
-  'Census Tracts': 'ipd-fill',
-  Municipalities: 'municipality-fill',
-  Counties: 'county-fill',
-};
+export const boundaryTypeLabelToValue = {
+  'Census Tracts': 'tract',
+  Municipalities: 'municipality',
+  Counties: 'county',
+} as Record<BoundaryTypeLabels, BoundaryTypes>;
 
-export const sourceLayerMapOptionMap = {
-  'ipd-fill': 'Census Tracts',
-  municipalities: 'Municipalities',
+export const boundaryTypeValueToLabel = {
+  tract: 'Census Tracts',
+  municipality: 'Municipalities',
   county: 'Counties',
-} as Record<SourceLayerOptions, MapOptions>;
+} as Record<BoundaryTypes, BoundaryTypeLabels>;
 
 export const censusVariableMap = {
   B02001_003E: 'rm_blk_est',
@@ -139,3 +139,9 @@ export const censusVariableMap = {
 export const emptyCensusBreakdown = Object.fromEntries(
   Object.values(censusVariableMap).map((field) => [field as CensusTranslatedVariables, 0]),
 ) as CensusBreakdown;
+
+// did not like the plural of the remote source
+export const boundaryTypeSourceLayerLookup = {
+  municipality: 'municipalities',
+  county: 'county',
+} as Record<BoundaryTypes, string>;

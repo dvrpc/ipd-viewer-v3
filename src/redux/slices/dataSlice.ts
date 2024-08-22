@@ -1,10 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
-import { IpdTractData, IndicatorIds, MapOptions, SidebarOptions } from '../../types';
+import { IpdTractData, IndicatorIds, SidebarOptions, BoundaryTypes } from '../../types';
 
 interface DataState {
   isChart: boolean;
-  selectedLayer: MapOptions;
+  selectedLayer: BoundaryTypes;
   selectedTractData: IpdTractData;
   selectedId: string;
   selectedMunicipality: string;
@@ -12,14 +12,14 @@ interface DataState {
     selectedContent: SidebarOptions;
     selectedIndicator: IndicatorIds;
     selectedIndicatorPrevious: IndicatorIds;
-    selectedMapOption: MapOptions;
-    selectedMapOptionPrevious: MapOptions | '';
+    selectedBoundaryType: BoundaryTypes;
+    selectedBoundaryTypePrevious: BoundaryTypes | '';
   };
 }
 
 const initialState: DataState = {
   isChart: true,
-  selectedLayer: 'Census Tracts',
+  selectedLayer: 'tract',
   selectedTractData: {} as IpdTractData,
   selectedId: '',
   selectedMunicipality: '',
@@ -27,8 +27,8 @@ const initialState: DataState = {
     selectedContent: '',
     selectedIndicator: 'ipd_default',
     selectedIndicatorPrevious: '',
-    selectedMapOption: 'Census Tracts',
-    selectedMapOptionPrevious: '',
+    selectedBoundaryType: 'tract',
+    selectedBoundaryTypePrevious: '',
   },
 };
 
@@ -54,11 +54,11 @@ export const dataSlice = createSlice({
         selectedId: action.payload,
       };
     },
-    setSelectedLayer: (state, action: PayloadAction<MapOptions>) => {
+    setSelectedLayer: (state, action: PayloadAction<BoundaryTypes>) => {
       return {
         ...state,
         selectedLayer: action.payload,
-        isChart: action.payload === 'Census Tracts',
+        isChart: action.payload === 'tract',
       };
     },
 
@@ -81,13 +81,13 @@ export const dataSlice = createSlice({
         },
       };
     },
-    setSelectedMapOption: (state, action: PayloadAction<MapOptions>) => {
+    setSelectedBoundaryType: (state, action: PayloadAction<BoundaryTypes>) => {
       return {
         ...state,
         sidebarFilters: {
           ...state.sidebarFilters,
-          selectedMapOptionPrevious: state.sidebarFilters.selectedMapOption,
-          selectedMapOption: action.payload,
+          selectedBoundaryTypePrevious: state.sidebarFilters.selectedBoundaryType,
+          selectedBoundaryType: action.payload,
         },
       };
     },
@@ -111,7 +111,7 @@ export const {
   setSelectedLayer,
   setSelectedContent,
   setSelectedIndicator,
-  setSelectedMapOption,
+  setSelectedBoundaryType,
   setSelectedMunicipality,
   resetState,
 } = dataSlice.actions;

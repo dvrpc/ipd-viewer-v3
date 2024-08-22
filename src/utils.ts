@@ -14,7 +14,7 @@ export function showMapErrorToast(e: mapboxgl.ErrorEvent & mapboxgl.EventData) {
       // @ts-expect-error: Unreachable code error
       unparsedUrl = e.error.url;
     } else {
-      if (e.source.data) {
+      if (e.source?.data) {
         unparsedUrl = e.source.data;
       }
     }

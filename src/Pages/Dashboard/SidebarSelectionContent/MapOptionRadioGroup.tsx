@@ -1,33 +1,35 @@
-import { Box, FormControlLabel, Radio, RadioGroup } from '@mui/material';
+import { Box, FormControl, FormControlLabel, Radio, RadioGroup } from '@mui/material';
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks';
-import { MapOptions } from '../../../types';
-import { mapOptions } from '../../../consts';
-import { setSelectedMapOption } from '../../../redux/slices/dataSlice';
+import { BoundaryTypeLabels } from '../../../types';
+import { boundaryTypeLabelToValue, boundaryTypeValueToLabel, mapOptions } from '../../../consts';
+import { setSelectedBoundaryType } from '../../../redux/slices/dataSlice';
 
 function MapOptionRadioGroup() {
   const dispatch = useAppDispatch();
-  const selectedMapOption = useAppSelector((state) => state.data.sidebarFilters.selectedMapOption);
+  const selectedBoundaryType = useAppSelector((state) => state.data.sidebarFilters.selectedBoundaryType);
 
-  const handleSelect = (mapOption: MapOptions) => {
-    dispatch(setSelectedMapOption(mapOption));
+  const handleSelect = (mapOption: BoundaryTypeLabels) => {
+    dispatch(setSelectedBoundaryType(boundaryTypeLabelToValue[mapOption]));
   };
 
   return (
     <Box paddingLeft={2}>
-      <RadioGroup
-        aria-labelledby="demo-radio-buttons-group-label"
-        defaultValue={selectedMapOption}
-        name="radio-buttons-group"
-      >
-        {mapOptions.map((value) => (
-          <FormControlLabel
-            key={value}
-            label={value}
-            value={value}
-            control={<Radio onClick={() => handleSelect(value)} />}
-          />
-        ))}
-      </RadioGroup>
+      <FormControl>
+        <RadioGroup
+          aria-labelledby="demo-radio-buttons-group-label"
+          value={boundaryTypeValueToLabel[selectedBoundaryType]}
+          name="radio-buttons-group"
+        >
+          {mapOptions.map((value) => (
+            <FormControlLabel
+              key={value}
+              label={value}
+              value={value}
+              control={<Radio onClick={() => handleSelect(value)} />}
+            />
+          ))}
+        </RadioGroup>
+      </FormControl>
     </Box>
   );
 }

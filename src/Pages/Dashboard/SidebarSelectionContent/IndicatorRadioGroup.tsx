@@ -1,4 +1,4 @@
-import { Box, FormControlLabel, Radio, RadioGroup, Typography } from '@mui/material';
+import { Box, FormControl, FormControlLabel, Radio, RadioGroup, Typography } from '@mui/material';
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks';
 import { Entries, IndicatorIds } from '../../../types';
 import { DRAWER_WIDTH, indicatorOptionMap } from '../../../consts';
@@ -53,24 +53,26 @@ function IndicatorRadioGroup() {
 
   return (
     <Box paddingLeft={2}>
-      <RadioGroup
-        aria-labelledby="demo-radio-buttons-group-label"
-        defaultValue={selectedIndicator}
-        name="radio-buttons-group"
-      >
-        {indicatorOptionMapEntries.map(([id, info]) => {
-          return (
-            <Box key={id} display="flex" justifyContent="space-between">
-              <FormControlLabel label={info.label} value={id} control={<Radio onClick={() => handleSelect(id)} />} />
-              <Box display="flex" alignItems="center" gap={1} paddingRight={2}>
-                {info.ej && ejIcon}
-                {info.title6 && title6Icon}
-                {info.additional && additionalIcon}
+      <FormControl>
+        <RadioGroup
+          aria-labelledby="demo-radio-buttons-group-label"
+          value={selectedIndicator}
+          name="radio-buttons-group"
+        >
+          {indicatorOptionMapEntries.map(([id, info]) => {
+            return (
+              <Box key={id} display="flex" justifyContent="space-between">
+                <FormControlLabel label={info.label} value={id} control={<Radio onClick={() => handleSelect(id)} />} />
+                <Box display="flex" alignItems="center" gap={1} paddingRight={2}>
+                  {info.ej && ejIcon}
+                  {info.title6 && title6Icon}
+                  {info.additional && additionalIcon}
+                </Box>
               </Box>
-            </Box>
-          );
-        })}
-      </RadioGroup>
+            );
+          })}
+        </RadioGroup>
+      </FormControl>
       <Box
         display="flex"
         flexDirection="column"

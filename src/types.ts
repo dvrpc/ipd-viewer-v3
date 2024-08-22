@@ -26,8 +26,8 @@ export type IndicatorIds =
   | 'disabled'
   | 'low_income';
 
-export type LayerOptions = 'ipd-fill' | 'municipality-fill' | 'county-fill';
-export type SourceLayerOptions = 'ipd-fill' | 'municipalities' | 'county';
+export type LayerOptions = 'tract-fill' | 'municipality-fill' | 'county-fill';
+export type BoundaryTypes = 'tract' | 'municipality' | 'county';
 
 export interface IndicatorInfo {
   label: IndicatorLabels;
@@ -35,7 +35,7 @@ export interface IndicatorInfo {
   title6: boolean;
   additional: boolean;
 }
-export type MapOptions = 'Census Tracts' | 'Municipalities' | 'Counties';
+export type BoundaryTypeLabels = 'Census Tracts' | 'Municipalities' | 'Counties';
 
 export interface SourceMap {
   [key: string]: AnySourceData;

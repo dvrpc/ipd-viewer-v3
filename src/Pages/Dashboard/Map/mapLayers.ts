@@ -1,5 +1,5 @@
 import { AnyLayer } from 'mapbox-gl';
-import { IndicatorIds, LayerMap, SourceLayerOptions } from '../../../types';
+import { BoundaryTypes, IndicatorIds, LayerMap } from '../../../types';
 // default layers - everything that needs to be visible/interactive on load
 
 const ipdScoreFields = {
@@ -34,7 +34,7 @@ function getIpdClassLayer(id: string, field: string, visible: boolean): AnyLayer
   };
 }
 
-function getLayers(initialLayer: SourceLayerOptions, initialIndicator: IndicatorIds): LayerMap {
+function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds): LayerMap {
   const layers: LayerMap = {
     ipd_score: {
       id: 'ipd_default',
@@ -109,8 +109,8 @@ function getLayers(initialLayer: SourceLayerOptions, initialIndicator: Indicator
     layers[field] = getIpdClassLayer(id, field, id === initialIndicator);
   });
 
-  layers['ipd-fill'] = {
-    id: 'ipd-fill',
+  layers['tract-fill'] = {
+    id: 'tract-fill',
     type: 'fill',
     source: 'ipd',
     paint: {
@@ -118,12 +118,12 @@ function getLayers(initialLayer: SourceLayerOptions, initialIndicator: Indicator
       'fill-opacity': 0.0,
     },
     layout: {
-      visibility: initialLayer === 'ipd-fill' ? 'visible' : 'none',
+      visibility: initialLayer === 'tract' ? 'visible' : 'none',
     },
     filter: ['>', 'tot_pp', 0],
   };
-  layers['ipd-outline'] = {
-    id: 'ipd-outline',
+  layers['tract-outline'] = {
+    id: 'tract-outline',
     type: 'line',
     source: 'ipd',
     paint: {
@@ -139,8 +139,8 @@ function getLayers(initialLayer: SourceLayerOptions, initialIndicator: Indicator
     },
     filter: ['>', 'tot_pp', 0],
   };
-  layers['ipd-click'] = {
-    id: 'ipd-click',
+  layers['tract-click'] = {
+    id: 'tract-click',
     type: 'fill',
     source: 'ipd',
     paint: {
@@ -162,7 +162,7 @@ function getLayers(initialLayer: SourceLayerOptions, initialIndicator: Indicator
       'fill-opacity': 0.0,
     },
     layout: {
-      visibility: initialLayer === 'municipalities' ? 'visible' : 'none',
+      visibility: initialLayer === 'municipality' ? 'visible' : 'none',
     },
   };
   layers['municipality-outline'] = {

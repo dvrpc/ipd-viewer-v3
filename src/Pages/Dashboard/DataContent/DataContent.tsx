@@ -10,6 +10,7 @@ import { setIsChart } from '../../../redux/slices/dataSlice';
 import IndicatorChartKey from './IndicatorChartKey';
 import TractIndicatorTable from './TractIndicatorTable';
 import { useGetBoundaryTractDataQuery } from '../../../redux/services/ipd';
+import { BoundaryTypes } from '../../../types';
 
 const ScrollableDataContent = styled(Box)(({ theme }) => ({
   ...theme.typography.body2,
@@ -30,10 +31,10 @@ export function DataContent() {
   const dispatch = useAppDispatch();
 
   const summaryMap = {
-    'Census Tracts': <TractSummary tractData={tractData} print={false} />,
-    Municipalities: <MunicipalitySummary print={false} />,
-    Counties: <CountySummary print={false} />,
-  };
+    tract: <TractSummary tractData={tractData} print={false} />,
+    municipality: <MunicipalitySummary print={false} />,
+    county: <CountySummary print={false} />,
+  } as Record<BoundaryTypes, JSX.Element>;
 
   const handleToggle = () => {
     dispatch(setIsChart(!isChart));
@@ -47,7 +48,7 @@ export function DataContent() {
         </Box>
       );
     }
-    if (selectedLayer === 'Census Tracts') {
+    if (selectedLayer === 'tract') {
       return isChart ? (
         <IndicatorChartGrid tractData={tractData} expandable={true} />
       ) : (
@@ -64,7 +65,7 @@ export function DataContent() {
         <ViewSwitch
           handleToggle={handleToggle}
           value={isChart ? 'chart' : 'table'}
-          untoggleable={selectedLayer !== 'Census Tracts'}
+          untoggleable={selectedLayer !== 'tract'}
         />
         {summaryMap[selectedLayer]}
         {isChart && <IndicatorChartKey />}

@@ -3,18 +3,17 @@ import mapboxgl, { LngLat, LngLatBounds, Map, NavigationControl } from 'mapbox-g
 import { Box } from '@mui/material';
 import sources from './mapSources';
 import getLayers from './mapLayers';
-import { MouseEvent, IpdTractData, SourceLayerOptions, BoundaryData, IndicatorIds, MapOptions } from '../../../types';
+import { MouseEvent, IpdTractData, BoundaryData, IndicatorIds, BoundaryTypes } from '../../../types';
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks';
 import {
-  setSelectedMapOption,
   setSelectedMunicipality,
   setSelectedContent,
   setSelectedIndicator,
   setSelectedId,
   setSelectedTractData,
   setSelectedLayer,
+  setSelectedBoundaryType,
 } from '../../../redux/slices/dataSlice';
-import { mapOptionLayerMap, sourceLayerMapOptionMap } from '../../../consts';
 import { decodeSearchParams, encodeSearchParams } from './utils';
 import '../../../index.css';
 import RemoveSelectionPopup from './RemoveSelectionPopup';
@@ -22,6 +21,7 @@ import Legend from './Legend';
 import { useSearchParams } from 'react-router-dom';
 import { showMapErrorToast } from '../../../utils';
 import { geocoder, tooltip } from './consts';
+import { boundaryTypeSourceLayerLookup } from '../../../consts';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -56,42 +56,13 @@ function MapboxMap() {
     _setSearchParams(params);
   };
 
-  const _setSelectedLayer = (layer: MapOptions) => {
+  const _setSelectedLayer = (layer: BoundaryTypes) => {
     selectedLayerRef.current = layer;
     dispatch(setSelectedLayer(layer));
   };
 
   const closeSidebar = () => {
     dispatch(setSelectedContent(''));
-  };
-
-  //TODO: refacotr
-  const handleRemoveSelection = () => {
-    const map = mapRef.current;
-    if (!map) return;
-    setClickId('');
-    dispatch(setSelectedTractData({} as IpdTractData));
-    dispatch(setSelectedId(''));
-    map.removeFeatureState({
-      source: 'ipd',
-    });
-    map.removeFeatureState({
-      source: 'boundaries',
-      sourceLayer: 'municipalities',
-    });
-    map.removeFeatureState({
-      source: 'boundaries',
-      sourceLayer: 'county',
-    });
-    map.setLayoutProperty('ipd-click', 'visibility', 'none');
-    map.setLayoutProperty('municipality-click', 'visibility', 'none');
-    map.setLayoutProperty('county-click', 'visibility', 'none');
-    map.fitBounds([
-      [-76.09405517578125, 39.49211914385648],
-      [-74.32525634765625, 40.614734298694216],
-    ]);
-    setSearchParams(new URLSearchParams());
-    closeSidebar();
   };
 
   const resetFeatureStates = () => {
@@ -109,17 +80,37 @@ function MapboxMap() {
       sourceLayer: 'county',
     });
   };
+  //TODO: refacotr
+  const handleRemoveSelection = () => {
+    const map = mapRef.current;
+    if (!map) return;
+    setClickId('');
+    dispatch(setSelectedTractData({} as IpdTractData));
+    dispatch(setSelectedId(''));
 
-  const setHover = (hover: boolean, layer: string) => {
+    resetFeatureStates();
+
+    map.setLayoutProperty('tract-click', 'visibility', 'none');
+    map.setLayoutProperty('municipality-click', 'visibility', 'none');
+    map.setLayoutProperty('county-click', 'visibility', 'none');
+    map.fitBounds([
+      [-76.09405517578125, 39.49211914385648],
+      [-74.32525634765625, 40.614734298694216],
+    ]);
+    setSearchParams(new URLSearchParams());
+    closeSidebar();
+  };
+
+  const setHover = (hover: boolean, layer: BoundaryTypes) => {
     const map = mapRef.current;
     if (!map) return;
 
-    const isDefaultLayer = layer === 'ipd-fill';
+    const isDefaultLayer = layer === 'tract';
 
     map.setFeatureState(
       {
         source: isDefaultLayer ? 'ipd' : 'boundaries',
-        ...(!isDefaultLayer && { sourceLayer: layer }),
+        ...(!isDefaultLayer && { sourceLayer: boundaryTypeSourceLayerLookup[layer] }),
         id: hoverIdRef.current,
       },
       { hover: hover },
@@ -128,7 +119,7 @@ function MapboxMap() {
 
   const populateDataFromBoundarySelection = (
     selected: boolean,
-    layer: string,
+    layer: BoundaryTypes,
     properties: BoundaryData,
     id?: string,
   ) => {
@@ -138,13 +129,13 @@ function MapboxMap() {
     map.setFeatureState(
       {
         source: 'boundaries',
-        sourceLayer: layer,
+        sourceLayer: boundaryTypeSourceLayerLookup[layer],
         id: id ? id : hoverIdRef.current,
       },
       { selected: selected },
     );
 
-    if (layer === 'municipalities') {
+    if (layer === 'municipality') {
       dispatch(setSelectedMunicipality(properties.name));
       dispatch(setSelectedId(properties.geoid));
     } else {
@@ -207,7 +198,7 @@ function MapboxMap() {
     setLoaded(true);
   };
 
-  const hoverGeoFill = (e: MouseEvent, layer: SourceLayerOptions) => {
+  const hoverGeoFill = (e: MouseEvent, layer: BoundaryTypes) => {
     if (!e.features) return;
     const map = mapRef.current;
     if (!map) return;
@@ -225,16 +216,16 @@ function MapboxMap() {
       const ipdData = e.features[0].properties;
       if (!ipdData) return;
 
-      const isDefaultLayer = layer === 'ipd-fill';
+      const isDefaultLayer = layer === 'tract';
       const primaryText: string = isDefaultLayer
         ? ipdData.namelsad
-        : layer === 'municipalities'
+        : layer === 'municipality'
           ? ipdData.name
           : ipdData.name + ' County';
 
       const secondaryText: string = isDefaultLayer
         ? ipdData.mun1
-        : layer === 'municipalities'
+        : layer === 'municipality'
           ? ipdData.cty + ' County'
           : '';
 
@@ -248,7 +239,7 @@ function MapboxMap() {
 
   // When the mouse leaves the state-fill layer, update the feature state of the
   // previously hovered feature.
-  const leaveGeoFill = (layer: string) => {
+  const leaveGeoFill = (layer: BoundaryTypes) => {
     const map = mapRef.current;
     if (!map) return;
 
@@ -262,12 +253,12 @@ function MapboxMap() {
     setHoverId('');
   };
 
-  const clickFill = (e: MouseEvent, layer: SourceLayerOptions) => {
+  const clickFill = (e: MouseEvent, layer: BoundaryTypes) => {
     if (!e.features?.length) return;
     const map = mapRef.current;
     if (!map) return;
 
-    const isDefaultLayer = layer === 'ipd-fill';
+    const isDefaultLayer = layer === 'tract';
     const feature = e.features[0];
     const featureId: string = '' + feature.id;
 
@@ -293,11 +284,11 @@ function MapboxMap() {
       setSearchParams(newSearchParams);
     }
 
-    const layerId = isDefaultLayer ? 'ipd-click' : layer === 'municipalities' ? 'municipality-click' : 'county-click';
+    const layerId = layer + '-click';
     map.setLayoutProperty(layerId, 'visibility', 'visible');
 
-    if (sourceLayerMapOptionMap[layer] !== selectedLayerRef.current) {
-      _setSelectedLayer(sourceLayerMapOptionMap[layer]);
+    if (layer !== selectedLayerRef.current) {
+      _setSelectedLayer(layer);
       setSelectedTractData({} as IpdTractData);
     }
 
@@ -336,19 +327,19 @@ function MapboxMap() {
       map.addControl(new NavigationControl());
       // mapboxMap.addControl(new CustomNavigationControl());
 
-      const paramLayer = searchParams.get('layer') as SourceLayerOptions;
+      const paramLayer = searchParams.get('layer') as BoundaryTypes;
       const initialIndicator = searchParams.get('indicator') as IndicatorIds;
       if (
-        (paramLayer === 'municipalities' || paramLayer === 'county') &&
-        sidebarFilters.selectedMapOptionPrevious === ''
+        (paramLayer === 'municipality' || paramLayer === 'county') &&
+        sidebarFilters.selectedBoundaryTypePrevious === ''
       ) {
-        dispatch(setSelectedMapOption(sourceLayerMapOptionMap[paramLayer]));
+        dispatch(setSelectedBoundaryType(paramLayer));
       }
 
       if (initialIndicator) {
         dispatch(setSelectedIndicator(initialIndicator));
       }
-      const layers = getLayers(paramLayer ? paramLayer : 'ipd-fill', initialIndicator);
+      const layers = getLayers(paramLayer ? paramLayer : 'tract', initialIndicator);
 
       for (const source in sources) map.addSource(source, sources[source]);
       for (const layer in layers) {
@@ -356,14 +347,14 @@ function MapboxMap() {
         map.addLayer(layers[layer], beforeId);
       }
 
-      map.on('mousemove', 'ipd-fill', (e) => hoverGeoFill(e, 'ipd-fill'));
-      map.on('mouseleave', 'ipd-fill', () => leaveGeoFill('ipd-fill'));
-      map.on('mousemove', 'municipality-fill', (e) => hoverGeoFill(e, 'municipalities'));
-      map.on('mouseleave', 'municipality-fill', () => leaveGeoFill('municipalities'));
+      map.on('mousemove', 'tract-fill', (e) => hoverGeoFill(e, 'tract'));
+      map.on('mouseleave', 'tract-fill', () => leaveGeoFill('tract'));
+      map.on('mousemove', 'municipality-fill', (e) => hoverGeoFill(e, 'municipality'));
+      map.on('mouseleave', 'municipality-fill', () => leaveGeoFill('municipality'));
       map.on('mousemove', 'county-fill', (e) => hoverGeoFill(e, 'county'));
       map.on('mouseleave', 'county-fill', () => leaveGeoFill('county'));
-      map.on('click', 'ipd-fill', (e) => clickFill(e, 'ipd-fill'));
-      map.on('click', 'municipality-fill', (e) => clickFill(e, 'municipalities'));
+      map.on('click', 'tract-fill', (e) => clickFill(e, 'tract'));
+      map.on('click', 'municipality-fill', (e) => clickFill(e, 'municipality'));
       map.on('click', 'county-fill', (e) => clickFill(e, 'county'));
       map.once('idle', () => setMapFromUrlParams());
 
@@ -386,23 +377,25 @@ function MapboxMap() {
   const updateMapForSelectionChange = useCallback(() => {
     if (!mapRef.current) return;
 
-    const previousMapOption = sidebarFilters.selectedMapOptionPrevious;
-    if (previousMapOption === '') return;
+    const currentBoundaryType = sidebarFilters.selectedBoundaryType;
+    const previousBoundaryType = sidebarFilters.selectedBoundaryTypePrevious;
+
+    if (previousBoundaryType === '') return;
 
     const map = mapRef.current;
-    map.setLayoutProperty(mapOptionLayerMap[previousMapOption], 'visibility', 'none');
-    map.setLayoutProperty(mapOptionLayerMap[sidebarFilters.selectedMapOption], 'visibility', 'visible');
-    map.setLayoutProperty(mapOptionLayerMap[previousMapOption].split('-')[0] + '-click', 'visibility', 'none');
+    map.setLayoutProperty(previousBoundaryType + '-fill', 'visibility', 'none');
+    map.setLayoutProperty(currentBoundaryType + '-fill', 'visibility', 'visible');
+    map.setLayoutProperty(previousBoundaryType + '-click', 'visibility', 'none');
 
-    const previousDefaultLayer = sidebarFilters.selectedMapOptionPrevious === 'Census Tracts';
+    const previousDefaultLayer = previousBoundaryType === 'tract';
 
     map.removeFeatureState({
       source: previousDefaultLayer ? 'ipd' : 'boundaries',
       ...(!previousDefaultLayer && {
-        sourceLayer: sidebarFilters.selectedMapOptionPrevious === 'Municipalities' ? 'municipalities' : 'county',
+        sourceLayer: boundaryTypeSourceLayerLookup[previousBoundaryType],
       }),
     });
-  }, [mapRef, sidebarFilters.selectedMapOption, sidebarFilters.selectedMapOptionPrevious]);
+  }, [mapRef, sidebarFilters.selectedBoundaryType, sidebarFilters.selectedBoundaryTypePrevious]);
 
   useEffect(() => {
     updateLayerVisibilityForIndicatorChange();
@@ -410,7 +403,7 @@ function MapboxMap() {
 
   useEffect(() => {
     updateMapForSelectionChange();
-  }, [sidebarFilters.selectedMapOption, updateMapForSelectionChange]);
+  }, [sidebarFilters.selectedBoundaryType, updateMapForSelectionChange]);
 
   return (
     <>
