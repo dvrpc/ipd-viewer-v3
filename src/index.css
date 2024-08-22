@@ -378,11 +378,13 @@ body {
   display: inline-block;
   background: #ed4337;
   width: 28px;
+  text-align: center;
   font-size: 24px;
 }
 
 .map-error-toast-close:hover {
   background: #f77e75;
+
   border-radius: 4px;
   color: #fff;
 }

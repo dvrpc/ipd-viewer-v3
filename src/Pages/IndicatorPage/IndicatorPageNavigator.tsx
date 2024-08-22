@@ -4,7 +4,7 @@ import MapIcon from '@mui/icons-material/Map';
 import HomeIcon from '@mui/icons-material/Home';
 import TableChartIcon from '@mui/icons-material/TableChart';
 import { StyledCard } from '../consts';
-import LinkButton from '../LinkButton';
+import LinkButton from '../../Components/LinkButton';
 
 function LandingPageNavigator() {
   const navigate = useNavigate();
@@ -21,9 +21,7 @@ function LandingPageNavigator() {
   return (
     <StyledCard>
       <Box display="flex" marginTop={2} flexDirection="column" gap={1.5} paddingX={2}>
-        <Typography variant="h2">
-          IPD Indicators
-        </Typography>
+        <Typography variant="h2">IPD Indicators</Typography>
         <Link variant="h3" href="#concentrations">
           Concentrations of Populations Identified for Equity Analyses
         </Link>
@@ -59,20 +57,20 @@ function LandingPageNavigator() {
         <LinkButton
           Icon={MapIcon}
           handleClick={() => handleClick('/map')}
-          title='VIEW MAP'
-          description='Explore IPD Scoring and Analysis'
+          title="VIEW MAP"
+          description="Explore IPD Scoring and Analysis"
         />
         <LinkButton
           Icon={HomeIcon}
           handleClick={() => handleClick('/')}
-          title='Home'
-          description='Application Info (Placeholder)'
+          title="Home"
+          description="Application Info (Placeholder)"
         />
         <LinkButton
           Icon={TableChartIcon}
           handleClick={handleDataDownloadClick}
-          title='DATA DOWNLOAD'
-          description='Access and download the data'
+          title="DATA DOWNLOAD"
+          description="Access and download the data"
         />
       </Box>
     </StyledCard>
