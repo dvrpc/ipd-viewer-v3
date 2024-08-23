@@ -5,32 +5,16 @@ import { DRAWER_WIDTH, indicatorOptionMap } from '../../../consts';
 import { setSelectedIndicator } from '../../../redux/slices/dataSlice';
 import { useSearchParams } from 'react-router-dom';
 import { decodeSearchParams, encodeSearchParams } from '../Map/utils';
+import EJ from '../../../assets/images/EJ.svg';
+import VI from '../../../assets/images/VI.svg';
+import Additional from '../../../assets/images/Additional.svg';
+
 
 const CIRCLE_RADIUS = 12;
 
-const iconColorMap = {
-  ej: 'green',
-  title6: 'blue',
-  additional: 'gray',
-};
-
-const ejIcon = (
-  <svg width={CIRCLE_RADIUS * 2} height={CIRCLE_RADIUS * 2}>
-    <circle r={CIRCLE_RADIUS} cx={CIRCLE_RADIUS} cy={CIRCLE_RADIUS} fill={iconColorMap['ej']}></circle>
-  </svg>
-);
-
-const title6Icon = (
-  <svg width={CIRCLE_RADIUS * 2} height={CIRCLE_RADIUS * 2}>
-    <circle r={CIRCLE_RADIUS} cx={CIRCLE_RADIUS} cy={CIRCLE_RADIUS} fill={iconColorMap['title6']}></circle>
-  </svg>
-);
-
-const additionalIcon = (
-  <svg width={CIRCLE_RADIUS * 2} height={CIRCLE_RADIUS * 2}>
-    <circle r={CIRCLE_RADIUS} cx={CIRCLE_RADIUS} cy={CIRCLE_RADIUS} fill={iconColorMap['additional']}></circle>
-  </svg>
-);
+const ejIcon = <img src={EJ} alt='environmental justice icon' height={CIRCLE_RADIUS * 2} />
+const title6Icon = <img src={VI} alt='environmental justice icon' height={CIRCLE_RADIUS * 2} />
+const additionalIcon = <img src={Additional} alt='additional icon' height={CIRCLE_RADIUS * 2} />
 
 function IndicatorRadioGroup() {
   const dispatch = useAppDispatch();
@@ -53,7 +37,7 @@ function IndicatorRadioGroup() {
 
   return (
     <Box paddingLeft={2}>
-      <FormControl>
+      <FormControl fullWidth>
         <RadioGroup
           aria-labelledby="demo-radio-buttons-group-label"
           value={selectedIndicator}
@@ -61,7 +45,7 @@ function IndicatorRadioGroup() {
         >
           {indicatorOptionMapEntries.map(([id, info]) => {
             return (
-              <Box key={id} display="flex" justifyContent="space-between">
+              <Box key={id} display="flex" justifyContent="space-between" width='100%'>
                 <FormControlLabel label={info.label} value={id} control={<Radio onClick={() => handleSelect(id)} />} />
                 <Box display="flex" alignItems="center" gap={1} paddingRight={2}>
                   {info.ej && ejIcon}

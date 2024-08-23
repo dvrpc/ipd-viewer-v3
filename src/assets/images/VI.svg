@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #ad59a1;
+      }
+
+      .cls-2 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <circle class="cls-1" cx="13" cy="13" r="13"/>
+  <g>
+    <path class="cls-2" d="M8.69,9.26l-.82.15,1.91,6.47.13.59h.04l.13-.58,1.92-6.48-.82-.15v-1.3h3.94v1.3l-.9.12-3.18,9.37h-2.22l-3.19-9.37-.89-.12v-1.3h3.94v1.3Z"/>
+    <path class="cls-2" d="M15.78,9.26v-1.3h4.47v1.3l-1.16.22v7.74l1.16.22v1.3h-4.47v-1.3l1.16-.22v-7.74l-1.16-.22Z"/>
+  </g>
+</svg>
