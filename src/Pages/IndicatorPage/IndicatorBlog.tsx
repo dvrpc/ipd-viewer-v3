@@ -9,12 +9,29 @@ import {
 import indicator_grouping_explanation_url from '../../assets/images/indicator_grouping_explanation.png';
 import PopulationGroupRegularatoryGuidanceTable from './PopulationGroupRegulatoryGuidanceTable';
 import IndicatorCountyMeansTable from './IndicatorCountyMeansTable';
+import EJ from '../../assets/images/EJ.svg';
+import VI from '../../assets/images/VI.svg';
+import Additional from '../../assets/images/Additional.svg';
 
+const CIRCLE_RADIUS = 12;
+
+const ejIcon = <img src={EJ} alt='environmental justice icon' height={CIRCLE_RADIUS * 2} />
+const title6Icon = <img src={VI} alt='environmental justice icon' height={CIRCLE_RADIUS * 2} />
+const additionalIcon = <img src={Additional} alt='additional icon' height={CIRCLE_RADIUS * 2} />
 const StyledTableWrapper = styled(Box)(({ theme }) => ({
   width: '80%',
   margin: 'auto',
   marginTop: theme.spacing(2),
 }));
+
+const StyledIconWrapper = styled(Box)(({ theme }) => ({
+  position: 'absolute',
+  top: theme.spacing(2),
+  right: theme.spacing(2),
+  display: 'flex',
+  gap: theme.spacing(1)
+}));
+
 
 function IndicatorBlog() {
   return (
@@ -86,6 +103,9 @@ function IndicatorBlog() {
         </BlogPaper>
         <BlogPaper id="racial_minority">
           <StyledSectionTitle variant="h3">Racial Minority</StyledSectionTitle>
+          <StyledIconWrapper>
+            {ejIcon} {title6Icon}
+          </StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Racial Minority indicator addresses the populations included in{' '}
@@ -137,6 +157,9 @@ function IndicatorBlog() {
         </BlogPaper>
         <BlogPaper id="ethnic_minority">
           <StyledSectionTitle variant="h3">Ethnic Minority</StyledSectionTitle>
+          <StyledIconWrapper>
+            {ejIcon} {title6Icon}
+          </StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Ethnic Minority indicator addresses the populations included in{' '}
@@ -194,6 +217,9 @@ function IndicatorBlog() {
         </BlogPaper>
         <BlogPaper id="low_income">
           <StyledSectionTitle variant="h3">Low Income</StyledSectionTitle>
+          <StyledIconWrapper>
+            {ejIcon}
+          </StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Low-Income indicator addresses the populations included in{' '}
@@ -250,6 +276,9 @@ function IndicatorBlog() {
         </BlogPaper>
         <BlogPaper id="foreign_born">
           <StyledSectionTitle variant="h3">Foreign-Born</StyledSectionTitle>
+          <StyledIconWrapper>
+            {title6Icon}
+          </StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The foreign-born indicator addresses the populations included in{' '}
@@ -299,6 +328,9 @@ function IndicatorBlog() {
         </BlogPaper>
         <BlogPaper id="lep">
           <StyledSectionTitle variant="h3">Limited English Proficiency (LEP)</StyledSectionTitle>
+          <StyledIconWrapper>
+            {additionalIcon}
+          </StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Limited English Proficiency indicator addresses the populations included in{' '}
@@ -355,6 +387,9 @@ function IndicatorBlog() {
         </BlogPaper>
         <BlogPaper id="disabled">
           <StyledSectionTitle variant="h3">Disabled</StyledSectionTitle>
+          <StyledIconWrapper>
+            {additionalIcon}
+          </StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Disabled indicator addresses the populations included in{' '}
@@ -393,6 +428,9 @@ function IndicatorBlog() {
         </BlogPaper>
         <BlogPaper id="older_adults">
           <StyledSectionTitle variant="h3">Older Adults</StyledSectionTitle>
+          <StyledIconWrapper>
+            {additionalIcon}
+          </StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Older Adults indicator addresses the populations included in{' '}
@@ -429,6 +467,9 @@ function IndicatorBlog() {
         </BlogPaper>
         <BlogPaper id="female">
           <StyledSectionTitle variant="h3">Female</StyledSectionTitle>
+          <StyledIconWrapper>
+            {additionalIcon}
+          </StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Female indicator addresses{' '}
@@ -473,6 +514,9 @@ function IndicatorBlog() {
         </BlogPaper>
         <BlogPaper id="youth">
           <StyledSectionTitle variant="h3">Youth</StyledSectionTitle>
+          <StyledIconWrapper>
+            {additionalIcon}
+          </StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Youth indicator addresses{' '}

@@ -8,9 +8,20 @@ import {
   TableBody,
   TableContainer,
   Paper,
+  Typography,
+  Box,
 } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
 import { indicatorOptionMap } from '../../consts';
+import EJ from '../../assets/images/EJ.svg';
+import VI from '../../assets/images/VI.svg';
+import Additional from '../../assets/images/Additional.svg';
+
+const CIRCLE_RADIUS = 12;
+
+const ejIcon = <img src={EJ} alt='environmental justice icon' height={CIRCLE_RADIUS * 2} />
+const title6Icon = <img src={VI} alt='environmental justice icon' height={CIRCLE_RADIUS * 2} />
+const additionalIcon = <img src={Additional} alt='additional icon' height={CIRCLE_RADIUS * 2} />
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -18,7 +29,7 @@ const StyledTableCell = styled(TableCell)(({ theme }) => ({
     color: theme.palette.common.white,
     width: 90,
     textAlign: 'center',
-    fontWeight: 700
+    fontWeight: 700,
   },
   [`&.${tableCellClasses.body}`]: {
     fontSize: 14,
@@ -45,9 +56,23 @@ function PopulationGroupRegularatoryGuidanceTable() {
         <TableHead>
           <TableRow>
             <StyledTableCell> Indicator </StyledTableCell>
-            <StyledTableCell> EJ </StyledTableCell>
-            <StyledTableCell> Title VI </StyledTableCell>
-            <StyledTableCell> Additional nondiscrimination requirements from FTA/FHWA </StyledTableCell>
+            <StyledTableCell>
+              <Box display='flex' alignItems='center' gap={1} justifyContent='center'>
+                <Typography variant='body2' fontWeight={700}>EJ</Typography>
+                {ejIcon}
+              </Box>
+            </StyledTableCell>
+            <StyledTableCell>
+              <Box display='flex' alignItems='center' gap={1} justifyContent='center'>
+                <Typography variant='body2' fontWeight={700}>Title VI</Typography>
+                {title6Icon}
+              </Box></StyledTableCell>
+            <StyledTableCell>
+              <Box display='flex' alignItems='center' justifyContent='center'>
+                <Typography variant='body2' fontWeight={700}> Additional nondiscrimination requirements from FTA/FHWA </Typography>
+                {additionalIcon}
+              </Box>
+            </StyledTableCell>
           </TableRow>
         </TableHead>
         <TableBody>
