@@ -7,11 +7,20 @@ import {
   StyledParagraphWrapper,
   StyledSectionTitle,
 } from '../consts';
+import QuickSearch from './QuickSearch';
 
 function HomePageBlog() {
   return (
     <StyledBlogContainer>
       <StyledBlogWrapper>
+        <BlogPaper id="search">
+          <StyledSectionTitle variant="h3">
+            Quick Search
+          </StyledSectionTitle>
+          <StyledParagraphWrapper>
+            <QuickSearch />
+          </StyledParagraphWrapper>
+        </BlogPaper>
         <BlogPaper id="purpose">
           <StyledSectionTitle variant="h3">
             Purpose of the Indicators of Potential Disadvantage (IPD)
