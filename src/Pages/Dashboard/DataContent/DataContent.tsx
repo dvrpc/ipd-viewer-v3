@@ -11,6 +11,7 @@ import IndicatorChartKey from './IndicatorChartKey';
 import TractIndicatorTable from './TractIndicatorTable';
 import { useGetBoundaryTractDataQuery } from '../../../redux/services/ipd';
 import { BoundaryTypes } from '../../../types';
+import PreviousSelection from './PreviousSelection';
 
 const ScrollableDataContent = styled(Box)(({ theme }) => ({
   ...theme.typography.body2,
@@ -61,7 +62,8 @@ export function DataContent() {
 
   return (
     <Box width="100%" height="100%">
-      <Box display="flex" flexDirection="column" height="100%">
+      <Box display="flex" flexDirection="column" height="100%" position="relative">
+        <PreviousSelection />
         <ViewSwitch
           handleToggle={handleToggle}
           value={isChart ? 'chart' : 'table'}

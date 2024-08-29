@@ -178,15 +178,22 @@ export interface IpdMinMax {
 
 export interface CentroidList {
   [key: string]: {
-    name: string,
-    co_name?: string,
-    coords: number[]
-  }
+    name: string;
+    co_name?: string;
+    coords: number[];
+  };
+}
+
+export interface UrlParams {
+  lat?: string;
+  lng?: string;
+  layer?: string;
+  id?: string;
+  indicator?: string;
 }
 
 export type CensusVariables = keyof typeof censusVariableMap;
 export type CensusTranslatedVariables = (typeof censusVariableMap)[CensusVariables];
-
 
 export type Entries<T> = {
   [K in keyof T]: [key: K, value: T[K]];

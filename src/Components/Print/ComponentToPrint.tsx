@@ -26,7 +26,7 @@ export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref
   };
 
   const isTract = selectedLayer === 'tract';
-  let tableData = isTract ? [tractData] : data;
+  const tableData = isTract ? [tractData] : data;
 
   if (selectedId === '' || !tableData) return <></>;
 

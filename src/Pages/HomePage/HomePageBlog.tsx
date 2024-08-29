@@ -1,4 +1,4 @@
-import { Typography, Grid, Link } from '@mui/material';
+import { Typography, Grid, Link, Box } from '@mui/material';
 import histogramMethodUrl from '../../assets/images/histogram_method.png';
 import {
   BlogPaper,
@@ -8,17 +8,39 @@ import {
   StyledSectionTitle,
 } from '../consts';
 import QuickSearch from './QuickSearch';
+import _countyList from '../../assets/json/countyCentroids.json';
+import { CentroidList } from '../../types';
+import CountyButton from './CountyButton';
+
+const countyList: CentroidList = _countyList;
 
 function HomePageBlog() {
   return (
     <StyledBlogContainer>
       <StyledBlogWrapper>
         <BlogPaper id="search">
-          <StyledSectionTitle variant="h3">
-            Quick Search
-          </StyledSectionTitle>
+          <StyledSectionTitle variant="h3">Quick Search</StyledSectionTitle>
           <StyledParagraphWrapper>
-            <QuickSearch />
+            <Box display="flex" gap={2} alignItems="center" marginBottom={2}>
+              <Typography variant="h4" width={190} textAlign="right">
+                Municipality Lookup
+              </Typography>
+              <QuickSearch />
+            </Box>
+            <Box display="flex" gap={2} alignItems="center" marginBottom={2}>
+              <Typography variant="h4" width={190} textAlign="right">
+                County Lookup
+              </Typography>
+              <Grid container gridTemplateColumns={'repeat(3, 1fr)'} rowSpacing={2} columnSpacing={2}>
+                {Object.entries(countyList).map((county) => {
+                  return (
+                    <Grid item xs={4}>
+                      <CountyButton id={county[0]} name={county[1].name} coords={county[1].coords} />
+                    </Grid>
+                  );
+                })}
+              </Grid>
+            </Box>
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="purpose">
