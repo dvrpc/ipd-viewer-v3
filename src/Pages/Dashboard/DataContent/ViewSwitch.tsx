@@ -1,5 +1,4 @@
 import { Box, ToggleButton, ToggleButtonGroup } from '@mui/material';
-import { HEADER_HEIGHT } from '../../../consts';
 import BarChartIcon from '@mui/icons-material/BarChart';
 import TableChartIcon from '@mui/icons-material/TableChart';
 
@@ -12,7 +11,7 @@ function ViewSwitch(props: Props) {
   const { handleToggle, value, untoggleable } = props;
 
   return (
-    <Box position="fixed" right={0} top={HEADER_HEIGHT} zIndex={3}>
+    <Box position="absolute" right={0} top={0} zIndex={3}>
       <ToggleButtonGroup value={value} exclusive disabled={untoggleable} onChange={handleToggle}>
         <ToggleButton value="chart">
           <BarChartIcon />

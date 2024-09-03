@@ -19,7 +19,7 @@ export function showMapErrorToast(e: mapboxgl.ErrorEvent & mapboxgl.EventData) {
       }
     }
 
-    let errorMessage = e.error.message.split('http')[0];
+    const errorMessage = e.error.message.split('http')[0];
 
     url = unparsedUrl.substring(0, unparsedUrl.lastIndexOf('/'));
 

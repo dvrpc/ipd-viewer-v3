@@ -11,7 +11,7 @@ export type IndicatorLabels =
   | 'Ethnic Minority'
   | 'Foreign-Born'
   | 'Limited English Proficiency (LEP)'
-  | 'Disabled'
+  | 'People with Disabilities'
   | 'Low Income';
 export type IndicatorIds =
   | ''
@@ -174,6 +174,22 @@ export interface IpdMinMax {
     min: number;
     max: number;
   };
+}
+
+export interface CentroidList {
+  [key: string]: {
+    name: string;
+    co_name?: string;
+    coords: number[];
+  };
+}
+
+export interface UrlParams {
+  lat?: string;
+  lng?: string;
+  layer?: string;
+  id?: string;
+  indicator?: string;
 }
 
 export type CensusVariables = keyof typeof censusVariableMap;

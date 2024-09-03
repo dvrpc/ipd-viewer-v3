@@ -43,3 +43,13 @@ export const disabilityBreakdown: Partial<Record<CensusTranslatedVariables, stri
   d_self_est: 'With a self-care difficulty',
   d_ind_est: 'With a independent living difficulty',
 };
+
+export const ethnicityDescription = `This indicator uses ethnicity data from the ACS and includes all persons in the region who identified themselves as being of Hispanic, Latino, Spanish, Mexican, Chicano, Cuban, Puerto Rican, or Other Hispanic origin.`;
+export const disabilityDescription = `This indicator uses disability data from the ACS and includes all persons in the region who indicated they experience one or more physical and/or mental disabilities.`;
+export const foreignBornDescription = `This indicator uses national origin data from the ACS and includes all persons in the region who indicated they were born outside of the United States in their Census form.`;
+export const genderDescription = `This indicator uses sex data from the ACS and captures the Census Bureau's estimate of all persons identifying as female when given the choice of male or female on the survey form.`;
+export const lepDescription = `This indicator uses language data from the ACS and includes all persons in the region who indicated they speak English less than “very well”.`;
+export const lowIncomeDescription = `This indicator uses income data from the ACS and includes all persons in the region who have a household income below 200% of the national poverty level.`;
+export const olderAdultsDescription = `This indicator uses age data from the ACS and includes all persons in the region 65 years and older.`;
+export const raceDescription = `This indicator uses race data from the ACS and includes all persons in the region who identified themselves as one or more of the following races in their Census form: Black or African American, American Indian, Alaskan Native, Asian Indian, Japanese, Native Hawaiian, Chinese, Korean, Guamanian or Chamorro, Filipino, Vietnamese, Samoan, Other Asian, and/or Other Pacific Islander.`;
+export const youthDescription = `This indicator uses age data from the ACS and includes all persons in the region under 18 years old.`;

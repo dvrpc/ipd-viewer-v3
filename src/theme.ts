@@ -13,11 +13,15 @@ const theme = createTheme({
     h3: {
       fontSize: '18px',
     },
+    h4: {
+      fontSize: '16px',
+      fontWeight: 700,
+    },
     body1: {
-      fontSize: '14px'
+      fontSize: '14px',
     },
     body2: {
-      fontSize: '16px'
+      fontSize: '16px',
     },
   },
   palette: {
@@ -35,10 +39,10 @@ const theme = createTheme({
   components: {
     MuiLink: {
       defaultProps: {
-        color: '#3169A8'
-      }
-    }
-  }
+        color: '#3169A8',
+      },
+    },
+  },
 });
 
 export default theme;

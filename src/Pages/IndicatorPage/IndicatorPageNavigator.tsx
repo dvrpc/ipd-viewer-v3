@@ -25,14 +25,12 @@ function LandingPageNavigator() {
         <Link variant="h3" href="#concentrations">
           Concentrations of Populations Identified for Equity Analyses
         </Link>
-        <Link variant="h3" href="#racial_minority">
-          Racial Minority
-        </Link>
+
         <Link variant="h3" href="#ethnic_minority">
           Ethnic Minority
         </Link>
-        <Link variant="h3" href="#low_income">
-          Low Income
+        <Link variant="h3" href="#female">
+          Female
         </Link>
         <Link variant="h3" href="#foreign_born">
           Foreign Born
@@ -40,14 +38,17 @@ function LandingPageNavigator() {
         <Link variant="h3" href="#lep">
           Limited English Proficiency (LEP)
         </Link>
-        <Link variant="h3" href="#disabled">
-          Disabled
+        <Link variant="h3" href="#low_income">
+          Low Income
         </Link>
         <Link variant="h3" href="#older_adults">
           Older Adults
         </Link>
-        <Link variant="h3" href="#female">
-          Female
+        <Link variant="h3" href="#disabled">
+          People with Disabilities
+        </Link>
+        <Link variant="h3" href="#racial_minority">
+          Racial Minority
         </Link>
         <Link variant="h3" href="#youth">
           Youth

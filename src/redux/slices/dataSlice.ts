@@ -8,6 +8,7 @@ interface DataState {
   selectedTractData: IpdTractData;
   selectedId: string;
   selectedMunicipality: string;
+  previousUrl: string;
   sidebarFilters: {
     selectedContent: SidebarOptions;
     selectedIndicator: IndicatorIds;
@@ -23,6 +24,7 @@ const initialState: DataState = {
   selectedTractData: {} as IpdTractData,
   selectedId: '',
   selectedMunicipality: '',
+  previousUrl: '',
   sidebarFilters: {
     selectedContent: '',
     selectedIndicator: 'ipd_default',
@@ -52,6 +54,12 @@ export const dataSlice = createSlice({
       return {
         ...state,
         selectedId: action.payload,
+      };
+    },
+    setPreviousUrl: (state, action: PayloadAction<string>) => {
+      return {
+        ...state,
+        previousUrl: action.payload,
       };
     },
     setSelectedLayer: (state, action: PayloadAction<BoundaryTypes>) => {
@@ -107,6 +115,7 @@ export const dataSlice = createSlice({
 export const {
   setSelectedTractData,
   setSelectedId,
+  setPreviousUrl,
   setIsChart,
   setSelectedLayer,
   setSelectedContent,

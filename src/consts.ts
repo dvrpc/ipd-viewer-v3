@@ -16,23 +16,17 @@ export const NAVIGATOR_WIDTH = 400;
 export const BASE_URL = process.env.NODE_ENV === 'production' ? '/webmaps/ipd-v3/' : '/';
 
 export const indicatorOptionMap = {
-  racial_minority: {
-    label: 'Racial Minority',
-    ej: true,
-    title6: true,
-    additional: false,
-  },
   ethnic_minority: {
     label: 'Ethnic Minority',
     ej: true,
     title6: true,
     additional: false,
   },
-  low_income: {
-    label: 'Low Income',
-    ej: true,
+  female: {
+    label: 'Female',
+    ej: false,
     title6: false,
-    additional: false,
+    additional: true,
   },
   foreign_born: {
     label: 'Foreign-Born',
@@ -46,11 +40,11 @@ export const indicatorOptionMap = {
     title6: false,
     additional: true,
   },
-  disabled: {
-    label: 'Disabled',
-    ej: false,
+  low_income: {
+    label: 'Low Income',
+    ej: true,
     title6: false,
-    additional: true,
+    additional: false,
   },
   older_adults: {
     label: 'Older Adults',
@@ -58,12 +52,20 @@ export const indicatorOptionMap = {
     title6: false,
     additional: true,
   },
-  female: {
-    label: 'Female',
+  disabled: {
+    label: 'People with Disabilities',
     ej: false,
     title6: false,
     additional: true,
   },
+
+  racial_minority: {
+    label: 'Racial Minority',
+    ej: true,
+    title6: true,
+    additional: false,
+  },
+
   youth: {
     label: 'Youth',
     ej: false,
@@ -79,7 +81,7 @@ export const indicatorOptionMap = {
 } as Record<IndicatorIds, IndicatorInfo>;
 
 export const indicatorAbbreviationsMap = {
-  d: 'Disabled',
+  d: 'People with Disabilities',
   em: 'Ethnic Minority',
   f: 'Female',
   fb: 'Foreign-Born',

@@ -19,9 +19,9 @@ import Additional from '../../assets/images/Additional.svg';
 
 const CIRCLE_RADIUS = 12;
 
-const ejIcon = <img src={EJ} alt='environmental justice icon' height={CIRCLE_RADIUS * 2} />
-const title6Icon = <img src={VI} alt='environmental justice icon' height={CIRCLE_RADIUS * 2} />
-const additionalIcon = <img src={Additional} alt='additional icon' height={CIRCLE_RADIUS * 2} />
+const ejIcon = <img src={EJ} alt="environmental justice icon" height={CIRCLE_RADIUS * 2} />;
+const title6Icon = <img src={VI} alt="environmental justice icon" height={CIRCLE_RADIUS * 2} />;
+const additionalIcon = <img src={Additional} alt="additional icon" height={CIRCLE_RADIUS * 2} />;
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -48,7 +48,17 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
   },
 }));
 
-const indicatorOptions = Object.values(indicatorOptionMap).slice(0, -1);
+const indicatorOptions = Object.values(indicatorOptionMap)
+  .slice(0, -1)
+  .sort((a, b) => {
+    let aCount = 0;
+    let bCount = 0;
+    if (a.ej) aCount += 3;
+    if (a.title6) aCount += 2;
+    if (b.ej) bCount += 3;
+    if (b.title6) bCount += 2;
+    return bCount - aCount;
+  });
 function PopulationGroupRegularatoryGuidanceTable() {
   return (
     <TableContainer component={Paper}>
@@ -57,19 +67,27 @@ function PopulationGroupRegularatoryGuidanceTable() {
           <TableRow>
             <StyledTableCell> Indicator </StyledTableCell>
             <StyledTableCell>
-              <Box display='flex' alignItems='center' gap={1} justifyContent='center'>
-                <Typography variant='body2' fontWeight={700}>EJ</Typography>
+              <Box display="flex" alignItems="center" gap={1} justifyContent="center">
+                <Typography variant="body2" fontWeight={700}>
+                  EJ
+                </Typography>
                 {ejIcon}
               </Box>
             </StyledTableCell>
             <StyledTableCell>
-              <Box display='flex' alignItems='center' gap={1} justifyContent='center'>
-                <Typography variant='body2' fontWeight={700}>Title VI</Typography>
+              <Box display="flex" alignItems="center" gap={1} justifyContent="center">
+                <Typography variant="body2" fontWeight={700}>
+                  Title VI
+                </Typography>
                 {title6Icon}
-              </Box></StyledTableCell>
+              </Box>
+            </StyledTableCell>
             <StyledTableCell>
-              <Box display='flex' alignItems='center' justifyContent='center'>
-                <Typography variant='body2' fontWeight={700}> Additional nondiscrimination requirements from FTA/FHWA </Typography>
+              <Box display="flex" alignItems="center" justifyContent="center">
+                <Typography variant="body2" fontWeight={700}>
+                  {' '}
+                  Additional nondiscrimination requirements from FTA/FHWA{' '}
+                </Typography>
                 {additionalIcon}
               </Box>
             </StyledTableCell>
