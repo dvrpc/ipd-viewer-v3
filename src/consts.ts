@@ -81,7 +81,7 @@ export const indicatorOptionMap = {
 } as Record<IndicatorIds, IndicatorInfo>;
 
 export const indicatorAbbreviationsMap = {
-  d: 'Disabled',
+  d: 'People with Disabilities',
   em: 'Ethnic Minority',
   f: 'Female',
   fb: 'Foreign-Born',

@@ -3,6 +3,7 @@ import { Button, Typography, styled } from '@mui/material';
 import PrintIcon from '@mui/icons-material/Print';
 import { ComponentToPrint } from './ComponentToPrint';
 import { useRef } from 'react';
+import ExportButton from '../ExportButton';
 // Create styles
 
 const StyledPrintButton = styled(Button)(({ theme }) => ({
@@ -25,12 +26,7 @@ const PrintComponent = () => {
   return (
     <>
       {/* button to trigger printing of target component */}
-      <StyledPrintButton variant="contained" onClick={handlePrint}>
-        <PrintIcon />
-        <Typography marginLeft={1} variant="body1">
-          Print
-        </Typography>
-      </StyledPrintButton>
+      <ExportButton title="Print" icon={<PrintIcon />} handleClick={handlePrint} disabled={false} />
 
       {/* component to be printed */}
       <div style={{ display: 'none' }}>

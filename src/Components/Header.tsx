@@ -4,11 +4,13 @@ import HomeIcon from '@mui/icons-material/Home';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAppSelector } from '../redux/hooks';
-import PrintComponent from './Print/PrintComponent';
+import PrintComponent from './Export/Print/PrintComponent';
 import { useDispatch } from 'react-redux';
 import { resetState } from '../redux/slices/dataSlice';
 import '../index.css';
 import DVRPC_MINI from '../assets/images/dvrpc-mini.svg';
+import UtilityHeaderButton from './Export/ExportButton';
+import CSVComponent from './Export/CSV/CSVComponent';
 
 const StyledButton = styled(Button)(({ theme }) => ({
   marginRight: 12,
@@ -66,7 +68,12 @@ function Header() {
           </StyledButton>
         ) : (
           <Box>
-            {selectedId !== '' && <PrintComponent />}
+            {selectedId !== '' && (
+              <>
+                <CSVComponent />
+                <PrintComponent />
+              </>
+            )}
             <StyledButton onClick={() => handleClick('/')} variant="contained">
               <HomeIcon />
               <Typography marginLeft={1} variant="body1">
