@@ -25,7 +25,8 @@ const options = Object.entries(municipalityCentroids)
 function QuickSearch() {
   const navigate = useNavigate();
   //?lat=40.137542380858946&lng=-75.46294611407974&layer=tract&id=42091206108
-  const handleSelect = (event: React.SyntheticEvent, input: { label: string; id: number }) => {
+  const handleSelect = (_event: React.SyntheticEvent, input: { label: string; id: string } | null) => {
+    if (!input) return;
     const centroid = municipalityCentroids[input.id];
     const url = `/map?lat=${centroid.coords[1]}&lng=${centroid.coords[0]}&layer=municipality&id=${input.id}`;
     navigate(url);

@@ -9,7 +9,6 @@ import { useDispatch } from 'react-redux';
 import { resetState } from '../redux/slices/dataSlice';
 import '../index.css';
 import DVRPC_MINI from '../assets/images/dvrpc-mini.svg';
-import UtilityHeaderButton from './Export/ExportButton';
 import CSVComponent from './Export/CSV/CSVComponent';
 
 const StyledButton = styled(Button)(({ theme }) => ({

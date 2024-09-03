@@ -34,7 +34,7 @@ function HomePageBlog() {
               <Grid container gridTemplateColumns={'repeat(3, 1fr)'} rowSpacing={2} columnSpacing={2}>
                 {Object.entries(countyList).map((county) => {
                   return (
-                    <Grid item xs={4}>
+                    <Grid item xs={4} key={county[0]}>
                       <CountyButton id={county[0]} name={county[1].name} coords={county[1].coords} />
                     </Grid>
                   );

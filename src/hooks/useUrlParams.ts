@@ -5,8 +5,8 @@ import { UrlParams } from '../types';
 function useUrlParams(): [UrlParams, (params: UrlParams) => void] {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  function setUrlParams(params: UrlParams) {
-    const { lat, lng, layer, id, indicator } = params;
+  function setUrlParams(param: UrlParams) {
+    const { lat, lng, layer, id, indicator } = param;
 
     if (!lat && !lng && !layer && !id && !indicator) {
       setSearchParams({});
