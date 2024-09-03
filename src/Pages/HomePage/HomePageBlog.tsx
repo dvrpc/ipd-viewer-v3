@@ -178,51 +178,6 @@ function HomePageBlog() {
             </Grid>
           </Grid>
         </BlogPaper>
-        <BlogPaper id="guidelines">
-          <StyledSectionTitle variant="h3">Equity Guidelines from Federal Agencies</StyledSectionTitle>
-          <StyledParagraphWrapper>
-            <Typography variant="body1">
-              <span style={{ fontWeight: 'bold' }}>
-                Use this resource as a foundational start to identify populations for your equity analyses.
-              </span>{' '}
-              For more guidance on how to conduct an equity analysis using this data, please see&nbsp;
-              <Link
-                href="https://www.fhwa.dot.gov/environment/environmental_justice/equity/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Federal Highway Administration’s (FHWA) Environmental Justice recommendations (2017)
-              </Link>
-              ,&nbsp;
-              <Link href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
-                FHWA’s Title VI and Additional Nondiscrimination requirements (2017)
-              </Link>
-              ,&nbsp;
-              <Link
-                href="https://www.transit.dot.gov/sites/fta.dot.gov/files/docs/FTA_EJ_Circular_7.14-12_FINAL.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Federal Transit Administration’s (FTA) Environmental Justice policy guidance (2012)
-              </Link>
-              , and&nbsp;
-              <Link
-                href="https://www.transit.dot.gov/sites/fta.dot.gov/files/docs/FTA_Title_VI_FINAL.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                FTA’s Title VI requirements and guidelines (2012).
-              </Link>
-            </Typography>
-            <br />
-            <Typography variant="body1">
-              For additional information on the Commission’s Title VI and EJ activities, visit DVRPC’s website:&nbsp;
-              <Link href="https://www.dvrpc.org/GetInvolved/TitleVI/" target="_blank" rel="noreferrer">
-                Title VI and Environmental Justice.
-              </Link>
-            </Typography>
-          </StyledParagraphWrapper>
-        </BlogPaper>
         <BlogPaper id="methodology">
           <StyledSectionTitle variant="h3">Methodology</StyledSectionTitle>
           <StyledParagraphWrapper>

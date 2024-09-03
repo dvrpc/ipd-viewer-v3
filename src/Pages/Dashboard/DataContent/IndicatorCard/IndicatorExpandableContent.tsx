@@ -3,10 +3,19 @@ import { IndicatorLabels } from '../../../../types';
 import Breakdown from './Breakdown';
 import {
   disabilityBreakdown,
+  disabilityDescription,
+  ethnicityDescription,
+  foreignBornDescription,
+  genderDescription,
+  lepDescription,
   lowIncomeBreakdown,
+  lowIncomeDescription,
   olderAdultsBreakdown,
+  olderAdultsDescription,
+  raceDescription,
   racialMinorityBreakdown,
   youthBreakdown,
+  youthDescription,
 } from './consts';
 import { BASE_URL } from '../../../../consts';
 import { useState } from 'react';
@@ -24,40 +33,36 @@ interface Props {
   open: boolean;
 }
 
-const placeholderDescription = 'Insert Description Here';
-
 const indicatorContentMap = {
   'Racial Minority': (
     <Breakdown
-      description={placeholderDescription}
+      description={raceDescription}
       link={BASE_URL + 'indicators/#racial_minority'}
       labelMap={racialMinorityBreakdown}
     />
   ),
-  'Ethnic Minority': <></>,
+  'Ethnic Minority': <Breakdown description={ethnicityDescription} link={BASE_URL + 'indicators/#ethnic_minority'} />,
   'Low Income': (
     <Breakdown
-      description={placeholderDescription}
+      description={lowIncomeDescription}
       link={BASE_URL + 'indicators/#low_income'}
       labelMap={lowIncomeBreakdown}
     />
   ),
-  Youth: (
-    <Breakdown description={placeholderDescription} link={BASE_URL + 'indicators/#youth'} labelMap={youthBreakdown} />
-  ),
+  Youth: <Breakdown description={youthDescription} link={BASE_URL + 'indicators/#youth'} labelMap={youthBreakdown} />,
   'Older Adults': (
     <Breakdown
-      description={placeholderDescription}
+      description={olderAdultsDescription}
       link={BASE_URL + 'indicators/#older_adults'}
       labelMap={olderAdultsBreakdown}
     />
   ),
-  Female: <div></div>,
-  'Foreign-Born': <div></div>,
-  'Limited English Proficiency (LEP)': <div></div>,
-  Disabled: (
+  Female: <Breakdown description={genderDescription} link={BASE_URL + 'indicators/#female'} />,
+  'Foreign-Born': <Breakdown description={foreignBornDescription} link={BASE_URL + 'indicators/#foreign_born'} />,
+  'Limited English Proficiency (LEP)': <Breakdown description={lepDescription} link={BASE_URL + 'indicators/#lep'} />,
+  'People with Disabilities': (
     <Breakdown
-      description={placeholderDescription}
+      description={disabilityDescription}
       link={BASE_URL + 'indicators/#disabled'}
       labelMap={disabilityBreakdown}
     />

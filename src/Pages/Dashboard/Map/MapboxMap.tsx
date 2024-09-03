@@ -31,44 +31,24 @@ function MapboxMap() {
   const location = useLocation();
   const [urlParams, setUrlParams] = useUrlParams();
   const [hoverId, _setHoverId] = useState<string>('');
-  const [clickId, _setClickId] = useState<string>('');
+  const [clickId, setClickId] = useState<string>('');
   const [loaded, setLoaded] = useState(false);
   const sidebarFilters = useAppSelector((state) => state.data.sidebarFilters);
+  const selectedBoundaryType = useAppSelector((state) => state.data.sidebarFilters.selectedBoundaryType);
   const selectedLayer = useAppSelector((state) => state.data.selectedLayer);
 
-  const clickIdRef = useRef(clickId);
-  const hoverIdRef = useRef(hoverId);
-  const selectedLayerRef = useRef(selectedLayer);
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map>();
-  const locationRef = useRef(location);
+  const hoverIdRef = useRef(hoverId);
 
-  useEffect(() => {
-    locationRef.current = location;
-  }, [location]);
-
+  // ref required for hoverId as mounting/unmounting hover events is too slow for fast mouse movement
   const setHoverId = (id: string) => {
     hoverIdRef.current = id;
     _setHoverId(id);
   };
 
-  const setClickId = (id: string) => {
-    clickIdRef.current = id;
-    _setClickId(id);
-  };
-
-  const _setSelectedLayer = (layer: BoundaryTypes) => {
-    selectedLayerRef.current = layer;
-    dispatch(setSelectedLayer(layer));
-  };
-
   const closeSidebar = () => {
     dispatch(setSelectedContent(''));
-  };
-
-  const updatePreviousUrl = () => {
-    const url = '/map' + locationRef.current.search;
-    dispatch(setPreviousUrl(url));
   };
 
   const resetFeatureStates = () => {
@@ -107,7 +87,7 @@ function MapboxMap() {
     closeSidebar();
   };
 
-  const setHover = (hover: boolean, layer: BoundaryTypes) => {
+  const setHover = (hover: boolean, layer: BoundaryTypes, id: string) => {
     const map = mapRef.current;
     if (!map) return;
 
@@ -117,7 +97,7 @@ function MapboxMap() {
       {
         source: isDefaultLayer ? 'ipd' : 'boundaries',
         ...(!isDefaultLayer && { sourceLayer: boundaryTypeSourceLayerLookup[layer] }),
-        id: hoverIdRef.current,
+        id: id,
       },
       { hover: hover },
     );
@@ -127,7 +107,7 @@ function MapboxMap() {
     selected: boolean,
     layer: BoundaryTypes,
     properties: BoundaryData,
-    id?: string,
+    id: string,
   ) => {
     const map = mapRef.current;
     if (!map) return;
@@ -136,7 +116,7 @@ function MapboxMap() {
       {
         source: 'boundaries',
         sourceLayer: boundaryTypeSourceLayerLookup[layer],
-        id: id ? id : hoverIdRef.current,
+        id: id,
       },
       { selected: selected },
     );
@@ -149,14 +129,14 @@ function MapboxMap() {
     }
   };
 
-  const populateDataFromTractSelection = (selected: boolean, properties: IpdTractData, id?: string) => {
+  const populateDataFromTractSelection = (selected: boolean, properties: IpdTractData, id: string) => {
     const map = mapRef.current;
     if (!map) return;
 
     map.setFeatureState(
       {
         source: 'ipd',
-        id: id ? id : hoverIdRef.current,
+        id: id,
       },
       { selected: selected },
     );
@@ -196,28 +176,34 @@ function MapboxMap() {
     const point = map.project(lnglat);
 
     map.fire('click', {
-      latLng: lnglat,
+      lngLat: lnglat,
       point: point,
+      isUrlLoad: 'true',
       orignalEvent: {},
     });
 
     setLoaded(true);
   };
 
-  const hoverGeoFill = (e: MouseEvent, layer: BoundaryTypes) => {
+  const hoverGeoFill = (e: MouseEvent) => {
     if (!e.features) return;
     const map = mapRef.current;
     if (!map) return;
 
+    const hoverId = hoverIdRef.current;
+    const layer = selectedBoundaryType;
+
     map.getCanvas().style.cursor = 'pointer';
 
+    const foundHoverId = e.features[0].id + '';
+
     if (e.features.length > 0) {
-      if (hoverIdRef.current) {
-        setHover(false, layer);
+      if (hoverId && foundHoverId !== hoverId) {
+        setHover(false, layer, hoverId);
       }
 
-      setHoverId('' + e.features[0].id);
-      setHover(true, layer);
+      setHoverId(foundHoverId);
+      setHover(true, layer, foundHoverId);
 
       const ipdData = e.features[0].properties;
       if (!ipdData) return;
@@ -245,24 +231,30 @@ function MapboxMap() {
 
   // When the mouse leaves the state-fill layer, update the feature state of the
   // previously hovered feature.
-  const leaveGeoFill = (layer: BoundaryTypes) => {
+  const leaveGeoFill = () => {
     const map = mapRef.current;
     if (!map) return;
+
+    const hoverId = hoverIdRef.current;
+
+    const layer = selectedBoundaryType;
 
     map.getCanvas().style.cursor = '';
     tooltip.remove();
 
-    if (hoverIdRef.current.length) {
-      setHover(false, layer);
+    if (hoverId) {
+      setHover(false, layer, hoverId);
     }
 
     setHoverId('');
   };
 
-  const clickFill = (e: MouseEvent, layer: BoundaryTypes) => {
+  const clickFill = (e: MouseEvent) => {
     if (!e.features?.length) return;
     const map = mapRef.current;
     if (!map) return;
+
+    const layer = selectedBoundaryType;
 
     const isDefaultLayer = layer === 'tract';
     const feature = e.features[0];
@@ -273,44 +265,43 @@ function MapboxMap() {
     // @ts-expect-error: Type detected as geometry but oddly cannot see coordinates property
     let coordinates = feature.geometry.coordinates[0];
     if (coordinates[0].length > 2) {
-      // Edge case where boundary has seperation (doylestown township)
-      // @ts-expect-error
+      //
+      // @ts-expect-error: Edge case where boundary has seperation (doylestown township), type doesn't account for this
       coordinates = feature.geometry.coordinates[0][0];
     }
 
     centerMap(coordinates as LngLat[]);
-    const activeClicked = clickIdRef.current;
+    const activeClicked = clickId;
 
     if (activeClicked.length) {
       resetFeatureStates();
     }
 
-    if (typeof e.lngLat == 'object') {
-      //for some unknown reason on load it comes in as e.latLng instead of e.lngLat. This is a workaround to prevent breaking
+    if (!('isUrlLoad' in e)) {
       const newUrlParams: UrlParams = {
         lat: e.lngLat.lat + '',
         lng: e.lngLat.lng + '',
         layer: layer,
         id: featureId,
       };
-      updatePreviousUrl();
+      dispatch(setPreviousUrl('/map' + location.search));
       setUrlParams(newUrlParams);
     }
 
     const layerId = layer + '-click';
     map.setLayoutProperty(layerId, 'visibility', 'visible');
 
-    if (layer !== selectedLayerRef.current) {
-      _setSelectedLayer(layer);
-      setSelectedTractData({} as IpdTractData);
+    if (layer !== selectedLayer) {
+      dispatch(setSelectedLayer(layer));
+      dispatch(setSelectedTractData({} as IpdTractData));
     }
 
     if (isDefaultLayer) {
       const properties = feature.properties as IpdTractData;
-      populateDataFromTractSelection(true, properties);
+      populateDataFromTractSelection(true, properties, featureId);
     } else {
       const properties = feature.properties as BoundaryData;
-      populateDataFromBoundarySelection(true, layer, properties);
+      populateDataFromBoundarySelection(true, layer, properties, featureId);
     }
     setClickId(featureId);
   };
@@ -360,15 +351,6 @@ function MapboxMap() {
         map.addLayer(layers[layer], beforeId);
       }
 
-      map.on('mousemove', 'tract-fill', (e) => hoverGeoFill(e, 'tract'));
-      map.on('mouseleave', 'tract-fill', () => leaveGeoFill('tract'));
-      map.on('mousemove', 'municipality-fill', (e) => hoverGeoFill(e, 'municipality'));
-      map.on('mouseleave', 'municipality-fill', () => leaveGeoFill('municipality'));
-      map.on('mousemove', 'county-fill', (e) => hoverGeoFill(e, 'county'));
-      map.on('mouseleave', 'county-fill', () => leaveGeoFill('county'));
-      map.on('click', 'tract-fill', (e) => clickFill(e, 'tract'));
-      map.on('click', 'municipality-fill', (e) => clickFill(e, 'municipality'));
-      map.on('click', 'county-fill', (e) => clickFill(e, 'county'));
       map.once('idle', () => setMapFromUrlParams());
 
       map.on('error', (e) => {
@@ -377,6 +359,28 @@ function MapboxMap() {
       });
     });
   }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.on('mousemove', ['tract-fill', 'municipality-fill', 'county-fill'], hoverGeoFill);
+    map.on('mouseleave', ['tract-fill', 'municipality-fill', 'county-fill'], leaveGeoFill);
+
+    return () => {
+      map.off('mousemove', ['tract-fill', 'municipality-fill', 'county-fill'], hoverGeoFill);
+      map.off('mouseleave', ['tract-fill', 'municipality-fill', 'county-fill'], leaveGeoFill);
+    };
+  }, [selectedBoundaryType]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.on('click', ['tract-fill', 'municipality-fill', 'county-fill'], clickFill);
+
+    return () => {
+      map.off('click', ['tract-fill', 'municipality-fill', 'county-fill'], clickFill);
+    };
+  }, [clickId, selectedLayer, location, urlParams, selectedBoundaryType]);
 
   const updateLayerVisibilityForIndicatorChange = useCallback(() => {
     if (!mapRef.current) return;

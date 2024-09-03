@@ -27,6 +27,7 @@ export function DataContent() {
   const selectedLayer = useAppSelector((state) => state.data.selectedLayer);
   const selectedId = useAppSelector((state) => state.data.selectedId);
   const isChart = useAppSelector((state) => state.data.isChart);
+  const previousUrl = useAppSelector((state) => state.data.previousUrl);
 
   const { isLoading } = useGetBoundaryTractDataQuery(selectedId);
   const dispatch = useAppDispatch();
@@ -63,7 +64,7 @@ export function DataContent() {
   return (
     <Box width="100%" height="100%">
       <Box display="flex" flexDirection="column" height="100%" position="relative">
-        <PreviousSelection />
+        {previousUrl.includes('id') && <PreviousSelection />}
         <ViewSwitch
           handleToggle={handleToggle}
           value={isChart ? 'chart' : 'table'}

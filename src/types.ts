@@ -11,7 +11,7 @@ export type IndicatorLabels =
   | 'Ethnic Minority'
   | 'Foreign-Born'
   | 'Limited English Proficiency (LEP)'
-  | 'Disabled'
+  | 'People with Disabilities'
   | 'Low Income';
 export type IndicatorIds =
   | ''

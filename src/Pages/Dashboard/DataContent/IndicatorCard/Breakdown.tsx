@@ -6,8 +6,8 @@ import { useGetCensusDataQuery } from '../../../../redux/services/census';
 
 interface Props {
   description: string;
-  labelMap: Partial<Record<CensusTranslatedVariables, string>>;
   link: string;
+  labelMap?: Partial<Record<CensusTranslatedVariables, string>>;
 }
 
 function Breakdown(props: Props) {
@@ -17,24 +17,31 @@ function Breakdown(props: Props) {
 
   const { data, isError, error, isFetching } = useGetCensusDataQuery(geoid);
 
+  function getContent() {
+    if (!labelMap) {
+      return <></>;
+    }
+
+    if (isError) {
+      // @ts-expect-error: Unreachable code error
+      return <Box color="red">{`${error.status}: Issue loading census data, try refreshing...`}</Box>;
+    }
+
+    if (!isFetching && data) {
+      return <BreakdownTable censusBreakdown={data} labelMap={labelMap} totalPopulation={parseInt(totalPopulation)} />;
+    } else {
+      return <CircularProgress />;
+    }
+  }
+
   return (
     <Box>
-      <Box textAlign="center" paddingBottom={2} paddingTop={1}>
+      <Box textAlign="left" paddingBottom={labelMap ? 2 : 0} paddingTop={1} paddingX={2}>
         <Typography variant="body1">{description}</Typography>
       </Box>
-      {!isFetching ? (
-        data && (
-          <BreakdownTable censusBreakdown={data} labelMap={labelMap} totalPopulation={parseInt(totalPopulation)} />
-        )
-      ) : (
-        <CircularProgress />
-      )}
-      {isError && (
-        // @ts-expect-error: Unreachable code error
-        <Box color="red">{`${error.status}: Issue loading census data, try refreshing...`}</Box>
-      )}
+      {getContent()}
       <Box textAlign="center" paddingTop={2} paddingBottom={1}>
-        <Link variant="body1" href={link}>
+        <Link variant="body1" href={link} target="_blank">
           Read more about this indicator
         </Link>
       </Box>

@@ -17,7 +17,7 @@ const additionalIcon = <img src={Additional} alt="additional icon" height={CIRCL
 function IndicatorRadioGroup() {
   const dispatch = useAppDispatch();
   const selectedIndicator = useAppSelector((state) => state.data.sidebarFilters.selectedIndicator);
-  const [urlParams, setUrlParams] = useUrlParams();
+  const [, setUrlParams] = useUrlParams();
 
   const handleSelect = (id: IndicatorIds) => {
     dispatch(setSelectedIndicator(id));

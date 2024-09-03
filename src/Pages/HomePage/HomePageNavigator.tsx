@@ -30,9 +30,6 @@ function LandingPageNavigator() {
         <Link variant="body2" href="#analysis">
           DVRPC Analysis
         </Link>
-        <Link variant="body2" href="#guidelines">
-          Equity Guidelines from Federal Agencies
-        </Link>
         <Link variant="body2" href="#methodology">
           Methodology
         </Link>
