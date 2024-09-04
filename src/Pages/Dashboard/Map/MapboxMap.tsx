@@ -284,7 +284,7 @@ function MapboxMap() {
         layer: layer,
         id: featureId,
       };
-      dispatch(setPreviousUrl('/map' + location.search));
+      dispatch(setPreviousUrl('map' + location.search));
       setUrlParams(newUrlParams);
     }
 

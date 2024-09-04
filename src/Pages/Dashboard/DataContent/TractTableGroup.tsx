@@ -6,6 +6,7 @@ import { useGetBoundaryTractDataQuery } from '../../../redux/services/ipd';
 import { useAppSelector } from '../../../redux/hooks';
 import { CentroidList } from '../../../types';
 import _tractList from '../../../assets/json/tractCentroids.json';
+import { BASE_URL } from '../../../consts';
 
 const tractList: CentroidList = _tractList;
 
@@ -18,7 +19,7 @@ const TractTableGroup = memo(function TractTableGroup() {
 
   const tableGroup = data.map((tract, index) => {
     const centroid = tractList[tract.geoid20];
-    const url = `/map?lat=${centroid.coords[1]}&lng=${centroid.coords[0]}&layer=tract&id=${tract.geoid20}`;
+    const url = BASE_URL + `map?lat=${centroid.coords[1]}&lng=${centroid.coords[0]}&layer=tract&id=${tract.geoid20}`;
     const tractText = `Census Tract: ${tract.name}`;
     return (
       <Box key={index + '_' + tract.geoid20} paddingBottom={1}>
