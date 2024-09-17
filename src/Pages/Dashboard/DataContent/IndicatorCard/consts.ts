@@ -1,6 +1,6 @@
 import { CensusTranslatedVariables } from '../../../../types';
 
-export const racialMinorityBreakdown: Partial<Record<CensusTranslatedVariables, string>> = {
+export const pocBreakdown: Partial<Record<CensusTranslatedVariables, string>> = {
   rm_blk_est: 'Black or African American Alone',
   rm_aia_est: 'American Indian and Alaska Native alone',
   rm_asn_est: 'Asian alone',

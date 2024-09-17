@@ -53,10 +53,13 @@ const indicatorOptions = Object.values(indicatorOptionMap)
   .sort((a, b) => {
     let aCount = 0;
     let bCount = 0;
+    if (a.label === 'People of Color') aCount += 1;
     if (a.ej) aCount += 3;
     if (a.title6) aCount += 2;
     if (b.ej) bCount += 3;
     if (b.title6) bCount += 2;
+    if (b.label === 'People of Color') bCount += 1;
+
     return bCount - aCount;
   });
 function PopulationGroupRegularatoryGuidanceTable() {

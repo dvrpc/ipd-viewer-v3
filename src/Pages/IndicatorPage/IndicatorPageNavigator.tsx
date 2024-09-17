@@ -47,8 +47,8 @@ function LandingPageNavigator() {
         <Link variant="h3" href="#disabled">
           People with Disabilities
         </Link>
-        <Link variant="h3" href="#racial_minority">
-          Racial Minority
+        <Link variant="h3" href="#poc">
+          People of Color
         </Link>
         <Link variant="h3" href="#youth">
           Youth

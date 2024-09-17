@@ -13,7 +13,7 @@ import {
   olderAdultsBreakdown,
   olderAdultsDescription,
   raceDescription,
-  racialMinorityBreakdown,
+  pocBreakdown,
   youthBreakdown,
   youthDescription,
 } from './consts';
@@ -34,12 +34,8 @@ interface Props {
 }
 
 const indicatorContentMap = {
-  'Racial Minority': (
-    <Breakdown
-      description={raceDescription}
-      link={BASE_URL + 'indicators/#racial_minority'}
-      labelMap={racialMinorityBreakdown}
-    />
+  'People of Color': (
+    <Breakdown description={raceDescription} link={BASE_URL + 'indicators/#poc'} labelMap={pocBreakdown} />
   ),
   'Ethnic Minority': <Breakdown description={ethnicityDescription} link={BASE_URL + 'indicators/#ethnic_minority'} />,
   'Low Income': (

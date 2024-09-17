@@ -59,8 +59,8 @@ export const indicatorOptionMap = {
     additional: true,
   },
 
-  racial_minority: {
-    label: 'Racial Minority',
+  poc: {
+    label: 'People of Color',
     ej: true,
     title6: true,
     additional: false,
@@ -88,7 +88,7 @@ export const indicatorAbbreviationsMap = {
   le: 'Limited English Proficiency (LEP)',
   li: 'Low Income',
   oa: 'Older Adults',
-  rm: 'Racial Minority',
+  rm: 'People of Color',
   y: 'Youth',
 } as Record<string, IndicatorLabels>;
 

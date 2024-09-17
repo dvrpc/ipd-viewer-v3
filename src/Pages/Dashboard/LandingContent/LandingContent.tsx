@@ -16,7 +16,7 @@ function LandingContent() {
         <Typography variant="body1">
           The first step in conducting an equity analysis is identifying the protected classes and population groups of
           interest using demographic data from the US Census Bureau. These population groups are represented by the nine
-          indicators in the IPD analysis: youth, older adults, female, racial minority, ethnic minority, foreign-born,
+          indicators in the IPD analysis: youth, older adults, female, People of Color, ethnic minority, foreign-born,
           limited English proficiency, disabled, and low-income. The concentrations of these populations are mapped for
           each Census tract in the region.
         </Typography>

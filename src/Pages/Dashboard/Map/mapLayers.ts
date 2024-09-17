@@ -10,7 +10,7 @@ const ipdScoreFields = {
   lep: 'le_score',
   low_income: 'li_score',
   older_adults: 'oa_score',
-  racial_minority: 'rm_score',
+  poc: 'rm_score',
   youth: 'y_score',
 } as Record<IndicatorIds, string>;
 
