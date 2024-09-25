@@ -1,4 +1,4 @@
-import { Box, Button, Link, Typography, styled } from '@mui/material';
+import { Box, Button, IconButton, Link, Tooltip, Typography, styled } from '@mui/material';
 import { HEADER_HEIGHT } from '../consts';
 import HomeIcon from '@mui/icons-material/Home';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
@@ -10,6 +10,7 @@ import { resetState } from '../redux/slices/dataSlice';
 import '../index.css';
 import DVRPC_MINI from '../assets/images/dvrpc-mini.svg';
 import CSVComponent from './Export/CSV/CSVComponent';
+import InfoIcon from '@mui/icons-material/Info';
 
 const StyledButton = styled(Button)(({ theme }) => ({
   marginRight: 12,
@@ -69,6 +70,22 @@ function Header() {
           <Box>
             {selectedId !== '' && (
               <>
+                <Tooltip title="Data Dictionary" placement='left' arrow slotProps={{
+                  popper: {
+                    modifiers: [
+                      {
+                        name: 'offset',
+                        options: {
+                          offset: [0, -14],
+                        },
+                      },
+                    ],
+                  },
+                }}>
+                  <IconButton sx={{ color: 'black' }} href='https://dvrpc-dvrpcgis.opendata.arcgis.com/datasets/dvrpcgis::indicators-of-potential-disadvantage/about' target='_blank'>
+                    <InfoIcon />
+                  </IconButton>
+                </Tooltip>
                 <CSVComponent />
                 <PrintComponent />
               </>

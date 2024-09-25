@@ -10,7 +10,7 @@ function PreviousSelection() {
     <Box position="absolute" left={0} top={0} zIndex={3}>
       <IconButton href={BASE_URL + previousUrl}>
         <ArrowBackIosIcon />
-        <Typography variant="body2">Previous Selection</Typography>
+        <Typography variant="body2">Back</Typography>
       </IconButton>
     </Box>
   );

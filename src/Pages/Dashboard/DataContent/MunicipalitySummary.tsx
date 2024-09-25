@@ -1,5 +1,5 @@
 import { useAppSelector } from '../../../redux/hooks';
-import { Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { TitleWrapper } from './consts';
 import { useGetBoundaryTractDataQuery } from '../../../redux/services/ipd';
 
@@ -21,9 +21,12 @@ function MunicipalitySummary(props: Props) {
 
   return (
     <TitleWrapper print={print}>
-      <Typography variant="h2">{`${munName}, ${coName} County`}</Typography>
-      <Typography variant="body1">{`Number of tracts within this municipality: ${data.length}`}</Typography>
-      <Typography variant="body1">{`Estimated Population: ${estimatedPop}`}</Typography>
+      <Box maxWidth='65%' margin='auto'>
+        <Typography variant="h2">{`${munName}, ${coName} County`}</Typography>
+        <Typography variant="body1">{`Number of tracts within this municipality: ${data.length}`}</Typography>
+        <Typography variant="body1">{`Estimated Population: ${estimatedPop}`}</Typography>
+      </Box>
+
     </TitleWrapper>
   );
 }
