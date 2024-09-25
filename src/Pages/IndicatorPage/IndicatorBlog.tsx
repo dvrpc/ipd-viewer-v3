@@ -408,54 +408,15 @@ function IndicatorBlog() {
             </StyledTableWrapper>
           </StyledParagraphWrapper>
         </BlogPaper>
-        <BlogPaper id="disabled">
-          <StyledSectionTitle variant="h3">People with Disabilities</StyledSectionTitle>
-          <StyledIconWrapper>{additionalIcon}</StyledIconWrapper>
-          <StyledParagraphWrapper>
-            <Typography variant="body1">
-              The Disabled indicator addresses the populations included in{' '}
-              <Link href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
-                FHWA’s Title VI and Additional Nondiscrimination Requirements under Section 504 of the Rehabilitation
-                Act of 1973 and Americans With Disabilities Act of 1990
-              </Link>
-              , which protects persons with a disability against discrimination.
-            </Typography>
-            <br />
-            <Typography variant="body1">
-              This indicator uses{' '}
-              <Link
-                href="https://www.census.gov/acs/www/about/why-we-ask-each-question/disability/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                disability data from the ACS
-              </Link>{' '}
-              and includes all persons in the region who indicated they experience one or more physical and/or mental
-              disabilities. For more information on why the Census collects this data, check out their topic page on
-              disability{' '}
-              <Link
-                href="https://www.census.gov/acs/www/about/why-we-ask-each-question/disability/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                here
-              </Link>
-              .
-            </Typography>
-            <StyledTableWrapper>
-              <IndicatorCountyMeansTable field="d_pct" />
-            </StyledTableWrapper>
-          </StyledParagraphWrapper>
-        </BlogPaper>
 
-        <BlogPaper id="racial_minority">
-          <StyledSectionTitle variant="h3">Racial Minority</StyledSectionTitle>
+        <BlogPaper id="poc">
+          <StyledSectionTitle variant="h3">People of Color</StyledSectionTitle>
           <StyledIconWrapper>
             {ejIcon} {title6Icon}
           </StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
-              The Racial Minority indicator addresses the populations included in{' '}
+              The People of Color indicator addresses the populations included in{' '}
               <Link href="https://www.justice.gov/crt/fcs/TitleVI-Overview" target="_blank" rel="noreferrer">
                 Title VI of the Civil Rights Act
               </Link>
@@ -499,6 +460,45 @@ function IndicatorBlog() {
             </Typography>
             <StyledTableWrapper>
               <IndicatorCountyMeansTable field="rm_pct" />
+            </StyledTableWrapper>
+          </StyledParagraphWrapper>
+        </BlogPaper>
+        <BlogPaper id="disabled">
+          <StyledSectionTitle variant="h3">People with Disabilities</StyledSectionTitle>
+          <StyledIconWrapper>{additionalIcon}</StyledIconWrapper>
+          <StyledParagraphWrapper>
+            <Typography variant="body1">
+              The Disabled indicator addresses the populations included in{' '}
+              <Link href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
+                FHWA’s Title VI and Additional Nondiscrimination Requirements under Section 504 of the Rehabilitation
+                Act of 1973 and Americans With Disabilities Act of 1990
+              </Link>
+              , which protects persons with a disability against discrimination.
+            </Typography>
+            <br />
+            <Typography variant="body1">
+              This indicator uses{' '}
+              <Link
+                href="https://www.census.gov/acs/www/about/why-we-ask-each-question/disability/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                disability data from the ACS
+              </Link>{' '}
+              and includes all persons in the region who indicated they experience one or more physical and/or mental
+              disabilities. For more information on why the Census collects this data, check out their topic page on
+              disability{' '}
+              <Link
+                href="https://www.census.gov/acs/www/about/why-we-ask-each-question/disability/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                here
+              </Link>
+              .
+            </Typography>
+            <StyledTableWrapper>
+              <IndicatorCountyMeansTable field="d_pct" />
             </StyledTableWrapper>
           </StyledParagraphWrapper>
         </BlogPaper>

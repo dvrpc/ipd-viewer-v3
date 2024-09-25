@@ -123,7 +123,7 @@ function HomePageBlog() {
               <ul className="indicator-list">
                 <li>
                   <Typography fontSize={15} variant="body1" textAlign="left">
-                    Racial Minority
+                    People of Color
                   </Typography>
                 </li>
                 <li>
@@ -258,7 +258,7 @@ function HomePageBlog() {
             <Grid item xs={6} textAlign="left">
               <Typography variant="body1">
                 Shoshana Akins <br />
-                Senior Public Participation Planner <br />
+                Manager of Public Participation Planning <br />
                 Office of Communications and Engagement <br />
                 Phone: 215-238-2817 <br />
                 Email: <Link href="mailto:sakins@dvrpc.org">sakins@dvrpc.org</Link>

@@ -10,7 +10,7 @@ export const indicatorFieldLabelMapping = {
   'Low Income': 'li_pct',
   'Older Adults': 'oa_pct',
   'People with Disabilities': 'd_pct',
-  'Racial Minority': 'rm_pct',
+  'People of Color': 'rm_pct',
   Youth: 'y_pct',
 } as Record<IndicatorLabels, string>;
 
@@ -22,7 +22,7 @@ export const expandableIndicatorMap = {
   'Low Income': false,
   'Older Adults': false,
   'People with Disabilities': false,
-  'Racial Minority': true,
+  'People of Color': true,
   Youth: false,
 };
 
