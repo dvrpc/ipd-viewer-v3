@@ -313,7 +313,7 @@ function MapboxMap() {
 
     mapRef.current = new Map({
       container: mapContainerRef.current,
-      style: 'mapbox://styles/crvanpollard/clmqidmqj04uh01ma2mkla3yz',
+      style: 'mapbox://styles/crvanpollard/cm1qifnx400ik01pdehvw8xc6',
       center: [-75.2273, 40.071],
       trackResize: true,
       scrollZoom: noParams,

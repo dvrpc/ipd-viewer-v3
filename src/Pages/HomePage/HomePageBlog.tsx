@@ -49,7 +49,7 @@ function HomePageBlog() {
           </StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
-              This webmap is intended to be a resource for DVRPC staff, partner agencies, and residents of the
+              This web map is intended to be a resource for DVRPC staff, partner agencies, and residents of the
               nine-county Greater Philadelphia region.
             </Typography>
             <br />
@@ -234,21 +234,50 @@ function HomePageBlog() {
             </Typography>
             <br />
             <Typography variant="body1">
-              DVRPC fully complies with Title VI of the Civil Rights Act of 1964, the Civil Rights Restoration Act of
-              1987, Executive Order 12898 on Environmental Justice, and related nondiscrimination statutes and
-              regulations in all programs and activities. DVRPC’s website, www.dvrpc.org , may be translated into
-              multiple languages. Publications and other public documents can be made available in alternative languages
-              and formats, if requested. DVRPC public meetings are always held in ADA-accessible facilities, and in
-              transit-accessible locations when possible.
+              The Delaware Valley Regional Planning Commission (DVRPC) fully complies with Title VI of the Civil Rights
+              Act of 1964, the Civil Rights Restoration Act of 1987, Executive Order 12898 on Environmental Justice, and
+              related nondiscrimination mandates in all programs and activities. DVRPC is committed to ensuring that no
+              person is excluded from participation in, or denied the benefits of, all programs and activities on the
+              basis of race, creed color, national origin, age, gender, disability, sexual orientation, or income level,
+              as protected by Title VI of the Civil Rights Act of 1964 and other related nondiscrimination mandates.
             </Typography>
             <br />
             <Typography variant="body1">
-              Auxiliary services can be provided to individuals who submit a request at least seven days prior to a
-              public meeting. Requests will be accommodated to the greatest extent possible. Any person who believes
-              they have been aggrieved by an unlawful discriminatory practice by DVRPC under Title VI has a right to
-              file a formal complaint. Any such complaint may be in writing and filed with DVRPC’s Title VI Compliance
-              Manager and/or the appropriate state or federal agency within 180 days of the alleged discriminatory
-              occurrence.
+              DVRPC's website,{' '}
+              <Link href="dvrpc.org" target="_blank">
+                www.dvrpc.org
+              </Link>
+              , may be translated into multiple languages. Publications and other public documents can be made available
+              in alternative languages and formats, if requested. DVRPC’s public meetings are always held in
+              ADA-accessible facilities, and held in transit-accessible locations whenever possible. DVRPC will work to
+              accommodate all reasonable requests for translation, interpretation, accommodations or other auxiliary
+              services and encourages that requests be made at least seven days prior to a public meeting. Requests can
+              be made by contacting the Commission’s ADA and Title VI Compliance Officer Shoshana Akins via email at{' '}
+              <Link href="mailto:public_affairs@dvrpc.org">public_affairs@dvrpc.org</Link>, calling (215) 592-1800, or
+              while registering for an upcoming meeting.
+            </Typography>
+            <Typography variant="body1">
+              Any person who believes they have been aggrieved by an unlawful discriminatory practice by DVRPC under
+              Title VI has a right to file a formal complaint. Any such complaint must be in writing and filed with
+              DVRPC's ADA and Title VI Compliance Officer Shoshana Akins and/or the appropriate state or federal agency
+              within 180 days of the alleged discriminatory occurrence. Complaints that a program, service, or activity
+              of DVRPC is not accessible to persons with disabilities should be directed to Shoshana Akins as well. For
+              more information on DVRPC's Title VI program or to obtain a{' '}
+              <Link
+                href="https://www.dvrpc.org/GetInvolved/TitleVI/pdf/TitleVIComplaintForm_English.pdf"
+                target="_blank"
+              >
+                Title VI Complaint Form (pdf)
+              </Link>
+              , please visit:
+              <Link href="https://www.dvrpc.org/GetInvolved/TitleVI/" target="_blank">
+                www.dvrpc.org/GetInvolved/TitleVI
+              </Link>
+              , call (215) 592-1800, or email{' '}
+              <Link href="mailto:public_affairs@dvrpc.org" target="_blank">
+                public_affairs@dvrpc.org
+              </Link>
+              .
             </Typography>
           </StyledParagraphWrapper>
         </BlogPaper>
