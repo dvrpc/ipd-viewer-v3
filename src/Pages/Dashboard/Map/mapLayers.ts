@@ -19,6 +19,7 @@ function getIpdClassLayer(id: string, field: string, visible: boolean): AnyLayer
     id: id,
     type: 'fill',
     source: 'ipd',
+    "source-layer": 'ipd',
     paint: {
       'fill-color': [
         'case',
@@ -40,6 +41,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
       id: 'ipd_default',
       type: 'fill',
       source: 'ipd',
+      "source-layer": 'ipd',
       paint: {
         'fill-color': [
           'step',
@@ -113,6 +115,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     id: 'tract-fill',
     type: 'fill',
     source: 'ipd',
+    "source-layer": 'ipd',
     paint: {
       'fill-color': '#FFFFFF',
       'fill-opacity': 0.0,
@@ -126,6 +129,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     id: 'tract-outline',
     type: 'line',
     source: 'ipd',
+    "source-layer": 'ipd',
     paint: {
       'line-color': '#ff0000',
       'line-width': [
@@ -143,6 +147,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     id: 'tract-click',
     type: 'fill',
     source: 'ipd',
+    "source-layer": 'ipd',
     paint: {
       'fill-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#FFFFFF', '#222222'],
       'fill-opacity': ['case', ['boolean', ['feature-state', 'selected'], false], 0.0, 0.4],

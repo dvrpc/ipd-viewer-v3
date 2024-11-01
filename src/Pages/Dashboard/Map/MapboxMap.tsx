@@ -56,6 +56,7 @@ function MapboxMap() {
     if (!map) return;
     map.removeFeatureState({
       source: 'ipd',
+      sourceLayer: 'ipd'
     });
     map.removeFeatureState({
       source: 'boundaries',
@@ -96,7 +97,7 @@ function MapboxMap() {
     map.setFeatureState(
       {
         source: isDefaultLayer ? 'ipd' : 'boundaries',
-        ...(!isDefaultLayer && { sourceLayer: boundaryTypeSourceLayerLookup[layer] }),
+        sourceLayer: isDefaultLayer ? 'ipd' : boundaryTypeSourceLayerLookup[layer],
         id: id,
       },
       { hover: hover },
@@ -136,6 +137,7 @@ function MapboxMap() {
     map.setFeatureState(
       {
         source: 'ipd',
+        sourceLayer: 'ipd',
         id: id,
       },
       { selected: selected },
@@ -408,9 +410,7 @@ function MapboxMap() {
 
     map.removeFeatureState({
       source: previousDefaultLayer ? 'ipd' : 'boundaries',
-      ...(!previousDefaultLayer && {
-        sourceLayer: boundaryTypeSourceLayerLookup[previousBoundaryType],
-      }),
+      sourceLayer: previousDefaultLayer ? 'ipd' : boundaryTypeSourceLayerLookup[previousBoundaryType]
     });
   }, [mapRef, sidebarFilters.selectedBoundaryType, sidebarFilters.selectedBoundaryTypePrevious]);
 
