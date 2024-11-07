@@ -9,7 +9,14 @@ function Layout() {
   return (
     <Box height="100vh" bgcolor="#F0F0F0">
       <Header />
-      <Outlet />
+      {!isMap ? (
+        <Box>
+          <Outlet />
+        </Box>
+      ) : (
+        <Outlet />
+      )}
+
       {!isMap && <Footer />}
     </Box>
   );
