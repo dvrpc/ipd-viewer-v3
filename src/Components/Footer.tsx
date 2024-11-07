@@ -17,7 +17,7 @@ function Footer() {
       alignItems="center"
       justifyContent="center"
       gap={4}
-      height={256}
+      height={220}
     >
       <Box>
         <Link href="https://www.dvrpc.org" target="_blank">
@@ -46,9 +46,6 @@ function Footer() {
             <Link key="facebook" href="https://www.facebook.com/DVRPC" target="_blank" className="!pl-0 md:!pl-2">
               <img src={Facebook} alt="facebook logo" className="h-4 w-4" height="16px" />
             </Link>
-            <Link key="twitter" href="https://www.twitter.com/DVRPC" target="_blank">
-              <img src={Twitter} alt="twitter logo" className="h-4 w-4" height="16px" />
-            </Link>
             <Link key="instagram" href="https://www.instagram.com/dvrpc/" target="_blank">
               <img src={Instagram} alt="instagram logo" className="h-4 w-4" height="16px" />
             </Link>
@@ -61,6 +58,9 @@ function Footer() {
             </Link>
             <Link key="youtube" href="https://www.youtube.com/channel/UCEU8UI5_iGkVypHP93b5jLA" target="_blank">
               <img src={Youtube} alt="youtube logo" className="h-4 w-4" height="16px" />
+            </Link>
+            <Link key="twitter" href="https://www.twitter.com/DVRPC" target="_blank">
+              <img src={Twitter} alt="twitter logo" className="h-4 w-4" height="16px" />
             </Link>
           </Box>
         </Box>

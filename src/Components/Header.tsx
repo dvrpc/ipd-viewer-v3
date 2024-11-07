@@ -53,8 +53,10 @@ function Header() {
         <Link href="https://www.dvrpc.org/" target="_blank" marginTop="12px">
           <img src={DVRPC_MINI} alt="dvrpc logo" height="46px" />
         </Link>
-
-        <Typography variant="h1" color="white" paddingLeft={2}>
+        <Typography fontSize="2em" fontWeight={200} marginX={2} color="white">
+          |
+        </Typography>
+        <Typography variant="h1" color="white">
           Equity Analysis for the Greater Philadelphia Region
         </Typography>
       </Box>
@@ -70,19 +72,28 @@ function Header() {
           <Box>
             {selectedId !== '' && (
               <>
-                <Tooltip title="Data Dictionary" placement='left' arrow slotProps={{
-                  popper: {
-                    modifiers: [
-                      {
-                        name: 'offset',
-                        options: {
-                          offset: [0, -14],
+                <Tooltip
+                  title="Data Dictionary"
+                  placement="left"
+                  arrow
+                  slotProps={{
+                    popper: {
+                      modifiers: [
+                        {
+                          name: 'offset',
+                          options: {
+                            offset: [0, -14],
+                          },
                         },
-                      },
-                    ],
-                  },
-                }}>
-                  <IconButton sx={{ color: 'black' }} href='https://dvrpc-dvrpcgis.opendata.arcgis.com/datasets/dvrpcgis::indicators-of-potential-disadvantage/about' target='_blank'>
+                      ],
+                    },
+                  }}
+                >
+                  <IconButton
+                    sx={{ color: 'black' }}
+                    href="https://dvrpc-dvrpcgis.opendata.arcgis.com/datasets/dvrpcgis::indicators-of-potential-disadvantage/about"
+                    target="_blank"
+                  >
                     <InfoIcon />
                   </IconButton>
                 </Tooltip>
