@@ -16,6 +16,12 @@ export const NAVIGATOR_WIDTH = 400;
 export const BASE_URL = process.env.NODE_ENV === 'production' ? '/webmaps/ipd-v3/' : '/';
 
 export const indicatorOptionMap = {
+  ipd_default: {
+    label: 'All Indicators Combined',
+    ej: false,
+    title6: false,
+    additional: false,
+  },
   ethnic_minority: {
     label: 'Ethnic Minority',
     ej: true,
@@ -71,12 +77,6 @@ export const indicatorOptionMap = {
     ej: false,
     title6: false,
     additional: true,
-  },
-  ipd_default: {
-    label: 'All Indicators Combined',
-    ej: false,
-    title6: false,
-    additional: false,
   },
 } as Record<IndicatorIds, IndicatorInfo>;
 

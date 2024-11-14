@@ -71,7 +71,7 @@ const selectionContentMap = {
 
 const selectionContentTitleMap = {
   Filters: 'Select an Indicator',
-  'Map Options': 'Choose a Selection Type',
+  'Map Options': 'Select Geography',
   '': '',
 };
 

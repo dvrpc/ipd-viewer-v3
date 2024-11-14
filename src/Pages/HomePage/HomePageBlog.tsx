@@ -234,12 +234,12 @@ function HomePageBlog() {
             </Typography>
             <br />
             <Typography variant="body1">
-              The Delaware Valley Regional Planning Commission (DVRPC) fully complies with Title VI of the Civil Rights
-              Act of 1964, the Civil Rights Restoration Act of 1987, Executive Order 12898 on Environmental Justice, and
-              related nondiscrimination mandates in all programs and activities. DVRPC is committed to ensuring that no
-              person is excluded from participation in, or denied the benefits of, all programs and activities on the
-              basis of race, creed color, national origin, age, gender, disability, sexual orientation, or income level,
-              as protected by Title VI of the Civil Rights Act of 1964 and other related nondiscrimination mandates.
+              DVRPC fully complies with Title VI of the Civil Rights Act of 1964, the Civil Rights Restoration Act of
+              1987, Executive Order 12898 on Environmental Justice, and related nondiscrimination mandates in all
+              programs and activities. DVRPC is committed to ensuring that no person is excluded from participation in,
+              or denied the benefits of, all programs and activities on the basis of race, creed color, national origin,
+              age, gender, disability, sexual orientation, or income level, as protected by Title VI of the Civil Rights
+              Act of 1964 and other related nondiscrimination mandates.
             </Typography>
             <br />
             <Typography variant="body1">
@@ -256,6 +256,7 @@ function HomePageBlog() {
               <Link href="mailto:public_affairs@dvrpc.org">public_affairs@dvrpc.org</Link>, calling (215) 592-1800, or
               while registering for an upcoming meeting.
             </Typography>
+            <br />
             <Typography variant="body1">
               Any person who believes they have been aggrieved by an unlawful discriminatory practice by DVRPC under
               Title VI has a right to file a formal complaint. Any such complaint must be in writing and filed with

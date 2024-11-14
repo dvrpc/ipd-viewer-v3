@@ -3,6 +3,7 @@ import { useAppDispatch, useAppSelector } from '../../../redux/hooks';
 import { BoundaryTypeLabels } from '../../../types';
 import { boundaryTypeLabelToValue, boundaryTypeValueToLabel, mapOptions } from '../../../consts';
 import { setSelectedBoundaryType } from '../../../redux/slices/dataSlice';
+import { StyledRadio } from './const';
 
 function MapOptionRadioGroup() {
   const dispatch = useAppDispatch();
@@ -25,7 +26,7 @@ function MapOptionRadioGroup() {
               key={value}
               label={value}
               value={value}
-              control={<Radio onClick={() => handleSelect(value)} />}
+              control={<StyledRadio onClick={() => handleSelect(value)} />}
             />
           ))}
         </RadioGroup>

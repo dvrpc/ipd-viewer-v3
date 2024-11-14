@@ -7,6 +7,7 @@ import EJ from '../../../assets/images/EJ.svg';
 import VI from '../../../assets/images/VI.svg';
 import Additional from '../../../assets/images/Additional.svg';
 import useUrlParams from '../../../hooks/useUrlParams';
+import { StyledRadio } from './const';
 
 const CIRCLE_RADIUS = 12;
 
@@ -43,7 +44,11 @@ function IndicatorRadioGroup() {
           {indicatorOptionMapEntries.map(([id, info]) => {
             return (
               <Box key={id} display="flex" justifyContent="space-between" width="100%">
-                <FormControlLabel label={info.label} value={id} control={<Radio onClick={() => handleSelect(id)} />} />
+                <FormControlLabel
+                  label={info.label}
+                  value={id}
+                  control={<StyledRadio onClick={() => handleSelect(id)} />}
+                />
                 <Box display="flex" alignItems="center" gap={1} paddingRight={2}>
                   {info.ej && ejIcon}
                   {info.title6 && title6Icon}
