@@ -1,4 +1,4 @@
-import { Box, FormControl, FormControlLabel, Radio, RadioGroup, Typography } from '@mui/material';
+import { Box, FormControl, FormControlLabel, RadioGroup, Typography } from '@mui/material';
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks';
 import { Entries, IndicatorIds, UrlParams } from '../../../types';
 import { DRAWER_WIDTH, indicatorOptionMap } from '../../../consts';

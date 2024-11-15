@@ -1,4 +1,4 @@
-import { Box, FormControl, FormControlLabel, Radio, RadioGroup } from '@mui/material';
+import { Box, FormControl, FormControlLabel, RadioGroup } from '@mui/material';
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks';
 import { BoundaryTypeLabels } from '../../../types';
 import { boundaryTypeLabelToValue, boundaryTypeValueToLabel, mapOptions } from '../../../consts';
