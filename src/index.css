@@ -22,11 +22,6 @@ body {
   font-size: 15px;
 }
 
-.main-content {
-  display: flex;
-  flex-grow: 1;
-}
-
 .map {
   flex: 1;
 }

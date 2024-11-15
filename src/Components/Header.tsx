@@ -1,4 +1,4 @@
-import { Box, Button, IconButton, Link, Tooltip, Typography, styled } from '@mui/material';
+import { Box, Button, IconButton, Link, Tooltip, Typography, styled, useMediaQuery } from '@mui/material';
 import { HEADER_HEIGHT } from '../consts';
 import HomeIcon from '@mui/icons-material/Home';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
@@ -11,15 +11,31 @@ import '../index.css';
 import DVRPC_MINI from '../assets/images/dvrpc-mini.svg';
 import CSVComponent from './Export/CSV/CSVComponent';
 import InfoIcon from '@mui/icons-material/Info';
+import theme from '../theme';
 
 const StyledButton = styled(Button)(({ theme }) => ({
+  [theme.breakpoints.up('sm')]: {
+    paddingLeft: 12,
+  },
   marginRight: 12,
   backgroundColor: theme.palette.primary.light,
   '&:hover': {
     background: theme.palette.primary.main,
   },
-  paddingLeft: 12,
 }));
+
+const StyledTitle = styled(Typography)(({ theme }) => ({
+  [theme.breakpoints.down('lg')]: {
+    fontSize: '22px'
+  },
+  // [theme.breakpoints.down('sm')]: {
+  //   fontSize: '18px'
+  // },
+  [theme.breakpoints.down('sm')]: {
+    fontSize: '18px'
+  },
+}));
+
 
 function Header() {
   const dispatch = useDispatch();
@@ -27,6 +43,7 @@ function Header() {
   const navigate = useNavigate();
   const selectedId = useAppSelector((state) => state.data.selectedId);
   const isHome = location.pathname === '/';
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const handleClick = (route: string) => {
     navigate(route);
@@ -51,22 +68,22 @@ function Header() {
     >
       <Box display="flex" paddingLeft={2} alignItems="center">
         <Link href="https://www.dvrpc.org/" target="_blank" marginTop="12px">
-          <img src={DVRPC_MINI} alt="dvrpc logo" height="46px" />
+          <img src={DVRPC_MINI} alt="dvrpc logo" height={!isMobile ? "46px" : "32px"} />
         </Link>
-        <Typography fontSize="2em" fontWeight={200} marginX={2} color="white">
+        <Typography fontSize="2em" fontWeight={200} marginX={!isMobile ? 2 : 1} color="white">
           |
         </Typography>
-        <Typography variant="h1" color="white">
+        <StyledTitle variant="h1" color="white">
           Equity Analysis for the Greater Philadelphia Region
-        </Typography>
+        </StyledTitle>
       </Box>
       <Box display="flex" flexDirection="row">
         {isHome ? (
           <StyledButton onClick={() => handleClick('/map')} variant="contained">
             <LocationOnIcon />
-            <Typography marginLeft={1} variant="body1">
+            {!isMobile && <Typography marginLeft={1} variant="body1">
               View Map
-            </Typography>
+            </Typography>}
           </StyledButton>
         ) : (
           <Box>
@@ -103,9 +120,9 @@ function Header() {
             )}
             <StyledButton onClick={() => handleClick('/')} variant="contained">
               <HomeIcon />
-              <Typography marginLeft={1} variant="body1">
+              {!isMobile && <Typography marginLeft={1} variant="body1">
                 Home
-              </Typography>
+              </Typography>}
             </StyledButton>
           </Box>
         )}

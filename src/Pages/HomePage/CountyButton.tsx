@@ -19,6 +19,16 @@ const StyledButton = styled(Button)(({ theme }) => ({
   height: '40px',
 }));
 
+const StyledTypography = styled(Typography)(({ theme }) => ({
+  [theme.breakpoints.down('sm')]: {
+    fontSize: 14,
+  },
+  [theme.breakpoints.up('sm')]: {
+    fontSize: 16,
+  },
+  fontWeight: 700
+}));
+
 function CountyButton(props: Props) {
   const { id, name, coords } = props;
   const navigate = useNavigate();
@@ -30,9 +40,9 @@ function CountyButton(props: Props) {
 
   return (
     <StyledButton variant="contained" onClick={handleClick}>
-      <Typography variant="body2" fontWeight={700}>
+      <StyledTypography fontWeight={700}>
         {name}
-      </Typography>
+      </StyledTypography>
     </StyledButton>
   );
 }

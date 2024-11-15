@@ -32,7 +32,7 @@ const theme = createTheme({
     },
     secondary: {
       main: '#3169A8',
-      dark: '#293890',
+      dark: '#003B59',
       light: '#3B9FBA',
     },
   },
@@ -41,6 +41,15 @@ const theme = createTheme({
       defaultProps: {
         color: '#3169A8',
       },
+    },
+  },
+  breakpoints: {
+    values: {
+      xs: 0,
+      sm: 768,
+      md: 950,
+      lg: 1110,
+      xl: 1536,
     },
   },
 });

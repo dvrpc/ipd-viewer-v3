@@ -1,4 +1,4 @@
-import { Typography, Grid, Link, Box } from '@mui/material';
+import { Typography, Grid, Link, Box, styled } from '@mui/material';
 import histogramMethodUrl from '../../assets/images/histogram_method.png';
 import {
   BlogPaper,
@@ -14,6 +14,16 @@ import CountyButton from './CountyButton';
 
 const countyList: CentroidList = _countyList;
 
+export const StyledLookupContainer = styled(Box)(({ theme }) => ({
+  [theme.breakpoints.down('lg')]: {
+    flexDirection: 'column',
+  },
+  display: 'flex',
+  gap: theme.spacing(2),
+  alignItems: 'center',
+  marginBottom: theme.spacing(2)
+}));
+
 function HomePageBlog() {
   return (
     <StyledBlogContainer>
@@ -21,13 +31,13 @@ function HomePageBlog() {
         <BlogPaper id="search">
           <StyledSectionTitle variant="h3">Quick Search</StyledSectionTitle>
           <StyledParagraphWrapper>
-            <Box display="flex" gap={2} alignItems="center" marginBottom={2}>
+            <StyledLookupContainer>
               <Typography variant="h4" width={190} textAlign="right">
                 Municipality Lookup
               </Typography>
               <QuickSearch />
-            </Box>
-            <Box display="flex" gap={2} alignItems="center" marginBottom={2}>
+            </StyledLookupContainer>
+            <StyledLookupContainer>
               <Typography variant="h4" width={190} textAlign="right">
                 County Lookup
               </Typography>
@@ -40,7 +50,7 @@ function HomePageBlog() {
                   );
                 })}
               </Grid>
-            </Box>
+            </StyledLookupContainer>
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="purpose">
@@ -243,7 +253,7 @@ function HomePageBlog() {
             </Typography>
             <br />
             <Typography variant="body1">
-              DVRPC's website,{' '}
+              DVRPC’s website,{' '}
               <Link href="dvrpc.org" target="_blank">
                 www.dvrpc.org
               </Link>
@@ -260,10 +270,10 @@ function HomePageBlog() {
             <Typography variant="body1">
               Any person who believes they have been aggrieved by an unlawful discriminatory practice by DVRPC under
               Title VI has a right to file a formal complaint. Any such complaint must be in writing and filed with
-              DVRPC's ADA and Title VI Compliance Officer Shoshana Akins and/or the appropriate state or federal agency
+              DVRPC’s ADA and Title VI Compliance Officer Shoshana Akins and/or the appropriate state or federal agency
               within 180 days of the alleged discriminatory occurrence. Complaints that a program, service, or activity
               of DVRPC is not accessible to persons with disabilities should be directed to Shoshana Akins as well. For
-              more information on DVRPC's Title VI program or to obtain a{' '}
+              more information on DVRPC’s Title VI program or to obtain a{' '}
               <Link
                 href="https://www.dvrpc.org/GetInvolved/TitleVI/pdf/TitleVIComplaintForm_English.pdf"
                 target="_blank"

@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 import mapboxgl, { LngLat, LngLatBounds, Map, NavigationControl } from 'mapbox-gl';
-import { Box } from '@mui/material';
+import { Box, styled } from '@mui/material';
 import sources from './mapSources';
 import getLayers from './mapLayers';
 import { MouseEvent, IpdTractData, BoundaryData, IndicatorIds, BoundaryTypes, UrlParams } from '../../../types';
@@ -25,6 +25,17 @@ import useUrlParams from '../../../hooks/useUrlParams';
 import { useLocation } from 'react-router-dom';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
+
+export const StyledMapContainer = styled(Box)(({ theme }) => ({
+  [theme.breakpoints.down('sm')]: {
+    width: '100%',
+    height: '70%'
+  },
+  [theme.breakpoints.up('sm')]: {
+    flex: 1
+  },
+}));
+
 
 function MapboxMap() {
   const dispatch = useAppDispatch();
@@ -426,7 +437,7 @@ function MapboxMap() {
     <>
       <Legend />
       {clickId && <RemoveSelectionPopup handleClick={handleRemoveSelection} />}
-      <Box ref={mapContainerRef} flex={1} />
+      <StyledMapContainer ref={mapContainerRef} />
     </>
   );
 }
