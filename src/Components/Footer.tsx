@@ -8,17 +8,16 @@ import Youtube from '../assets/images/youtube.svg';
 import theme from '../theme';
 
 export const StyledFooter = styled(Box)(({ theme }) => ({
-  [theme.breakpoints.up('lg')]: {
-    marginTop: theme.spacing(4)
+  [theme.breakpoints.up('md')]: {
+    marginTop: theme.spacing(4),
   },
   backgroundColor: theme.palette.secondary.main,
   width: '100%',
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
   gap: theme.spacing(4),
-  height: 220
-
+  height: 220,
 }));
 
 function Footer() {
@@ -28,7 +27,7 @@ function Footer() {
     <StyledFooter>
       <Box>
         <Link href="https://www.dvrpc.org" target="_blank">
-          <img src={DVRPC} alt="dvrpc logo" height={!isMobile ? "96px" : "65px"} />
+          <img src={DVRPC} alt="dvrpc logo" height={!isMobile ? '96px' : '65px'} />
         </Link>
       </Box>
       <Box
