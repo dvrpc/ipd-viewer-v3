@@ -4,7 +4,7 @@ import { BASE_URL, HEADER_HEIGHT } from '../../../consts';
 function LandingContent() {
   return (
     <Box width="100%" height={`calc(100% - ${HEADER_HEIGHT})`}>
-      <Box display="flex" marginTop={4} flexDirection="column" gap={2} marginBottom={2} paddingX={4}>
+      <Box display="flex" marginTop={4} flexDirection="column" gap={2} marginBottom={2} paddingX={4} overflow='auto'>
         <Typography textAlign="center" fontStyle="italic" variant="h3">
           Select a tract to view data
         </Typography>

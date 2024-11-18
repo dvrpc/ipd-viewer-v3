@@ -26,7 +26,7 @@ const TableContainerCard = styled(Card)({
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
-    backgroundColor: theme.palette.secondary.dark,
+    backgroundColor: theme.palette.secondary.main,
     color: theme.palette.common.white,
     fontWeight: 700,
   },

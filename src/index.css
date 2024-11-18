@@ -22,11 +22,6 @@ body {
   font-size: 15px;
 }
 
-.main-content {
-  display: flex;
-  flex-grow: 1;
-}
-
 .map {
   flex: 1;
 }
@@ -387,4 +382,22 @@ body {
 
   border-radius: 4px;
   color: #fff;
+}
+
+@media only screen and (max-width: 768px) {
+  .mapboxgl-ctrl-geocoder {
+    font-size: 0.8rem;
+    min-width: unset;
+    width: 75%;
+  }
+  .mapboxgl-ctrl-geocoder--input {
+    height: 30px;
+    padding: 6px 35px;
+    padding-right: 0;
+    top: 60px;
+  }
+  .mapboxgl-ctrl-geocoder--icon-search {
+    top: 3px;
+    left: 6px;
+  }
 }

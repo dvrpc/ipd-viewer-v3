@@ -1,4 +1,4 @@
-import { Box, Link, Typography } from '@mui/material';
+import { Box, Link, styled, Typography, useMediaQuery } from '@mui/material';
 import DVRPC from '../assets/images/dvrpc.svg';
 import Facebook from '../assets/images/facebook.svg';
 import Instagram from '../assets/images/instagram.svg';
@@ -7,21 +7,28 @@ import Twitter from '../assets/images/twitter.svg';
 import Youtube from '../assets/images/youtube.svg';
 import theme from '../theme';
 
+export const StyledFooter = styled(Box)(({ theme }) => ({
+  [theme.breakpoints.up('lg')]: {
+    marginTop: theme.spacing(4)
+  },
+  backgroundColor: theme.palette.secondary.main,
+  width: '100%',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: theme.spacing(4),
+  height: 220
+
+}));
+
 function Footer() {
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   return (
-    <Box
-      bgcolor={theme.palette.secondary.main}
-      width={'100%'}
-      marginTop={8}
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-      gap={4}
-      height={220}
-    >
+    <StyledFooter>
       <Box>
         <Link href="https://www.dvrpc.org" target="_blank">
-          <img src={DVRPC} alt="dvrpc logo" height="96px" />
+          <img src={DVRPC} alt="dvrpc logo" height={!isMobile ? "96px" : "65px"} />
         </Link>
       </Box>
       <Box
@@ -65,7 +72,7 @@ function Footer() {
           </Box>
         </Box>
       </Box>
-    </Box>
+    </StyledFooter>
   );
 }
 

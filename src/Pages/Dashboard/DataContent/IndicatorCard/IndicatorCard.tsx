@@ -1,4 +1,4 @@
-import { Box, Card, Grid, Typography, styled } from '@mui/material';
+import { Box, Card, Grid, Typography, styled, useMediaQuery } from '@mui/material';
 import { Classifier } from '../../../../types';
 import { useEffect, useRef, useState } from 'react';
 import IndicatorScale from './IndicatorScale';
@@ -6,6 +6,7 @@ import IndicatorClassifierBuckets from './IndicatorClassifierBuckets';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import { shouldNotForwardPropsWithKeys } from '../../../../utils';
+import theme from '../../../../theme';
 
 type Props = {
   index: number;
@@ -58,6 +59,7 @@ const ExpandDropdown = styled(Box)(({ theme }) => ({
 function IndicatorCard(props: Props) {
   const [divWidth, setDivWidth] = useState(0);
   const divRef = useRef<HTMLDivElement | null>(null);
+  const fullRow = useMediaQuery(theme.breakpoints.down('lg'));
 
   const { index, isLast, category, value, regionalAverage, min, max, classifier, expandable, expanded, toggleExpand } =
     props;
@@ -92,7 +94,7 @@ function IndicatorCard(props: Props) {
   );
 
   return (
-    <Grid item xs={6} {...(isLast ? { margin: 'auto' } : {})}>
+    <Grid item xs={fullRow ? 12 : 6} {...(isLast ? { margin: 'auto' } : {})}>
       {expandable ? <Item expanded={expanded}>{content}</Item> : <PrintItem>{content}</PrintItem>}
     </Grid>
   );

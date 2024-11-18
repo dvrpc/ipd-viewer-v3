@@ -1,29 +1,37 @@
 import { Box, Card, Paper, Typography, styled } from '@mui/material';
 import { HEADER_HEIGHT, NAVIGATOR_WIDTH } from '../consts';
 
-export const StyledBlogContainer = styled(Box)({
+export const StyledBlogContainer = styled(Box)(({ theme }) => ({
+  [theme.breakpoints.up('md')]: {
+    maxWidth: `calc(100% - ${NAVIGATOR_WIDTH + 96}px)`,
+    left: theme.spacing(6)
+  },
   position: 'relative',
-  left: 48,
-  maxWidth: `calc(100% - ${NAVIGATOR_WIDTH + 96}px)`,
   backgroundColor: '#F0F0F0',
   display: 'flex',
   justifyContent: 'center',
-});
+}));
 
 export const StyledBlogWrapper = styled(Box)(({ theme }) => ({
+  [theme.breakpoints.up('md')]: {
+    marginTop: 44,
+    top: 32,
+
+  },
+
   position: 'relative',
   display: 'inline-block',
   alignItems: 'center',
-  marginTop: theme.spacing(2),
   flexDirection: 'column',
   paddingBottom: theme.spacing(4),
   backgroundColor: '#F0F0F0',
-  top: HEADER_HEIGHT,
 }));
 
 export const BlogPaper = styled(Paper)(({ theme }) => ({
+
   position: 'relative',
   maxWidth: 1000,
+
   marginTop: theme.spacing(2),
   padding: theme.spacing(2),
   textAlign: 'center',
@@ -36,20 +44,32 @@ export const StyledParagraphWrapper = styled(Box)(({ theme }) => ({
   padding: theme.spacing(3),
 }));
 
-export const StyledCard = styled(Card)(({ theme }) => ({
-  position: 'sticky',
-  float: 'left',
-  top: HEADER_HEIGHT + 32,
-  width: NAVIGATOR_WIDTH,
+export const StyledBlogNavigator = styled(Card)(({ theme }) => ({
+  [theme.breakpoints.up('md')]: {
+    position: 'sticky',
+    float: 'left',
+    width: NAVIGATOR_WIDTH,
+    top: HEADER_HEIGHT + 32,
+    left: theme.spacing(4).valueOf(),
+    maxHeight: `calc(100vh - ${HEADER_HEIGHT + 96}px)`,
+    padding: theme.spacing(2),
+
+  },
+  [theme.breakpoints.down('md')]: {
+    width: '100%',
+    marginTop: HEADER_HEIGHT
+  },
   overflowY: 'auto',
-  left: theme.spacing(4).valueOf(),
-  padding: theme.spacing(2),
+  zIndex: 1,
   paddingBottom: theme.spacing(4),
-  maxHeight: '75%',
-  overflow: 'auto',
+  overflow: 'auto'
 }));
 
-export const StyledSectionTitle = styled(Typography)({
+export const StyledSectionTitle = styled(Typography)(({ theme }) => ({
   fontSize: '22px',
   fontWeight: 700,
-});
+  textAlign: 'left',
+  marginLeft: theme.spacing(3),
+  marginTop: theme.spacing(1),
+  color: theme.palette.secondary.dark
+}));

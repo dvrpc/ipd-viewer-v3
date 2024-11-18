@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 import mapboxgl, { LngLat, LngLatBounds, Map, NavigationControl } from 'mapbox-gl';
-import { Box } from '@mui/material';
+import { Box, styled, useMediaQuery } from '@mui/material';
 import sources from './mapSources';
 import getLayers from './mapLayers';
 import { MouseEvent, IpdTractData, BoundaryData, IndicatorIds, BoundaryTypes, UrlParams } from '../../../types';
@@ -23,8 +23,21 @@ import { geocoder, tooltip } from './consts';
 import { boundaryTypeSourceLayerLookup } from '../../../consts';
 import useUrlParams from '../../../hooks/useUrlParams';
 import { useLocation } from 'react-router-dom';
+import theme from '../../../theme';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
+
+export const StyledMapContainer = styled(Box)(({ theme }) => ({
+  [theme.breakpoints.down('sm')]: {
+    width: '100%',
+    height: `70%`,
+    top: 60
+  },
+  [theme.breakpoints.up('sm')]: {
+    flex: 1
+  },
+}));
+
 
 function MapboxMap() {
   const dispatch = useAppDispatch();
@@ -36,6 +49,7 @@ function MapboxMap() {
   const sidebarFilters = useAppSelector((state) => state.data.sidebarFilters);
   const selectedBoundaryType = useAppSelector((state) => state.data.sidebarFilters.selectedBoundaryType);
   const selectedLayer = useAppSelector((state) => state.data.selectedLayer);
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map>();
@@ -424,9 +438,9 @@ function MapboxMap() {
 
   return (
     <>
-      <Legend />
-      {clickId && <RemoveSelectionPopup handleClick={handleRemoveSelection} />}
-      <Box ref={mapContainerRef} flex={1} />
+      {!isMobile && <Legend />}
+      {(clickId && !isMobile) && <RemoveSelectionPopup handleClick={handleRemoveSelection} />}
+      <StyledMapContainer ref={mapContainerRef} />
     </>
   );
 }
