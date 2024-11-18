@@ -4,13 +4,14 @@ import MuiDrawer from '@mui/material/Drawer';
 
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks';
 import IndicatorRadioGroup from './IndicatorRadioGroup';
-import { DRAWER_WIDTH, HEADER_HEIGHT } from '../../../consts';
+import { DRAWER_WIDTH, HEADER_HEIGHT, SIDEBAR_WIDTH } from '../../../consts';
 import CloseIcon from '@mui/icons-material/Close';
 import { setSelectedContent } from '../../../redux/slices/dataSlice';
 import MapOptionRadioGroup from './MapOptionRadioGroup';
 
 const openedMixin = (theme: Theme): CSSObject => ({
-  width: DRAWER_WIDTH,
+  maxWidth: DRAWER_WIDTH,
+  width: `calc(100% - ${SIDEBAR_WIDTH}px)`,
   transition: theme.transitions.create('width', {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.enteringScreen,

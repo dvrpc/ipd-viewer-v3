@@ -3,8 +3,8 @@ import { HEADER_HEIGHT, NAVIGATOR_WIDTH } from '../consts';
 
 export const StyledBlogContainer = styled(Box)(({ theme }) => ({
   [theme.breakpoints.up('md')]: {
-    left: NAVIGATOR_WIDTH + 64,
-    maxWidth: `calc(100% - ${NAVIGATOR_WIDTH + 64}px)`,
+    maxWidth: `calc(100% - ${NAVIGATOR_WIDTH + 96}px)`,
+    left: theme.spacing(6)
   },
   position: 'relative',
   backgroundColor: '#F0F0F0',
@@ -14,8 +14,8 @@ export const StyledBlogContainer = styled(Box)(({ theme }) => ({
 
 export const StyledBlogWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.up('md')]: {
-    marginTop: theme.spacing(2),
-    top: HEADER_HEIGHT,
+    marginTop: 44,
+    top: 32,
 
   },
 
@@ -28,10 +28,7 @@ export const StyledBlogWrapper = styled(Box)(({ theme }) => ({
 }));
 
 export const BlogPaper = styled(Paper)(({ theme }) => ({
-  [theme.breakpoints.up('md')]: {
-    marginLeft: theme.spacing(2),
-    marginRight: theme.spacing(4),
-  },
+
   position: 'relative',
   maxWidth: 1000,
 
@@ -47,13 +44,14 @@ export const StyledParagraphWrapper = styled(Box)(({ theme }) => ({
   padding: theme.spacing(3),
 }));
 
-export const StyledCard = styled(Card)(({ theme }) => ({
+export const StyledBlogNavigator = styled(Card)(({ theme }) => ({
   [theme.breakpoints.up('md')]: {
-    position: 'fixed',
+    position: 'sticky',
+    float: 'left',
     width: NAVIGATOR_WIDTH,
     top: HEADER_HEIGHT + 32,
     left: theme.spacing(4).valueOf(),
-    maxHeight: '75%',
+    maxHeight: `calc(100vh - ${HEADER_HEIGHT + 96}px)`,
     padding: theme.spacing(2),
 
   },

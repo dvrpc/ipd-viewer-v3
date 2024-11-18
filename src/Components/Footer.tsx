@@ -9,7 +9,7 @@ import theme from '../theme';
 
 export const StyledFooter = styled(Box)(({ theme }) => ({
   [theme.breakpoints.up('lg')]: {
-    marginTop: theme.spacing(8)
+    marginTop: theme.spacing(4)
   },
   backgroundColor: theme.palette.secondary.main,
   width: '100%',

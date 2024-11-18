@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import MapIcon from '@mui/icons-material/Map';
 import InfoIcon from '@mui/icons-material/Info';
 import TableChartIcon from '@mui/icons-material/TableChart';
-import { StyledCard } from '../consts';
+import { StyledBlogNavigator } from '../consts';
 import LinkButton from '../../Components/LinkButton';
 
 function LandingPageNavigator() {
@@ -20,7 +20,7 @@ function LandingPageNavigator() {
   };
 
   return (
-    <StyledCard>
+    <StyledBlogNavigator>
       <Box display="flex" marginTop={2} flexDirection="column" gap={1.5} paddingX={2} overflow={'auto'}>
         <Typography variant="h2">Home</Typography>
         <Typography variant="h3">Jump To Section</Typography>
@@ -60,7 +60,7 @@ function LandingPageNavigator() {
           description="Access and download the data"
         />
       </Box>
-    </StyledCard>
+    </StyledBlogNavigator>
   );
 }
 

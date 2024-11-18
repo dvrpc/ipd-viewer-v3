@@ -61,7 +61,7 @@ function Header() {
       height={HEADER_HEIGHT}
       // bgcolor="#434343"
       boxShadow={2}
-      zIndex={1}
+      zIndex={3}
       sx={{
         background: 'linear-gradient(to right, #293890, #41B7C4)',
       }}
@@ -87,7 +87,7 @@ function Header() {
           </StyledButton>
         ) : (
           <Box>
-            {selectedId !== '' && (
+            {(selectedId !== '' && !isMobile) && (
               <>
                 <Tooltip
                   title="Data Dictionary"

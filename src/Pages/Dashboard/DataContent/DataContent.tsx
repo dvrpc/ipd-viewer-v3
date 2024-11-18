@@ -19,7 +19,13 @@ const ScrollableDataContent = styled(Box)(({ theme }) => ({
   paddingRight: 16,
   paddingTop: 16,
   paddingBottom: 32,
-  overflowY: 'auto',
+  [theme.breakpoints.up('sm')]: {
+    overflowY: 'auto',
+
+  },
+  [theme.breakpoints.down('sm')]: {
+    background: 'white'
+  },
 }));
 
 export function DataContent() {

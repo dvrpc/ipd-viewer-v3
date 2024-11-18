@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import MapIcon from '@mui/icons-material/Map';
 import HomeIcon from '@mui/icons-material/Home';
 import TableChartIcon from '@mui/icons-material/TableChart';
-import { StyledCard } from '../consts';
+import { StyledBlogNavigator } from '../consts';
 import LinkButton from '../../Components/LinkButton';
 
 function LandingPageNavigator() {
@@ -19,7 +19,7 @@ function LandingPageNavigator() {
     navigate(url);
   };
   return (
-    <StyledCard>
+    <StyledBlogNavigator>
       <Box display="flex" marginTop={2} flexDirection="column" gap={1.5} paddingX={2}>
         <Typography variant="h2">IPD Indicators</Typography>
         <Link variant="h3" href="#concentrations">
@@ -74,7 +74,7 @@ function LandingPageNavigator() {
           description="Access and download the data"
         />
       </Box>
-    </StyledCard>
+    </StyledBlogNavigator>
   );
 }
 

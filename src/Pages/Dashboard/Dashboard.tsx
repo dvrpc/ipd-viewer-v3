@@ -11,7 +11,7 @@ import '../../App.css';
 export const StyledMainContent = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
     width: '100%',
-    height: '70%',
+    height: `calc(100% - ${HEADER_HEIGHT}px)`,
     flexDirection: 'column'
   },
   [theme.breakpoints.up('sm')]: {
@@ -28,8 +28,11 @@ export const StyledMainContent = styled(Box)(({ theme }) => ({
 
 export const StyledContentWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
-    width: '100%',
-    height: '30%'
+    width: `calc(100% - ${theme.spacing(7)} + 1px)`,
+    height: '30%',
+    position: 'relative',
+    top: HEADER_HEIGHT,
+    left: SIDEBAR_WIDTH
   },
   [theme.breakpoints.up('sm')]: {
     width: '40%'
@@ -48,9 +51,7 @@ function Dashboard() {
     <>
       <SidebarSelectionContent />
       <Sidebar />
-      <StyledMainContent
-
-      >
+      <StyledMainContent>
         <MapboxMap />
         <StyledContentWrapper className="data-content" >
           {selectedId ? <DataContent /> : <LandingContent />}
