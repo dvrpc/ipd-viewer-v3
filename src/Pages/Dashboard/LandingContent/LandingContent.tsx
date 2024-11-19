@@ -1,10 +1,13 @@
-import { Box, Link, Typography } from '@mui/material';
-import { BASE_URL, HEADER_HEIGHT } from '../../../consts';
+import { Box, Link, Typography, useMediaQuery } from '@mui/material';
+import { BASE_URL } from '../../../consts';
+import theme from '../../../theme';
 
 function LandingContent() {
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   return (
-    <Box width="100%" height={`calc(100% - ${HEADER_HEIGHT})`}>
-      <Box display="flex" marginTop={4} flexDirection="column" gap={2} marginBottom={2} paddingX={4} overflow='auto'>
+    <Box width="100%" height="100%" overflow={!isMobile ? 'auto' : 'none'}>
+      <Box display="flex" marginTop={4} flexDirection="column" gap={2} paddingX={4} overflow="auto" bgcolor="white">
         <Typography textAlign="center" fontStyle="italic" variant="h3">
           Select a tract to view data
         </Typography>

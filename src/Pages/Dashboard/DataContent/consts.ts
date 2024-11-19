@@ -40,4 +40,7 @@ export const TitleWrapper = styled(Box, {
   backgroundColor: 'white',
   paddingTop: 8,
   paddingBottom: 8,
+  [theme.breakpoints.down('lg')]: {
+    marginTop: theme.spacing(4),
+  },
 }));

@@ -1,6 +1,7 @@
 import { Box, Typography, styled } from '@mui/material';
 import { useAppSelector } from '../../../redux/hooks';
 import ipdScoreLegendUrl from '../../../assets/images/ipd-score-legend.png';
+import { indicatorOptionMap } from '../../../consts';
 
 const StyledLegendWrapper = styled(Box)({
   zIndex: 1,
@@ -40,7 +41,7 @@ function Legend() {
           marginTop={1}
           paddingBottom={1}
         >
-          <Typography variant="h3">IPD Composite Value</Typography>
+          <Typography variant="h3">{indicatorOptionMap[selectedIndicator].label}</Typography>
         </Box>
 
         {isIpd ? (

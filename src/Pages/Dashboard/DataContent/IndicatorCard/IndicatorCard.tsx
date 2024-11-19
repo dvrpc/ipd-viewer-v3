@@ -59,7 +59,7 @@ const ExpandDropdown = styled(Box)(({ theme }) => ({
 function IndicatorCard(props: Props) {
   const [divWidth, setDivWidth] = useState(0);
   const divRef = useRef<HTMLDivElement | null>(null);
-  const fullRow = useMediaQuery(theme.breakpoints.down('lg'));
+  const fullRow = useMediaQuery(theme.breakpoints.down('xl'));
 
   const { index, isLast, category, value, regionalAverage, min, max, classifier, expandable, expanded, toggleExpand } =
     props;

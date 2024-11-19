@@ -22,20 +22,18 @@ const StyledButton = styled(Button)(({ theme }) => ({
   '&:hover': {
     background: theme.palette.primary.main,
   },
+  minWidth: '52px',
 }));
 
 const StyledTitle = styled(Typography)(({ theme }) => ({
-  [theme.breakpoints.down('lg')]: {
-    fontSize: '22px'
+  [theme.breakpoints.down('xl')]: {
+    fontSize: '22px',
   },
-  // [theme.breakpoints.down('sm')]: {
-  //   fontSize: '18px'
-  // },
-  [theme.breakpoints.down('sm')]: {
-    fontSize: '18px'
+
+  [theme.breakpoints.down('md')]: {
+    fontSize: '18px',
   },
 }));
-
 
 function Header() {
   const dispatch = useDispatch();
@@ -43,6 +41,7 @@ function Header() {
   const navigate = useNavigate();
   const selectedId = useAppSelector((state) => state.data.selectedId);
   const isHome = location.pathname === '/';
+  const reduceSize = useMediaQuery(theme.breakpoints.down('lg'));
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const handleClick = (route: string) => {
@@ -68,9 +67,9 @@ function Header() {
     >
       <Box display="flex" paddingLeft={2} alignItems="center">
         <Link href="https://www.dvrpc.org/" target="_blank" marginTop="12px">
-          <img src={DVRPC_MINI} alt="dvrpc logo" height={!isMobile ? "46px" : "32px"} />
+          <img src={DVRPC_MINI} alt="dvrpc logo" height={!reduceSize ? '46px' : '32px'} />
         </Link>
-        <Typography fontSize="2em" fontWeight={200} marginX={!isMobile ? 2 : 1} color="white">
+        <Typography fontSize="2em" fontWeight={200} marginX={!reduceSize ? 2 : 1} color="white">
           |
         </Typography>
         <StyledTitle variant="h1" color="white">
@@ -81,13 +80,15 @@ function Header() {
         {isHome ? (
           <StyledButton onClick={() => handleClick('/map')} variant="contained">
             <LocationOnIcon />
-            {!isMobile && <Typography marginLeft={1} variant="body1">
-              View Map
-            </Typography>}
+            {!reduceSize && (
+              <Typography marginLeft={1} variant="body1">
+                View Map
+              </Typography>
+            )}
           </StyledButton>
         ) : (
           <Box>
-            {(selectedId !== '' && !isMobile) && (
+            {selectedId !== '' && !isMobile && (
               <>
                 <Tooltip
                   title="Data Dictionary"
@@ -120,9 +121,11 @@ function Header() {
             )}
             <StyledButton onClick={() => handleClick('/')} variant="contained">
               <HomeIcon />
-              {!isMobile && <Typography marginLeft={1} variant="body1">
-                Home
-              </Typography>}
+              {!reduceSize && (
+                <Typography marginLeft={1} variant="body1">
+                  Home
+                </Typography>
+              )}
             </StyledButton>
           </Box>
         )}

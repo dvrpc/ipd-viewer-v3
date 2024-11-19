@@ -21,7 +21,7 @@ const IndicatorChartGrid = memo(function IndicatorChartGrid(props: Props) {
   const { tractData, expandable } = props;
 
   const [expandedIndicators, setExpandedIndicators] = useState<number[]>([]);
-  const fullRow = useMediaQuery(theme.breakpoints.down('lg'));
+  const fullRow = useMediaQuery(theme.breakpoints.down('xl'));
 
   const toggleExpand = (index: number) => {
     if (!expandedIndicators.includes(index)) {
@@ -63,13 +63,15 @@ const IndicatorChartGrid = memo(function IndicatorChartGrid(props: Props) {
               expanded={expanded}
               expandable={expandable}
             />
-            {(isOdd && !fullRow) && (
+            {isOdd && !fullRow && (
               <>
                 <IndicatorExpandableContent label={indicatorFieldLabels[index - 1][0]} open={hasFirst} />
                 <IndicatorExpandableContent label={indicatorFieldLabels[index][0]} open={hasSecond} />
               </>
             )}
-            {(isLast || fullRow) && <IndicatorExpandableContent label={indicatorFieldLabels[index][0]} open={hasSecond} />}
+            {(isLast || fullRow) && (
+              <IndicatorExpandableContent label={indicatorFieldLabels[index][0]} open={hasSecond} />
+            )}
           </Fragment>
         );
       })}

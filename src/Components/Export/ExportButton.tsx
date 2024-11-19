@@ -1,4 +1,5 @@
-import { Button, Typography, styled } from '@mui/material';
+import { Button, Typography, styled, useMediaQuery } from '@mui/material';
+import theme from '../../theme';
 
 const StyledButton = styled(Button)(({ theme }) => ({
   marginRight: 12,
@@ -7,6 +8,7 @@ const StyledButton = styled(Button)(({ theme }) => ({
     background: theme.palette.primary.main,
   },
   paddingLeft: 12,
+  minWidth: '52px',
 }));
 
 interface Props {
@@ -17,13 +19,16 @@ interface Props {
 }
 function ExportButton(props: Props) {
   const { title, icon, disabled, handleClick } = props;
+  const reduceSize = useMediaQuery(theme.breakpoints.down('lg'));
 
   return (
     <StyledButton variant="contained" onClick={handleClick} disabled={disabled}>
       {icon}
-      <Typography marginLeft={1} variant="body1">
-        {title}
-      </Typography>
+      {!reduceSize && (
+        <Typography marginLeft={1} variant="body1">
+          {title}
+        </Typography>
+      )}
     </StyledButton>
   );
 }

@@ -1,5 +1,11 @@
 import { createTheme } from '@mui/material';
 
+declare module '@mui/material/styles' {
+  interface BreakpointOverrides {
+    xxl: true;
+  }
+}
+
 const theme = createTheme({
   typography: {
     h1: {
@@ -49,7 +55,8 @@ const theme = createTheme({
       sm: 768,
       md: 950,
       lg: 1110,
-      xl: 1536,
+      xl: 1270,
+      xxl: 1536,
     },
   },
 });

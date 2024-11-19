@@ -21,12 +21,11 @@ function MunicipalitySummary(props: Props) {
 
   return (
     <TitleWrapper print={print}>
-      <Box maxWidth='65%' margin='auto'>
+      <Box maxWidth="65%" margin="auto">
         <Typography variant="h2">{`${munName}, ${coName} County`}</Typography>
         <Typography variant="body1">{`Number of tracts within this municipality: ${data.length}`}</Typography>
         <Typography variant="body1">{`Estimated Population: ${estimatedPop}`}</Typography>
       </Box>
-
     </TitleWrapper>
   );
 }

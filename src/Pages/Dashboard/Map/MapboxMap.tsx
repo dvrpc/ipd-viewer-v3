@@ -31,13 +31,12 @@ export const StyledMapContainer = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
     width: '100%',
     height: `70%`,
-    top: 60
+    top: 60,
   },
   [theme.breakpoints.up('sm')]: {
-    flex: 1
+    flex: 1,
   },
 }));
-
 
 function MapboxMap() {
   const dispatch = useAppDispatch();
@@ -70,7 +69,7 @@ function MapboxMap() {
     if (!map) return;
     map.removeFeatureState({
       source: 'ipd',
-      sourceLayer: 'ipd'
+      sourceLayer: 'ipd',
     });
     map.removeFeatureState({
       source: 'boundaries',
@@ -424,7 +423,7 @@ function MapboxMap() {
 
     map.removeFeatureState({
       source: previousDefaultLayer ? 'ipd' : 'boundaries',
-      sourceLayer: previousDefaultLayer ? 'ipd' : boundaryTypeSourceLayerLookup[previousBoundaryType]
+      sourceLayer: previousDefaultLayer ? 'ipd' : boundaryTypeSourceLayerLookup[previousBoundaryType],
     });
   }, [mapRef, sidebarFilters.selectedBoundaryType, sidebarFilters.selectedBoundaryTypePrevious]);
 
@@ -439,7 +438,7 @@ function MapboxMap() {
   return (
     <>
       {!isMobile && <Legend />}
-      {(clickId && !isMobile) && <RemoveSelectionPopup handleClick={handleRemoveSelection} />}
+      {clickId && <RemoveSelectionPopup handleClick={handleRemoveSelection} />}
       <StyledMapContainer ref={mapContainerRef} />
     </>
   );
