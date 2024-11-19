@@ -21,10 +21,10 @@ function ViewSwitch(props: Props) {
   return (
     <Box position="absolute" right={0} top={0} zIndex={3} maxHeight="40px">
       <ToggleButtonGroup value={value} exclusive disabled={untoggleable} onChange={handleToggle}>
-        <StyledToggleButton value="chart">
+        <StyledToggleButton value="chart" aria-label="chart view">
           <BarChartIcon />
         </StyledToggleButton>
-        <StyledToggleButton value="table">
+        <StyledToggleButton value="table" aria-label="table view">
           <TableChartIcon />
         </StyledToggleButton>
       </ToggleButtonGroup>

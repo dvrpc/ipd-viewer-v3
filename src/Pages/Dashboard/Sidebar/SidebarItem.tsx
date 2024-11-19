@@ -29,6 +29,7 @@ function SidebarItem(props: Props) {
           px: 2.5,
         }}
         onClick={handleClick}
+        aria-label={text}
       >
         <ListItemIcon
           sx={{

@@ -104,7 +104,7 @@ function SidebarSelectionContent() {
     >
       <SidebarSelectionHeader>
         <Typography variant="h2">{selectionContentTitleMap[sidebarSelection]}</Typography>
-        <IconButton onClick={handleClose}>
+        <IconButton onClick={handleClose} aria-label="close">
           <CloseIcon />
         </IconButton>
       </SidebarSelectionHeader>
