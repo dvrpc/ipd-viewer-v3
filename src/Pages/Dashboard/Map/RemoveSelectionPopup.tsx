@@ -1,6 +1,6 @@
 import { Box, IconButton, Typography, styled } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { HEADER_HEIGHT, SIDEBAR_WIDTH } from '../../../consts';
+import { HEADER_HEIGHT } from '../../../consts';
 
 interface Props {
   handleClick: () => void;
