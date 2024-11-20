@@ -38,6 +38,13 @@ To build the project, use
 
 The build contents can be accessed in the newly created /dist folder
 
+To preview the build, use 
+
+```
+- npm run preview
+```
+
+
 ## JS Dependencies
 
 IPD is primarily created using React, Redux, Vite, Typescript, and Mapbox
