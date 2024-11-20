@@ -252,7 +252,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     source: 'openSpace',
     'source-layer': 'open_space',
     paint: {
-      'fill-color': 'green',
+      'fill-color': 'red',
       'fill-opacity': 1,
     },
 
