@@ -246,6 +246,18 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     },
     filter: ['==', 'dvrpc', 'Yes'],
   };
+  layers['open-space'] = {
+    id: 'open-space',
+    type: 'fill',
+    source: 'openSpace',
+    'source-layer': 'open_space',
+    paint: {
+      'fill-color': 'green',
+      'fill-opacity': 1,
+    },
+
+
+  };
 
   return layers;
 }

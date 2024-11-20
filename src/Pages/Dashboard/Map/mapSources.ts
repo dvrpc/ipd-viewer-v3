@@ -11,6 +11,11 @@ const sources: SourceMap = {
     url: 'https://tiles.dvrpc.org/data/ipd.json',
     promoteId: 'geoid20'
   },
+  openSpace: {
+    type: 'vector',
+    url: 'https://tiles.dvrpc.org/data/open-space.json',
+    promoteId: 'geoid20'
+  },
   // add more sources here
 };
 
