@@ -44,7 +44,6 @@ To preview the build, use
 - npm run preview
 ```
 
-
 ## JS Dependencies
 
 IPD is primarily created using React, Redux, Vite, Typescript, and Mapbox
