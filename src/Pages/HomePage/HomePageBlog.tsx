@@ -123,7 +123,7 @@ function HomePageBlog() {
           <StyledParagraphWrapper sx={{ paddingBottom: 1 }}>
             <Typography variant="body1">
               The IPD analysis identifies populations of interest under Title VI and EJ using U.S. Census American
-              Community Survey (ACS) 2018-2022 five-year estimates data and maps these populations in each of the Census
+              Community Survey (ACS) 2018-2022 five-year estimates data and maps these populations in each of the census
               tracts in the region via GIS. Each population group is an “indicator” in the analysis and includes the
               following:{' '}
             </Typography>
@@ -192,7 +192,7 @@ function HomePageBlog() {
           <StyledSectionTitle variant="h3">Methodology</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
-              The IPD analysis methodology generates an “IPD score”, which is used to meet the nondiscrimination
+              The IPD analysis methodology generates an “IPD score,” which is used to meet the nondiscrimination
               requirements and recommendations of Title VI and EJ for DVRPC’s plans, programs, and decision-making
               processes.
             </Typography>
@@ -205,9 +205,9 @@ function HomePageBlog() {
             </Typography>
             <br />
             <Typography variant="body1">
-              The data for each of the indicators in the IPD analysis are split five bins: well below average (score of
+              The data for each of the indicators in the IPD analysis are split into five bins: well below average (score of
               0); below average (score of 1); average (score of 2); above average (score of 3); and well above average
-              (score of 4). See Figure 1 below. A summary score of all nine indicators for each Census tract (ranging
+              (score of 4). See Figure 1 below. A summary score of all nine indicators for each census tract (ranging
               from 0-36) is used to show regional concentrations of populations of interest under Title VI and EJ.
             </Typography>
             <br />
@@ -216,16 +216,7 @@ function HomePageBlog() {
               regional average (mean) for that indicator. Bins 4, 3, 1, and 0 are then built out from the regional
               average; Bins 1 and 3 go another full standard deviation out from bin 2, and bins 0 and 4 contain any
               remaining tracts further out from 1 or 3, respectively. In cases where the regional average is so low that
-              bin 1 would contain Census tracts with 0% of an indicator’s designated population, the tract with
-              estimates of zero are manually assigned to bin 0, instead of bin 1.
-            </Typography>
-            <br />
-            <Typography variant="body1">
-              Bin 2 for each indicator contains census tracts at or near (within a half standard deviation from) the
-              regional average (mean) for that indicator. Bins 4, 3, 1, and 0 are then built out from the regional
-              average; Bins 1 and 3 go another full standard deviation out from bin 2, and bins 0 and 4 contain any
-              remaining tracts further out from 1 or 3, respectively. In cases where the regional average is so low that
-              bin 1 would contain Census tracts with 0% of an indicator’s designated population, the tract with
+              bin 1 would contain census tracts with 0% of an indicator’s designated population, the tract with
               estimates of zero are manually assigned to bin 0, instead of bin 1.
             </Typography>
           </StyledParagraphWrapper>
@@ -263,7 +254,7 @@ function HomePageBlog() {
               accommodate all reasonable requests for translation, interpretation, accommodations or other auxiliary
               services and encourages that requests be made at least seven days prior to a public meeting. Requests can
               be made by contacting the Commission’s ADA and Title VI Compliance Officer Shoshana Akins via email at{' '}
-              <Link href="mailto:public_affairs@dvrpc.org">public_affairs@dvrpc.org</Link>, calling (215) 592-1800, or
+              <Link href="mailto:public_affairs@dvrpc.org">public_affairs@dvrpc.org</Link>, calling 215-592-1800, or
               while registering for an upcoming meeting.
             </Typography>
             <br />
@@ -284,7 +275,7 @@ function HomePageBlog() {
               <Link href="https://www.dvrpc.org/GetInvolved/TitleVI/" target="_blank">
                 www.dvrpc.org/GetInvolved/TitleVI
               </Link>
-              , call (215) 592-1800, or email{' '}
+              , call 215-592-1800, or email{' '}
               <Link href="mailto:public_affairs@dvrpc.org" target="_blank">
                 public_affairs@dvrpc.org
               </Link>
@@ -325,7 +316,7 @@ function HomePageBlog() {
                     www.dvrpc.org/GetInvolved/TitleVI
                   </Link>
                   <br />
-                  Call: (215) 592-1800
+                  Call: 215-592-1800
                   <br />
                   Email:{' '}
                   <Link href="mailto:public_affairs@dvrpc.org" target="_blank" rel="noreferrer">

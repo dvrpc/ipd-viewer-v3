@@ -43,7 +43,7 @@ function IndicatorBlog() {
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The IPD analysis identifies populations of interest under Title VI and EJ using U.S. Census American
-              Community Survey (ACS) 2018-2022 five-year estimates data and maps these populations in each of the Census
+              Community Survey (ACS) 2018-2022 five-year estimates data and maps these populations in each of the census
               tracts in the region via GIS. Each population group is an “indicator” in the analysis and information
               about those “indicators“ can be found below:
             </Typography>
@@ -145,14 +145,14 @@ function IndicatorBlog() {
                 ethnicity data from the ACS
               </Link>{' '}
               and includes all persons in the region who identified themselves as being of Hispanic, Latino, Spanish,
-              Mexican, Chicano, Cuban, Puerto Rican, or Other Hispanic origin. For more information on why the Census
-              collects this data, check out their topic page on Hispanic or Latino Origin{' '}
+              Mexican, Chicano, Cuban, Puerto Rican, or Other Hispanic origin. For more information on why the census
+              collects this data, check out their{' '}
               <Link
                 href="https://www.census.gov/acs/www/about/why-we-ask-each-question/ethnicity/"
                 target="_blank"
                 rel="noreferrer"
               >
-                here
+                topic page on Hispanic or Latino Origin
               </Link>
               .
             </Typography>
@@ -190,15 +190,15 @@ function IndicatorBlog() {
               >
                 sex data from the ACS
               </Link>{' '}
-              and captures the Census Bureau’s estimate of all persons identifying as female when given the choice of
-              male or female on the survey form. For more information on why the Census collects this data, check out
-              their topic page on sex{' '}
+              and captures the US Census Bureau’s estimate of all persons identifying as female when given the choice of
+              male or female on the survey form. For more information on why the census collects this data, check out
+              their{' '}
               <Link
                 href="https://www.census.gov/acs/www/about/why-we-ask-each-question/sex/"
                 target="_blank"
                 rel="noreferrer"
               >
-                here
+                topic page on sex
               </Link>
               .
             </Typography>
@@ -212,7 +212,7 @@ function IndicatorBlog() {
           <StyledIconWrapper>{title6Icon}</StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
-              The foreign-born indicator addresses the populations included in{' '}
+              The Foreign-Born indicator addresses the populations included in{' '}
               <Link href="https://www.justice.gov/crt/fcs/TitleVI-Overview" target="_blank" rel="noreferrer">
                 Title VI of the Civil Rights Act
               </Link>
@@ -241,14 +241,13 @@ function IndicatorBlog() {
                 national origin data from the ACS
               </Link>{' '}
               and includes all persons in the region who indicated they were born outside of the United States in their
-              Census form. For more information on why the Census collects this data, check out their topic page on
-              place of birth, citizenship, and year of entry{' '}
+              census form. For more information on why the census collects this data, check out their{' '}
               <Link
                 href="https://www.census.gov/acs/www/about/why-we-ask-each-question/citizenship/"
                 target="_blank"
                 rel="noreferrer"
               >
-                here
+                topic page on place of birth, citizenship, and year of entry
               </Link>
               .
             </Typography>
@@ -272,9 +271,9 @@ function IndicatorBlog() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Executive Order 13166, “Improving Access to Services for Persons with Limited English Proficiency“
+                Executive Order 13166, “Improving Access to Services for Persons with Limited English Proficiency,“
               </Link>
-              ,{' '}
+              {' '}
               <Link href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
                 FHWA’s Title VI and Additional Nondiscrimination Requirements
               </Link>
@@ -298,14 +297,14 @@ function IndicatorBlog() {
               >
                 language data from the ACS
               </Link>{' '}
-              and includes all persons in the region who indicated they speak English less than “very well”. For more
-              information on why the Census collects this data, check out their topic page on language spoken at home{' '}
+              and includes all persons in the region who indicated they speak English less than “very well.” For more
+              information on why the census collects this data, check out their{' '}
               <Link
                 href="https://www.census.gov/acs/www/about/why-we-ask-each-question/language/"
                 target="_blank"
                 rel="noreferrer"
               >
-                here
+                topic page on language spoken at home
               </Link>
               .
             </Typography>
@@ -356,13 +355,13 @@ function IndicatorBlog() {
                 income data from the ACS
               </Link>{' '}
               and includes all persons in the region who have a household income below 200% of the national poverty
-              level. For more information on why the Census collects this data, check out their topic page on income{' '}
+              level. For more information on why the census collects this data, check out their{' '}
               <Link
                 href="https://www.census.gov/acs/www/about/why-we-ask-each-question/income/"
                 target="_blank"
                 rel="noreferrer"
               >
-                here
+                topic page on income
               </Link>
               .
             </Typography>
@@ -393,13 +392,13 @@ function IndicatorBlog() {
             <br />
             <Typography variant="body1">
               This indicator uses age data from the ACS and includes all persons in the region 65 years and older. For
-              more information on why the Census collects this data, check out their topic page on age and date of birth{' '}
+              more information on why the census collects this data, check out their{' '}
               <Link
                 href="https://www.census.gov/acs/www/about/why-we-ask-each-question/age/"
                 target="_blank"
                 rel="noreferrer"
               >
-                here
+                topic page on age and date of birth
               </Link>
               .
             </Typography>
@@ -445,16 +444,15 @@ function IndicatorBlog() {
                 race data from the ACS
               </Link>{' '}
               and includes all persons in the region who identified themselves as one or more of the following races in
-              their Census form: Black or African American, American Indian, Alaskan Native, Asian Indian, Japanese,
+              their census form: Black or African American, American Indian, Alaskan Native, Asian Indian, Japanese,
               Native Hawaiian, Chinese, Korean, Guamanian or Chamorro, Filipino, Vietnamese, Samoan, Other Asian, and/or
-              Other Pacific Islander. For more information on why the Census collects this data, check out their topic
-              page on race{' '}
+              Other Pacific Islander. For more information on why the census collects this data, check out their{' '}
               <Link
                 href="https://www.census.gov/acs/www/about/why-we-ask-each-question/race/"
                 target="_blank"
                 rel="noreferrer"
               >
-                here
+                topic page on race
               </Link>
               .
             </Typography>
@@ -486,14 +484,13 @@ function IndicatorBlog() {
                 disability data from the ACS
               </Link>{' '}
               and includes all persons in the region who indicated they experience one or more physical and/or mental
-              disabilities. For more information on why the Census collects this data, check out their topic page on
-              disability{' '}
+              disabilities. For more information on why the census collects this data, check out their{' '}
               <Link
                 href="https://www.census.gov/acs/www/about/why-we-ask-each-question/disability/"
                 target="_blank"
                 rel="noreferrer"
               >
-                here
+                topic page on disability
               </Link>
               .
             </Typography>
@@ -525,13 +522,13 @@ function IndicatorBlog() {
             <br />
             <Typography variant="body1">
               This indicator uses age data from the ACS and includes all persons in the region under 18 years old. For
-              more information on why the Census collects this data, check out their topic page on age and date of birth{' '}
+              more information on why the census collects this data, check out their{' '}
               <Link
                 href="https://www.census.gov/acs/www/about/why-we-ask-each-question/age/"
                 target="_blank"
                 rel="noreferrer"
               >
-                here
+                topic page on age and date of birth
               </Link>
               .
             </Typography>

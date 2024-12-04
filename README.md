@@ -1,6 +1,6 @@
 # IPD Viewer v3.0
 
-The Indicators of Potential Disadvantage (IPD) analysis identifies populations of interest under Title VI and EJ using U.S. Census American Community Survey (ACS) five-year estimates data and maps these populations in each of the Census tracts in the region. Each population group is an “indicator” in the analysis and includes the following:
+The Indicators of Potential Disadvantage (IPD) analysis identifies populations of interest under Title VI and EJ using U.S. Census American Community Survey (ACS) five-year estimates data and maps these populations in each of the census tracts in the region. Each population group is an “indicator” in the analysis and includes the following:
 
 <ul>
   <li>Youth</li>
@@ -38,12 +38,11 @@ To build the project, use
 
 The build contents can be accessed in the newly created /dist folder
 
-To preview the build, use 
+To preview the build, use
 
 ```
 - npm run preview
 ```
-
 
 ## JS Dependencies
 

@@ -19,9 +19,9 @@ function LandingContent() {
         <Typography variant="body1">
           The first step in conducting an equity analysis is identifying the protected classes and population groups of
           interest using demographic data from the US Census Bureau. These population groups are represented by the nine
-          indicators in the IPD analysis: youth, older adults, female, People of Color, ethnic minority, foreign-born,
-          limited English proficiency, disabled, and low-income. The concentrations of these populations are mapped for
-          each Census tract in the region.
+          indicators in the IPD analysis: Youth, Older Adults, Female, People of Color, Ethnic Minority, Foreign-Born,
+          Limited English Proficiency, Disabled, and Low-Income. The concentrations of these populations are mapped for
+          each census tract in the region.
         </Typography>
         <Typography variant="body1">
           Next, the IPD score for each tract is calculated for use in DVRPC’s policies, programs, and processes. The IPD
@@ -30,7 +30,7 @@ function LandingContent() {
           “well above average” in every census tract in the region.
         </Typography>
         <Typography variant="body1">
-          For more information, see the <Link href={BASE_URL + '#methodology'}>Methodology section</Link>
+          For more information, see the <Link href={BASE_URL + '#methodology'}>Methodology section</Link>.
         </Typography>
       </Box>
     </Box>
