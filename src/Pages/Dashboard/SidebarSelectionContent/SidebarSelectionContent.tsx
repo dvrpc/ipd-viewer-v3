@@ -10,8 +10,8 @@ import { setSelectedContent } from '../../../redux/slices/dataSlice';
 import MapOptionRadioGroup from './MapOptionRadioGroup';
 
 const openedMixin = (theme: Theme): CSSObject => ({
-  maxWidth: DRAWER_WIDTH,
-  width: `calc(100% - ${SIDEBAR_WIDTH}px)`,
+  maxWidth: `calc(100% - ${SIDEBAR_WIDTH}px)`,
+  width: DRAWER_WIDTH,
   transition: theme.transitions.create('width', {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.enteringScreen,
