@@ -24,7 +24,10 @@ export const StyledLookupContainer = styled(Box)(({ theme }) => ({
   marginBottom: theme.spacing(2)
 }));
 
+
+
 function HomePageBlog() {
+
   return (
     <StyledBlogContainer>
       <StyledBlogWrapper>

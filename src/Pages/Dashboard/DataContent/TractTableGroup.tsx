@@ -38,7 +38,7 @@ const TractTableGroup = memo(function TractTableGroup() {
             )}
           </Box>
 
-          <Typography variant="body1">{`Population: ${tract.tot_pp}`}</Typography>
+          <Typography variant="body1">{`Population: ${tract.tot_pp.toLocaleString()}`}</Typography>
         </Box>
         <TractIndicatorTable tractData={tract} />
       </Box>

@@ -21,7 +21,7 @@ function CountySummary(props: Props) {
     <TitleWrapper print={print}>
       <Typography variant="h2">{`${coName} County`}</Typography>
       <Typography variant="body1">{`Number of tracts within this County: ${data.length}`}</Typography>
-      <Typography variant="body1">{`Estimated Population: ${estimatedPop}`}</Typography>
+      <Typography variant="body1">{`Estimated Population: ${estimatedPop.toLocaleString()}`}</Typography>
     </TitleWrapper>
   );
 }

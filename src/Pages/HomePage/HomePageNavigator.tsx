@@ -23,7 +23,6 @@ function LandingPageNavigator() {
     <StyledBlogNavigator>
       <Box display="flex" marginTop={2} flexDirection="column" gap={1.5} paddingX={2} overflow={'auto'}>
         <Typography variant="h2">Home</Typography>
-        <Typography variant="h3">Jump To Section</Typography>
         <Link variant="body2" href="#">
           Purpose of the Indicators of Potential Disadvantage (IPD)
         </Link>

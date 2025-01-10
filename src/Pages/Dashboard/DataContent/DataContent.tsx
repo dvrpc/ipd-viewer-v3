@@ -1,4 +1,4 @@
-import { Box, CircularProgress, styled } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks';
 import TractSummary from './TractSummary';
 import MunicipalitySummary from './MunicipalitySummary';
@@ -12,20 +12,9 @@ import TractIndicatorTable from './TractIndicatorTable';
 import { useGetBoundaryTractDataQuery } from '../../../redux/services/ipd';
 import { BoundaryTypes } from '../../../types';
 import PreviousSelection from './PreviousSelection';
+import { ScrollableDataContent } from '../../consts';
 
-const ScrollableDataContent = styled(Box)(({ theme }) => ({
-  ...theme.typography.body2,
-  paddingLeft: 16,
-  paddingRight: 16,
-  paddingTop: 16,
-  paddingBottom: 32,
-  [theme.breakpoints.up('sm')]: {
-    overflowY: 'auto',
-  },
-  [theme.breakpoints.down('sm')]: {
-    background: 'white',
-  },
-}));
+
 
 export function DataContent() {
   const tractData = useAppSelector((state) => state.data.selectedTractData);
@@ -77,7 +66,11 @@ export function DataContent() {
         />
         {summaryMap[selectedLayer]}
         {isChart && <IndicatorChartKey />}
-        <ScrollableDataContent>{getContentToDisplay()}</ScrollableDataContent>
+        <ScrollableDataContent>
+          {getContentToDisplay()}
+          <Typography paddingTop={2} paddingX={4} variant='body1' fontStyle='italic'>Data Source: U.S. Census, ACS 2018-2022 5-Year Estimates. ACS data are derived from a survey and are subject to sampling variability. </Typography>
+
+        </ScrollableDataContent>
       </Box>
     </Box>
   );

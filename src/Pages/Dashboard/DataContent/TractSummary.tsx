@@ -29,8 +29,8 @@ function TractSummary(props: Props) {
       <Typography variant="body1">
         {`${municipalityList.length > 1 ? 'Municipalities' : 'Municipality'} Containing This Tract`}
       </Typography>
-      <Typography variant="body1">{municipalityList.join(', ')}</Typography>
-      <Typography variant="body1">{`Population: ${tractData.tot_pp}`}</Typography>
+      <Typography variant="body1">{municipalityList.join(', ') + `, ${tractData.co_name} County`}</Typography>
+      <Typography variant="body1">{`Population: ${tractData.tot_pp.toLocaleString()}`}</Typography>
     </TitleWrapper>
   );
 }

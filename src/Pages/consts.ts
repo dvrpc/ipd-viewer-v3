@@ -73,3 +73,17 @@ export const StyledSectionTitle = styled(Typography)(({ theme }) => ({
   marginTop: theme.spacing(1),
   color: theme.palette.secondary.dark
 }));
+
+export const ScrollableDataContent = styled(Box)(({ theme }) => ({
+  ...theme.typography.body2,
+  paddingLeft: 16,
+  paddingRight: 16,
+  paddingTop: 16,
+  paddingBottom: 32,
+  [theme.breakpoints.up('sm')]: {
+    overflowY: 'auto',
+  },
+  [theme.breakpoints.down('sm')]: {
+    background: 'white',
+  },
+}));

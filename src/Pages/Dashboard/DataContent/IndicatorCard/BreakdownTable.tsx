@@ -62,7 +62,7 @@ function BreakdownTable(props: Props) {
             return (
               <StyledTableRow key={field}>
                 <StyledTableCell>{label}</StyledTableCell>
-                <StyledTableCell>{value}</StyledTableCell>
+                <StyledTableCell>{value.toLocaleString()}</StyledTableCell>
                 <StyledTableCell>{`${pct.toFixed(1)}%`}</StyledTableCell>
               </StyledTableRow>
             );

@@ -1,7 +1,7 @@
 export const shouldNotForwardPropsWithKeys =
   <CustomProps>(props: Array<keyof CustomProps>) =>
-  (propName: PropertyKey): boolean =>
-    !props.map((p) => p.toString()).includes(propName.toString());
+    (propName: PropertyKey): boolean =>
+      !props.map((p) => p.toString()).includes(propName.toString());
 
 export function showMapErrorToast(e: mapboxgl.ErrorEvent & mapboxgl.EventData) {
   const toastContainer = document.getElementById('map-error-toast-container');
@@ -36,4 +36,8 @@ export function showMapErrorToast(e: mapboxgl.ErrorEvent & mapboxgl.EventData) {
     toast.innerHTML = toastHTML;
     toastContainer.appendChild(toast);
   }
+}
+
+export function numberWithCommas(x: number) {
+  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }

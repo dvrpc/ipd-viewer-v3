@@ -1,8 +1,9 @@
-import { Box, Typography, Link, CircularProgress } from '@mui/material';
+import { Box, Typography, CircularProgress } from '@mui/material';
 import { CensusTranslatedVariables } from '../../../../types';
 import { useAppSelector } from '../../../../redux/hooks';
 import BreakdownTable from './BreakdownTable';
 import { useGetCensusDataQuery } from '../../../../redux/services/census';
+import { HashLink as Link } from 'react-router-hash-link';
 
 interface Props {
   description: string;
@@ -41,9 +42,11 @@ function Breakdown(props: Props) {
       </Box>
       {getContent()}
       <Box textAlign="center" paddingTop={2} paddingBottom={1}>
-        <Link variant="body1" href={link} target="_blank">
-          Read more about this indicator
-        </Link>
+        <Typography variant='body1'>
+          <Link smooth to={link}>
+            Read more about this indicator
+          </Link>
+        </Typography>
       </Box>
     </Box>
   );

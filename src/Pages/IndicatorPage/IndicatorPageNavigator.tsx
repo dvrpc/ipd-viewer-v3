@@ -65,7 +65,7 @@ function LandingPageNavigator() {
           Icon={HomeIcon}
           handleClick={() => handleClick('/')}
           title="Home"
-          description="Application Info (Placeholder)"
+          description="Application Context"
         />
         <LinkButton
           Icon={TableChartIcon}

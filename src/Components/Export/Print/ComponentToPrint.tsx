@@ -75,13 +75,14 @@ export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref
                 <Typography variant="h3">{`| Census Tract: ${tract.name}`}</Typography>
               </Box>
 
-              <Typography variant="body1">{`Population: ${tract.tot_pp}`}</Typography>
+              <Typography variant="body1">{`Population: ${tract.tot_pp.toLocaleString()}`}</Typography>
             </Box>
             <TractIndicatorTable tractData={tract} />
           </Box>
           <div className="page-break" />
         </Fragment>
       ))}
+      <Typography paddingTop={1} paddingX={4} variant='body1' fontStyle='italic'>Data Source: U.S. Census, ACS 2018-2022 5-Year Estimates. ACS data are derived from a survey and are subject to sampling variability. </Typography>
     </Box>
   );
 });
