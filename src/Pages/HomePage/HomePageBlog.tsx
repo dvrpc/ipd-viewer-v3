@@ -274,7 +274,7 @@ function HomePageBlog() {
               >
                 Title VI Complaint Form (pdf)
               </Link>
-              , please visit:
+              , please visit:{' '}
               <Link href="https://www.dvrpc.org/GetInvolved/TitleVI/" target="_blank">
                 www.dvrpc.org/GetInvolved/TitleVI
               </Link>

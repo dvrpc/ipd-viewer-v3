@@ -69,15 +69,15 @@ function IndicatorRadioGroup() {
       >
         <Box display="flex" gap={1}>
           {ejIcon}
-          <Typography variant="body1">Environmental Justice</Typography>
+          <Typography variant="body1" fontWeight={700}>Environmental Justice</Typography>
         </Box>
         <Box display="flex" gap={1}>
           {title6Icon}
-          <Typography variant="body1">Title VI</Typography>
+          <Typography variant="body1" fontWeight={700}>Title VI</Typography>
         </Box>
         <Box display="flex" gap={1}>
           {additionalIcon}
-          <Typography variant="body1">{`Additional nondiscrimination requirements`}</Typography>
+          <Typography variant="body1" fontWeight={700}>Additional nondiscrimination requirements</Typography>
         </Box>
       </Box>
     </Box>

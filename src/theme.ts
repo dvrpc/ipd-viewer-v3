@@ -39,13 +39,13 @@ const theme = createTheme({
     secondary: {
       main: '#3169A8',
       dark: '#003B59',
-      light: '#3B9FBA',
+      light: '#429FB4',
     },
   },
   components: {
     MuiLink: {
       defaultProps: {
-        color: '#3169A8',
+        color: '#293890',
       },
     },
   },

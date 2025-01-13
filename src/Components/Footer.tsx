@@ -43,7 +43,7 @@ function Footer() {
         <Typography variant="body2">8th Floor</Typography>
         <Typography variant="body2">Philadelphia PA 19106-1520</Typography>
         <Typography variant="body2">215.592.1800</Typography>
-        <Link href="https://www.dvrpc.org" target="_blank" className="underline" color={'#fff'}>
+        <Link href="https://www.dvrpc.org" target="_blank" color={'#fff'} variant='body2'>
           www.dvrpc.org
         </Link>
         <Box>

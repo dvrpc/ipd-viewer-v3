@@ -50,7 +50,7 @@ function IndicatorBlog() {
           </StyledParagraphWrapper>
 
           <Box marginTop={2}>
-            <img src={indicator_grouping_explanation_url} width="70%" alt="ipd score legend" />
+            <img src={indicator_grouping_explanation_url} width="70%" alt="Federal Highway Administration chart of the intersection in EJ and Title VI populations, including additional FHWA Indicators" />
           </Box>
           <Box marginTop={4} paddingX={4}>
             <PopulationGroupRegularatoryGuidanceTable />

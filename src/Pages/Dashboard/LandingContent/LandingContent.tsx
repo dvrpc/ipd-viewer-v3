@@ -19,27 +19,26 @@ function LandingContent() {
           <br />
           <Typography variant="body1">
             Start by selecting a tract to view data. You can change the geography to tract, municipality, or county by opening the{' '}
-            <span style={{ fontWeight: 700 }}>Map Options</span>{' '}tab in the left hand sidebar
+            <span style={{ fontWeight: 700 }}>Map Options</span>{' '}tab in the left-hand sidebar.
           </Typography>
           <br />
           <Typography variant="body1">
             By default, all indicators are combined. You can visualize a specific indicator by selecting an option under the {' '}
-            <span style={{ fontWeight: 700 }}>Filters</span>{' '}tab in the left hand sidebar.
+            <span style={{ fontWeight: 700 }}>Filters</span>{' '}tab in the left-hand sidebar.
           </Typography>
           <br />
           <Typography variant="body1">
             If you have selected a tract, you can choose to view the breakdown of indicators in the chart view or table view. This view can be toggled by selecting
-            the chart or table icons in the upper right hand corner, below the home button. Within the chart view, you can expand indicator charts to get more information
+            the chart or table icons in the upper right-hand corner, below the home button. Within the chart view, you can expand indicator charts to get more information
             about each indicator by selecting the dropdown arrow.
           </Typography>
           <br />
           <Typography>
-            If you have selected a municipality or county, you are only able
-            to use the table view, however, you can click the link to a tract within your municipality or county to view it in more detail.
+            If you have selected a municipality or county, you can only use the table view. However, you can click the link to a tract within your municipality or county to view it in more detail.
           </Typography>
           <br />
           <Typography>
-            To <span style={{ fontWeight: 700 }}>export</span>{' '}the data, select either the <span style={{ fontStyle: 'italic' }}>Export to CSV</span>{' '} or
+            To <span style={{ fontWeight: 700 }}>export</span>{' '}the data, select either the <span style={{ fontStyle: 'italic' }}>Export to CSV</span>{' '} or{' '}
             <span style={{ fontStyle: 'italic' }}>Print</span>{' '}buttons to export the selected data into your preferred format.
           </Typography>
 
@@ -56,6 +55,10 @@ function LandingContent() {
             indicators in the IPD analysis: Youth, Older Adults, Female, People of Color, Ethnic Minority, Foreign-Born,
             Limited English Proficiency, Disabled, and Low-Income. The concentrations of these populations are mapped for
             each census tract in the region.
+          </Typography>
+          <br />
+          <Typography variant="body1">
+            For more information on each indicator, visit the{' '}<Link smooth to={BASE_URL + 'indicators'}>indicators page</Link>.
           </Typography>
           <br />
           <Typography variant="body1">
