@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Box, Link, Typography } from '@mui/material';
+import { Box, Link, Typography, styled } from '@mui/material';
 import TractIndicatorTable from './TractIndicatorTable';
 import '../../../index.css';
 import { useGetBoundaryTractDataQuery } from '../../../redux/services/ipd';
@@ -9,6 +9,16 @@ import _tractList from '../../../assets/json/tractCentroids.json';
 import { BASE_URL } from '../../../consts';
 
 const tractList: CentroidList = _tractList;
+
+export const StyledTextContainer = styled(Box)(({ theme }) => ({
+  [theme.breakpoints.down('xxl')]: {
+    flexDirection: 'column',
+    gap: 0,
+  },
+  display: 'flex',
+  flexDirection: 'row',
+  gap: theme.spacing(2),
+}));
 
 const TractTableGroup = memo(function TractTableGroup() {
   const selectedId = useAppSelector((state) => state.data.selectedId);
@@ -24,7 +34,7 @@ const TractTableGroup = memo(function TractTableGroup() {
     return (
       <Box key={index + '_' + tract.geoid20} paddingBottom={1}>
         <Box paddingX={1} display="flex" justifyContent="space-between">
-          <Box display="flex">
+          <Box display="flex" marginTop="auto">
             <Typography variant="h3" fontWeight={700}>
               {`${index + 1}/${data.length}`}&nbsp;
             </Typography>
@@ -37,8 +47,10 @@ const TractTableGroup = memo(function TractTableGroup() {
               <Typography variant="h3">{tractText}</Typography>
             )}
           </Box>
-
-          <Typography variant="body1">{`Population: ${tract.tot_pp.toLocaleString()}`}</Typography>
+          <StyledTextContainer>
+            <Typography variant="body1">{`IPD Score: ${tract.ipd_score}/36`}</Typography>
+            <Typography variant="body1">{`Population: ${tract.tot_pp.toLocaleString()}`}</Typography>
+          </StyledTextContainer>
         </Box>
         <TractIndicatorTable tractData={tract} />
       </Box>
