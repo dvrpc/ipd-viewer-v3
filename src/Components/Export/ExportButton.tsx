@@ -22,7 +22,7 @@ function ExportButton(props: Props) {
   const reduceSize = useMediaQuery(theme.breakpoints.down('lg'));
 
   return (
-    <StyledButton variant="contained" onClick={handleClick} disabled={disabled}>
+    <StyledButton variant="contained" onClick={handleClick} disabled={disabled} aria-label={title}>
       {icon}
       {!reduceSize && (
         <Typography marginLeft={1} variant="body1">

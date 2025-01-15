@@ -78,7 +78,7 @@ function Header() {
       </Box>
       <Box display="flex" flexDirection="row">
         {isHome ? (
-          <StyledButton onClick={() => handleClick('/map')} variant="contained">
+          <StyledButton onClick={() => handleClick('/map')} variant="contained" aria-label="view map">
             <LocationOnIcon />
             {!reduceSize && (
               <Typography marginLeft={1} variant="body1">
@@ -111,6 +111,7 @@ function Header() {
                     sx={{ color: 'black' }}
                     href="https://dvrpc-dvrpcgis.opendata.arcgis.com/datasets/dvrpcgis::indicators-of-potential-disadvantage/about"
                     target="_blank"
+                    aria-label="data dictionary"
                   >
                     <InfoIcon />
                   </IconButton>
@@ -119,7 +120,7 @@ function Header() {
                 <PrintComponent />
               </>
             )}
-            <StyledButton onClick={() => handleClick('/')} variant="contained">
+            <StyledButton onClick={() => handleClick('/')} variant="contained" aria-label="home">
               <HomeIcon />
               {!reduceSize && (
                 <Typography marginLeft={1} variant="body1">

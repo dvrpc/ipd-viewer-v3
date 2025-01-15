@@ -1,5 +1,4 @@
 import { Box, Typography, useMediaQuery } from '@mui/material';
-import { BASE_URL } from '../../../consts';
 import theme from '../../../theme';
 import { HashLink as Link } from 'react-router-hash-link';
 import { ScrollableDataContent, StyledParagraphWrapper } from '../../consts';
@@ -61,7 +60,7 @@ function LandingContent() {
           <br />
           <Typography variant="body1">
             For more information on each indicator, visit the{' '}
-            <Link smooth to={BASE_URL + 'indicators'}>
+            <Link smooth to={'/indicators'}>
               indicators page
             </Link>
             .
@@ -76,7 +75,7 @@ function LandingContent() {
           <br />
           <Typography variant="body1">
             For more information, see the{' '}
-            <Link smooth to={BASE_URL + '#methodology'}>
+            <Link smooth to={'/#methodology'}>
               methodology section
             </Link>
             .

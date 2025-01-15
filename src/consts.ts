@@ -144,6 +144,6 @@ export const emptyCensusBreakdown = Object.fromEntries(
 
 // did not like the plural of the remote source
 export const boundaryTypeSourceLayerLookup = {
-  municipality: 'municipalities',
+  municipality: 'muni',
   county: 'county',
 } as Record<BoundaryTypes, string>;

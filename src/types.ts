@@ -53,7 +53,7 @@ export type MouseEvent = MapMouseEvent & {
 
 export interface BoundaryData {
   geoid: string;
-  name: string;
+  namelsad: string;
 }
 export interface IpdTractData {
   objectId: number;

@@ -19,7 +19,7 @@ function getIpdClassLayer(id: string, field: string, visible: boolean): AnyLayer
     id: id,
     type: 'fill',
     source: 'ipd',
-    "source-layer": 'ipd',
+    'source-layer': 'ipd',
     paint: {
       'fill-color': [
         'case',
@@ -41,7 +41,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
       id: 'ipd_default',
       type: 'fill',
       source: 'ipd',
-      "source-layer": 'ipd',
+      'source-layer': 'ipd',
       paint: {
         'fill-color': [
           'step',
@@ -86,13 +86,13 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
         'line-width': 2.5,
         'line-color': '#505a5e',
       },
-      filter: ['==', 'dvrpc', 'Yes'],
+      filter: ['==', 'dvrpc_reg', 'y'],
     },
     muniOutline: {
       id: 'municipality-outline-base',
       type: 'line',
       source: 'boundaries',
-      'source-layer': 'municipalities',
+      'source-layer': 'muni',
       paint: {
         'line-width': {
           base: 9,
@@ -104,6 +104,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
         },
         'line-color': '#4a5c64',
       },
+      filter: ['==', 'dvrpc_reg', 'y'],
     },
   };
 
@@ -115,7 +116,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     id: 'tract-fill',
     type: 'fill',
     source: 'ipd',
-    "source-layer": 'ipd',
+    'source-layer': 'ipd',
     paint: {
       'fill-color': '#FFFFFF',
       'fill-opacity': 0.0,
@@ -129,7 +130,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     id: 'tract-outline',
     type: 'line',
     source: 'ipd',
-    "source-layer": 'ipd',
+    'source-layer': 'ipd',
     paint: {
       'line-color': '#ff0000',
       'line-width': [
@@ -147,7 +148,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     id: 'tract-click',
     type: 'fill',
     source: 'ipd',
-    "source-layer": 'ipd',
+    'source-layer': 'ipd',
     paint: {
       'fill-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#FFFFFF', '#222222'],
       'fill-opacity': ['case', ['boolean', ['feature-state', 'selected'], false], 0.0, 0.4],
@@ -161,7 +162,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     id: 'municipality-fill',
     type: 'fill',
     source: 'boundaries',
-    'source-layer': 'municipalities',
+    'source-layer': 'muni',
     paint: {
       'fill-color': '#FFFFFF',
       'fill-opacity': 0.0,
@@ -169,12 +170,13 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     layout: {
       visibility: initialLayer === 'municipality' ? 'visible' : 'none',
     },
+    filter: ['==', 'dvrpc_reg', 'y'],
   };
   layers['municipality-outline'] = {
     id: 'municipality-outline',
     type: 'line',
     source: 'boundaries',
-    'source-layer': 'municipalities',
+    'source-layer': 'muni',
     paint: {
       'line-color': '#ff0000',
       'line-width': [
@@ -186,12 +188,13 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
         0, //else
       ],
     },
+    filter: ['==', 'dvrpc_reg', 'y'],
   };
   layers['municipality-click'] = {
     id: 'municipality-click',
     type: 'fill',
     source: 'boundaries',
-    'source-layer': 'municipalities',
+    'source-layer': 'muni',
     paint: {
       'fill-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#FFFFFF', '#222222'],
       'fill-opacity': ['case', ['boolean', ['feature-state', 'selected'], false], 0.0, 0.4],
@@ -199,6 +202,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     layout: {
       visibility: 'none',
     },
+    filter: ['==', 'dvrpc_reg', 'y'],
   };
   layers['county-fill'] = {
     id: 'county-fill',
@@ -212,7 +216,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     layout: {
       visibility: initialLayer === 'county' ? 'visible' : 'none',
     },
-    filter: ['==', 'dvrpc', 'Yes'],
+    filter: ['==', 'dvrpc_reg', 'y'],
   };
   layers['county-outline'] = {
     id: 'county-outline',
@@ -230,7 +234,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
         0, //else
       ],
     },
-    filter: ['==', 'dvrpc', 'Yes'],
+    filter: ['==', 'dvrpc_reg', 'y'],
   };
   layers['county-click'] = {
     id: 'county-click',
@@ -244,7 +248,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     layout: {
       visibility: 'none',
     },
-    filter: ['==', 'dvrpc', 'Yes'],
+    filter: ['==', 'dvrpc_reg', 'y'],
   };
 
   return layers;

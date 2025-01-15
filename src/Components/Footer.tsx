@@ -3,7 +3,6 @@ import DVRPC from '../assets/images/dvrpc.svg';
 import Facebook from '../assets/images/facebook.svg';
 import Instagram from '../assets/images/instagram.svg';
 import Linkedin from '../assets/images/linkedin.svg';
-import Twitter from '../assets/images/twitter.svg';
 import Youtube from '../assets/images/youtube.svg';
 import theme from '../theme';
 
@@ -46,9 +45,15 @@ function Footer() {
         <Link href="https://www.dvrpc.org" target="_blank" color={'#fff'} variant="body2">
           www.dvrpc.org
         </Link>
-        <Link href="https://www.dvrpc.org/policies/" target="_blank" color={'#fff'} variant="body2">
-          DVRPC Policies
-        </Link>
+        <Box display="flex" flexDirection="row">
+          <Link href="https://www.dvrpc.org/products/23017" target="_blank" color={'#fff'} variant="body2">
+            Abstract
+          </Link>
+          &nbsp;|&nbsp;
+          <Link href="https://www.dvrpc.org/policies/" target="_blank" color={'#fff'} variant="body2">
+            Policies
+          </Link>
+        </Box>
 
         <Box>
           <Typography variant="body2">Connect With Us!</Typography>
@@ -68,9 +73,6 @@ function Footer() {
             </Link>
             <Link key="youtube" href="https://www.youtube.com/channel/UCEU8UI5_iGkVypHP93b5jLA" target="_blank">
               <img src={Youtube} alt="youtube logo" className="h-4 w-4" height="16px" />
-            </Link>
-            <Link key="twitter" href="https://www.twitter.com/DVRPC" target="_blank">
-              <img src={Twitter} alt="twitter logo" className="h-4 w-4" height="16px" />
             </Link>
           </Box>
         </Box>

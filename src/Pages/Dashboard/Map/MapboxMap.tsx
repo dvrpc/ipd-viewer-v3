@@ -18,7 +18,7 @@ import {
 import '../../../index.css';
 import RemoveSelectionPopup from './RemoveSelectionPopup';
 import Legend from './Legend';
-import { showMapErrorToast } from '../../../utils';
+import { showMapErrorToast, titleCase } from '../../../utils';
 import { geocoder, tooltip } from './consts';
 import { boundaryTypeSourceLayerLookup } from '../../../consts';
 import useUrlParams from '../../../hooks/useUrlParams';
@@ -136,10 +136,10 @@ function MapboxMap() {
     );
 
     if (layer === 'municipality') {
-      dispatch(setSelectedMunicipality(properties.name));
+      dispatch(setSelectedMunicipality(titleCase(properties.namelsad)));
       dispatch(setSelectedId(properties.geoid));
     } else {
-      dispatch(setSelectedId(properties.name));
+      dispatch(setSelectedId(properties.namelsad.split(' ')[0]));
     }
   };
 
@@ -220,25 +220,24 @@ function MapboxMap() {
       setHoverId(foundHoverId);
       setHover(true, layer, foundHoverId);
 
+      console.log(e.features);
+
       const ipdData = e.features[0].properties;
       if (!ipdData) return;
 
       const isDefaultLayer = layer === 'tract';
-      const primaryText: string = isDefaultLayer
-        ? ipdData.namelsad
-        : layer === 'municipality'
-          ? ipdData.name
-          : ipdData.name + ' County';
+      const primaryText: string = ipdData.namelsad;
+      // const primaryText: string = isDefaultLayer
+      //   ? ipdData.namelsad
+      //   : layer === 'municipality'
+      //     ? ipdData.name
+      //     : ipdData.name + ' County';
 
-      const secondaryText: string = isDefaultLayer
-        ? ipdData.mun1
-        : layer === 'municipality'
-          ? ipdData.cty + ' County'
-          : '';
+      const secondaryText: string = isDefaultLayer ? ipdData.mun1 : layer === 'municipality' ? ipdData.county_name : '';
 
       const tooltipHTML = `<div class='tooltip-text-wrapper'>
-        <span class='tooltip-primary-text'>${primaryText}</span>
-        ${secondaryText && `<span class='tooltip-secondary-text'>${secondaryText}</span>`}
+        <span class='tooltip-primary-text'>${titleCase(primaryText)}</span>
+        ${secondaryText && `<span class='tooltip-secondary-text'>${titleCase(secondaryText)}</span>`}
       <div>`;
       tooltip.setLngLat(e.lngLat.wrap()).setHTML(tooltipHTML).addTo(map);
     }

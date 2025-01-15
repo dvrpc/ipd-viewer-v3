@@ -17,7 +17,6 @@ import {
   youthBreakdown,
   youthDescription,
 } from './consts';
-import { BASE_URL } from '../../../../consts';
 import { useState } from 'react';
 
 const Item = styled(Card)(({ theme }) => ({
@@ -34,34 +33,24 @@ interface Props {
 }
 
 const indicatorContentMap = {
-  'People of Color': (
-    <Breakdown description={raceDescription} link={BASE_URL + 'indicators/#poc'} labelMap={pocBreakdown} />
-  ),
-  'Ethnic Minority': <Breakdown description={ethnicityDescription} link={BASE_URL + 'indicators/#ethnic_minority'} />,
+  'People of Color': <Breakdown description={raceDescription} link={'/indicators/#poc'} labelMap={pocBreakdown} />,
+  'Ethnic Minority': <Breakdown description={ethnicityDescription} link={'/indicators/#ethnic_minority'} />,
   'Low Income': (
-    <Breakdown
-      description={lowIncomeDescription}
-      link={BASE_URL + 'indicators/#low_income'}
-      labelMap={lowIncomeBreakdown}
-    />
+    <Breakdown description={lowIncomeDescription} link={'/indicators/#low_income'} labelMap={lowIncomeBreakdown} />
   ),
-  Youth: <Breakdown description={youthDescription} link={BASE_URL + 'indicators/#youth'} labelMap={youthBreakdown} />,
+  Youth: <Breakdown description={youthDescription} link={'/indicators/#youth'} labelMap={youthBreakdown} />,
   'Older Adults': (
     <Breakdown
       description={olderAdultsDescription}
-      link={BASE_URL + 'indicators/#older_adults'}
+      link={'/indicators/#older_adults'}
       labelMap={olderAdultsBreakdown}
     />
   ),
-  Female: <Breakdown description={genderDescription} link={BASE_URL + 'indicators/#female'} />,
-  'Foreign-Born': <Breakdown description={foreignBornDescription} link={BASE_URL + 'indicators/#foreign_born'} />,
-  'Limited English Proficiency (LEP)': <Breakdown description={lepDescription} link={BASE_URL + 'indicators/#lep'} />,
+  Female: <Breakdown description={genderDescription} link={'/indicators/#female'} />,
+  'Foreign-Born': <Breakdown description={foreignBornDescription} link={'/indicators/#foreign_born'} />,
+  'Limited English Proficiency (LEP)': <Breakdown description={lepDescription} link={'/indicators/#lep'} />,
   'People with Disabilities': (
-    <Breakdown
-      description={disabilityDescription}
-      link={BASE_URL + 'indicators/#disabled'}
-      labelMap={disabilityBreakdown}
-    />
+    <Breakdown description={disabilityDescription} link={'/indicators/#disabled'} labelMap={disabilityBreakdown} />
   ),
   'Indicators of Potential Disadvantage': <></>,
 } as unknown as Record<IndicatorLabels, JSX.Element>;
