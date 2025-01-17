@@ -73,7 +73,7 @@ function MapboxMap() {
     });
     map.removeFeatureState({
       source: 'boundaries',
-      sourceLayer: 'municipalities',
+      sourceLayer: 'muni',
     });
     map.removeFeatureState({
       source: 'boundaries',
