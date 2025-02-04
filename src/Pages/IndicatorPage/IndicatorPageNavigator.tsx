@@ -11,7 +11,7 @@ function LandingPageNavigator() {
 
   const handleDataDownloadClick = () => {
     window.open(
-      'https://dvrpc-dvrpcgis.opendata.arcgis.com/datasets/dvrpcgis::indicators-of-potential-disadvantage/about',
+      'https://dvrpc-dvrpcgis.opendata.arcgis.com/datasets/c88003f0e9f84fe1b6dd931aa4b87fef/explore?location=40.049871%2C-75.266330%2C8.61',
       '_blank',
     );
   };
