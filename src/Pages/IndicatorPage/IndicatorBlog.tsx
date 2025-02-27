@@ -50,7 +50,11 @@ function IndicatorBlog() {
           </StyledParagraphWrapper>
 
           <Box marginTop={2}>
-            <img src={indicator_grouping_explanation_url} width="70%" alt="Federal Highway Administration chart of the intersection in EJ and Title VI populations, including additional FHWA Indicators" />
+            <img
+              src={indicator_grouping_explanation_url}
+              width="70%"
+              alt="Federal Highway Administration chart of the intersection in EJ and Title VI populations, including additional FHWA Indicators"
+            />
           </Box>
           <Box marginTop={4} paddingX={4}>
             <PopulationGroupRegularatoryGuidanceTable />
@@ -59,14 +63,6 @@ function IndicatorBlog() {
             <Typography variant="body1">
               <Link href="https://www.justice.gov/crt/fcs/TitleVI-Overview" target="_blank" rel="noreferrer">
                 Title VI of the Civil Rights Act
-              </Link>
-              ,&nbsp;
-              <Link
-                href="https://www.archives.gov/files/federal-register/executive-orders/pdf/12898.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Executive Order on Environmental Justice (#12898)
               </Link>
               ,&nbsp;
               <Link
@@ -272,8 +268,7 @@ function IndicatorBlog() {
                 rel="noreferrer"
               >
                 Executive Order 13166, “Improving Access to Services for Persons with Limited English Proficiency,“
-              </Link>
-              {' '}
+              </Link>{' '}
               <Link href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
                 FHWA’s Title VI and Additional Nondiscrimination Requirements
               </Link>

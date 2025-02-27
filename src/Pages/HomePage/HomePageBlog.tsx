@@ -21,13 +21,10 @@ export const StyledLookupContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
   gap: theme.spacing(2),
   alignItems: 'center',
-  marginBottom: theme.spacing(2)
+  marginBottom: theme.spacing(2),
 }));
 
-
-
 function HomePageBlog() {
-
   return (
     <StyledBlogContainer>
       <StyledBlogWrapper>
@@ -208,10 +205,11 @@ function HomePageBlog() {
             </Typography>
             <br />
             <Typography variant="body1">
-              The data for each of the indicators in the IPD analysis are split into five bins: well below average (score of
-              0); below average (score of 1); average (score of 2); above average (score of 3); and well above average
-              (score of 4). See Figure 1 below. A summary score of all nine indicators for each census tract (ranging
-              from 0-36) is used to show regional concentrations of populations of interest under Title VI and EJ.
+              The data for each of the indicators in the IPD analysis are split into five bins: well below average
+              (score of 0); below average (score of 1); average (score of 2); above average (score of 3); and well above
+              average (score of 4). See Figure 1 below. A summary score of all nine indicators for each census tract
+              (ranging from 0-36) is used to show regional concentrations of populations of interest under Title VI and
+              EJ.
             </Typography>
             <br />
             <Typography variant="body1">
@@ -238,12 +236,12 @@ function HomePageBlog() {
             </Typography>
             <br />
             <Typography variant="body1">
-              DVRPC fully complies with Title VI of the Civil Rights Act of 1964, the Civil Rights Restoration Act of
-              1987, Executive Order 12898 on Environmental Justice, and related nondiscrimination mandates in all
+              The Delaware Valley Regional Planning Commission (DVRPC) fully complies with Title VI of the Civil Rights
+              Act of 1964, the Civil Rights Restoration Act of 1987, and related nondiscrimination mandates in all
               programs and activities. DVRPC is committed to ensuring that no person is excluded from participation in,
-              or denied the benefits of, all programs and activities on the basis of race, creed color, national origin,
-              age, gender, disability, sexual orientation, or income level, as protected by Title VI of the Civil Rights
-              Act of 1964 and other related nondiscrimination mandates.
+              or denied the benefits of, all programs and activities on the basis of race, creed, color, national
+              origin, age, gender, disability, sexual orientation, or income level, as protected by Title VI of the
+              Civil Rights Act of 1964 and other related nondiscrimination mandates.
             </Typography>
             <br />
             <Typography variant="body1">
