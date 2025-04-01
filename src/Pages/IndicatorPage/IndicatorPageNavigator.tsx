@@ -23,7 +23,7 @@ function LandingPageNavigator() {
       <Box display="flex" marginTop={2} flexDirection="column" gap={1.5} paddingX={2}>
         <Typography variant="h2">IPD Indicators</Typography>
         <Link variant="h3" href="#concentrations">
-          Concentrations of Populations Identified for Equity Analyses
+          Concentrations of Populations Identified for Title VI Compliance Analysis
         </Link>
 
         <Link variant="h3" href="#ethnic_minority">

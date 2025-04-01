@@ -6,17 +6,14 @@ import {
   StyledParagraphWrapper,
   StyledSectionTitle,
 } from '../consts';
-import indicator_grouping_explanation_url from '../../assets/images/indicator_grouping_explanation.png';
 import PopulationGroupRegularatoryGuidanceTable from './PopulationGroupRegulatoryGuidanceTable';
 import IndicatorCountyMeansTable from './IndicatorCountyMeansTable';
-import EJ from '../../assets/images/EJ.svg';
 import VI from '../../assets/images/VI.svg';
 import Additional from '../../assets/images/Additional.svg';
 
 const CIRCLE_RADIUS = 12;
 
-const ejIcon = <img src={EJ} alt="environmental justice icon" height={CIRCLE_RADIUS * 2} />;
-const title6Icon = <img src={VI} alt="environmental justice icon" height={CIRCLE_RADIUS * 2} />;
+const title6Icon = <img src={VI} alt="title vi icon" height={CIRCLE_RADIUS * 2} />;
 const additionalIcon = <img src={Additional} alt="additional icon" height={CIRCLE_RADIUS * 2} />;
 const StyledTableWrapper = styled(Box)(({ theme }) => ({
   width: '80%',
@@ -38,20 +35,18 @@ function IndicatorBlog() {
       <StyledBlogWrapper>
         <BlogPaper id="concentrations">
           <StyledSectionTitle variant="h3">
-            Concentrations of Populations Identified for Equity Analyses
+            Concentrations of Populations Identified for Analysis
           </StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
-              The IPD analysis identifies populations of interest under Title VI and EJ using U.S. Census American
+              The IPD analysis identifies populations of interest under Title VI using U.S. Census American
               Community Survey (ACS) 2018-2022 five-year estimates data and maps these populations in each of the census
               tracts in the region via GIS. Each population group is an “indicator” in the analysis and information
               about those “indicators“ can be found below:
             </Typography>
           </StyledParagraphWrapper>
 
-          <Box marginTop={2}>
-            <img src={indicator_grouping_explanation_url} width="70%" alt="Federal Highway Administration chart of the intersection in EJ and Title VI populations, including additional FHWA Indicators" />
-          </Box>
+
           <Box marginTop={4} paddingX={4}>
             <PopulationGroupRegularatoryGuidanceTable />
           </Box>
@@ -61,36 +56,12 @@ function IndicatorBlog() {
                 Title VI of the Civil Rights Act
               </Link>
               ,&nbsp;
-              <Link
-                href="https://www.archives.gov/files/federal-register/executive-orders/pdf/12898.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Executive Order on Environmental Justice (#12898)
-              </Link>
-              ,&nbsp;
-              <Link
-                href="https://www.fhwa.dot.gov/environment/environmental_justice/equity/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Federal Highway Administration&rsquo;s (FHWA) Environmental Justice recommendations (2017)
-              </Link>
-              ,&nbsp;
               <Link href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
                 FHWA&rsquo;s Title VI and Additional Nondiscrimination requirements (2017)
               </Link>
-              ,&nbsp;
-              <Link
-                href="https://www.transit.dot.gov/sites/fta.dot.gov/files/docs/FTA_EJ_Circular_7.14-12_FINAL.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Federal Transit Administration&rsquo;s (FTA) Environmental Justice policy guidance (2012)
-              </Link>
               , and&nbsp;
               <Link
-                href="https://www.transit.dot.gov/sites/fta.dot.gov/files/docs/FTA_Title_VI_FINAL.pdf"
+                href="https://www.transit.dot.gov/regulations-and-guidance/fta-circulars/title-vi-requirements-and-guidelines-federal-transit"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -104,7 +75,7 @@ function IndicatorBlog() {
         <BlogPaper id="ethnic_minority">
           <StyledSectionTitle variant="h3">Ethnic Minority</StyledSectionTitle>
           <StyledIconWrapper>
-            {ejIcon} {title6Icon}
+            {title6Icon}
           </StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
@@ -124,15 +95,7 @@ function IndicatorBlog() {
               >
                 FTA’s Title VI requirements and guidelines
               </Link>
-              , and the recommendation to consider minority under the{' '}
-              <Link
-                href="https://www.archives.gov/files/federal-register/executive-orders/pdf/12898.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Executive Order on Environmental Justice
-              </Link>
-              .
+              , and the recommendation to consider minority under the.
             </Typography>
             <br />
             <Typography variant="body1">
@@ -266,14 +229,6 @@ function IndicatorBlog() {
                 Title VI of the Civil Rights Act
               </Link>
               ,{' '}
-              <Link
-                href="https://www.gpo.gov/fdsys/pkg/FR-2000-08-16/pdf/00-20938.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Executive Order 13166, “Improving Access to Services for Persons with Limited English Proficiency,“
-              </Link>
-              {' '}
               <Link href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
                 FHWA’s Title VI and Additional Nondiscrimination Requirements
               </Link>
@@ -315,7 +270,6 @@ function IndicatorBlog() {
         </BlogPaper>
         <BlogPaper id="low_income">
           <StyledSectionTitle variant="h3">Low Income</StyledSectionTitle>
-          <StyledIconWrapper>{ejIcon}</StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Low-Income indicator addresses the populations included in{' '}
@@ -379,15 +333,7 @@ function IndicatorBlog() {
               <Link href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
                 FHWA’s Additional Nondiscrimination Requirement
               </Link>{' '}
-              under the Age Discrimination Act of 1975 and{' '}
-              <Link
-                href="https://www.fhwa.dot.gov/environment/environmental_justice/equity/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                FHWA Environmental Justice recommendations
-              </Link>{' '}
-              to not discriminate based on age.
+              under the Age Discrimination Act of 1975.
             </Typography>
             <br />
             <Typography variant="body1">
@@ -411,7 +357,7 @@ function IndicatorBlog() {
         <BlogPaper id="poc">
           <StyledSectionTitle variant="h3">People of Color</StyledSectionTitle>
           <StyledIconWrapper>
-            {ejIcon} {title6Icon}
+            {title6Icon}
           </StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
@@ -466,7 +412,7 @@ function IndicatorBlog() {
           <StyledIconWrapper>{additionalIcon}</StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
-              The Disabled indicator addresses the populations included in{' '}
+              The People with Disabilites indicator addresses the populations included in{' '}
               <Link href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
                 FHWA’s Title VI and Additional Nondiscrimination Requirements under Section 504 of the Rehabilitation
                 Act of 1973 and Americans With Disabilities Act of 1990
@@ -505,15 +451,7 @@ function IndicatorBlog() {
           <StyledIconWrapper>{additionalIcon}</StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
-              The Youth indicator addresses{' '}
-              <Link
-                href="https://www.fhwa.dot.gov/environment/environmental_justice/equity/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                FHWA’s EJ recommendation
-              </Link>{' '}
-              to include children as a “traditionally underserved” population group when conducting equity analyses and{' '}
+              The Youth indicator addresses the populations included under{' '}
               <Link href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
                 FHWA’s Additional Nondiscrimination Requirement
               </Link>{' '}

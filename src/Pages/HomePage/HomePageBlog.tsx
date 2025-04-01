@@ -68,7 +68,7 @@ function HomePageBlog() {
             <br />
             <Typography variant="body1">
               {
-                'Title VI of the Civil Rights Act states that "no person in the United States, shall, on the grounds of race, color, or national origin be excluded from participation in, be denied the benefits of, or be subjected to discrimination under any program or activity receiving federal financial assistance.” Environmental Justice is defined by the federal government as, "identifying and addressing, as appropriate, disproportionately high and adverse human health or environmental effects of its programs, policies, and activities on minority populations and low-income populations in the United States."'
+                'Title VI of the Civil Rights Act states that "no person in the United States, shall, on the grounds of race, color, or national origin be excluded from participation in, be denied the benefits of, or be subjected to discrimination under any program or activity receiving federal financial assistance.”'
               }
             </Typography>
             <br />
@@ -76,48 +76,23 @@ function HomePageBlog() {
               Under{' '}
               <Link href="https://www.justice.gov/crt/fcs/TitleVI-Overview" target="_blank" rel="noreferrer">
                 Title VI of the Civil Rights Act
-              </Link>{' '}
-              and the{' '}
-              <Link
-                href="https://www.archives.gov/files/federal-register/executive-orders/pdf/12898.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Executive Order on Environmental Justice (#12898)
               </Link>
-              , Metropolitan Planning Organizations (MPOs) are directed to create a method for ensuring that equity
+              , Metropolitan Planning Organizations (MPOs) are directed to create a method for ensuring that Title VI compliance
               issues are investigated and evaluated in transportation decision-making. There is additional guidance from
               the{' '}
-              <Link
-                href="https://www.fhwa.dot.gov/environment/environmental_justice/equity/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Federal Highway Administration’s (FHWA) Environmental Justice recommendations (2017)
-              </Link>
-              ,{' '}
               <Link href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
                 FHWA’s Title VI and Additional Nondiscrimination requirements (2017)
               </Link>
-              ,{' '}
-              <Link
-                href="https://www.transit.dot.gov/sites/fta.dot.gov/files/docs/FTA_EJ_Circular_7.14-12_FINAL.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Federal Transit Administration’s (FTA) Environmental Justice policy guidance (2012)
-              </Link>
               , and{' '}
               <Link
-                href="https://www.transit.dot.gov/sites/fta.dot.gov/files/docs/FTA_Title_VI_FINAL.pdf"
+                href="https://www.transit.dot.gov/regulations-and-guidance/fta-circulars/title-vi-requirements-and-guidelines-federal-transit"
                 target="_blank"
                 rel="noreferrer"
               >
                 FTA’s Title VI requirements and guidelines (2012)
               </Link>
               . The Indicators of Potential Disadvantage (IPD) analysis is used throughout DVRPC to demonstrate
-              compliance with Title VI of the Civil Rights Act and support the fair treatment of population groups
-              identified through Environmental Justice.
+              compliance with Title VI of the Civil Rights Act.
             </Typography>
           </StyledParagraphWrapper>
         </BlogPaper>
@@ -125,7 +100,7 @@ function HomePageBlog() {
           <StyledSectionTitle variant="h3">DVRPC Analysis</StyledSectionTitle>
           <StyledParagraphWrapper sx={{ paddingBottom: 1 }}>
             <Typography variant="body1">
-              The IPD analysis identifies populations of interest under Title VI and EJ using U.S. Census American
+              The IPD analysis identifies populations covered under Title VI using U.S. Census American
               Community Survey (ACS) 2018-2022 five-year estimates data and maps these populations in each of the census
               tracts in the region via GIS. Each population group is an “indicator” in the analysis and includes the
               following:{' '}
@@ -196,13 +171,13 @@ function HomePageBlog() {
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The IPD analysis methodology generates an “IPD score,” which is used to meet the nondiscrimination
-              requirements and recommendations of Title VI and EJ for DVRPC’s plans, programs, and decision-making
+              requirements of Title VI for DVRPC’s plans, programs, and decision-making
               processes.
             </Typography>
             <br />
             <Typography variant="body1">
               The score calculation is determined by standard deviations relative to an indicator’s regional average.
-              This score classifies the concentration of the populations of interest under Title VI and EJ present in
+              This score classifies the concentration of the populations covered under Title VI and are present in
               every census tract in the region. These population groups are represented in the nine indicators in the
               IPD analysis.
             </Typography>
@@ -211,7 +186,7 @@ function HomePageBlog() {
               The data for each of the indicators in the IPD analysis are split into five bins: well below average (score of
               0); below average (score of 1); average (score of 2); above average (score of 3); and well above average
               (score of 4). See Figure 1 below. A summary score of all nine indicators for each census tract (ranging
-              from 0-36) is used to show regional concentrations of populations of interest under Title VI and EJ.
+              from 0-36) is used to show regional concentrations of populations of interest under Title VI.
             </Typography>
             <br />
             <Typography variant="body1">
@@ -239,7 +214,7 @@ function HomePageBlog() {
             <br />
             <Typography variant="body1">
               DVRPC fully complies with Title VI of the Civil Rights Act of 1964, the Civil Rights Restoration Act of
-              1987, Executive Order 12898 on Environmental Justice, and related nondiscrimination mandates in all
+              1987, and related nondiscrimination mandates in all
               programs and activities. DVRPC is committed to ensuring that no person is excluded from participation in,
               or denied the benefits of, all programs and activities on the basis of race, creed color, national origin,
               age, gender, disability, sexual orientation, or income level, as protected by Title VI of the Civil Rights

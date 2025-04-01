@@ -1,6 +1,6 @@
 # IPD Viewer v3.0
 
-The Indicators of Potential Disadvantage (IPD) analysis identifies populations of interest under Title VI and EJ using U.S. Census American Community Survey (ACS) five-year estimates data and maps these populations in each of the census tracts in the region. Each population group is an “indicator” in the analysis and includes the following:
+The Indicators of Potential Disadvantage (IPD) analysis identifies populations of interest under Title VI using U.S. Census American Community Survey (ACS) five-year estimates data and maps these populations in each of the census tracts in the region. Each population group is an “indicator” in the analysis and includes the following:
 
 <ul>
   <li>Youth</li>

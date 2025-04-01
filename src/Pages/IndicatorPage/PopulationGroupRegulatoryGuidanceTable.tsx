@@ -13,14 +13,12 @@ import {
 } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
 import { indicatorOptionMap } from '../../consts';
-import EJ from '../../assets/images/EJ.svg';
 import VI from '../../assets/images/VI.svg';
 import Additional from '../../assets/images/Additional.svg';
 
 const CIRCLE_RADIUS = 12;
 
-const ejIcon = <img src={EJ} alt="environmental justice icon" height={CIRCLE_RADIUS * 2} />;
-const title6Icon = <img src={VI} alt="environmental justice icon" height={CIRCLE_RADIUS * 2} />;
+const title6Icon = <img src={VI} alt="title vi icon" height={CIRCLE_RADIUS * 2} />;
 const additionalIcon = <img src={Additional} alt="additional icon" height={CIRCLE_RADIUS * 2} />;
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
@@ -72,14 +70,6 @@ function PopulationGroupRegularatoryGuidanceTable() {
             <StyledTableCell>
               <Box display="flex" alignItems="center" gap={1} justifyContent="center">
                 <Typography variant="body2" fontWeight={700}>
-                  EJ
-                </Typography>
-                {ejIcon}
-              </Box>
-            </StyledTableCell>
-            <StyledTableCell>
-              <Box display="flex" alignItems="center" gap={1} justifyContent="center">
-                <Typography variant="body2" fontWeight={700}>
                   Title VI
                 </Typography>
                 {title6Icon}
@@ -100,7 +90,6 @@ function PopulationGroupRegularatoryGuidanceTable() {
           {indicatorOptions.map((indicator) => (
             <StyledTableRow key={indicator.label}>
               <StyledTableCell>{indicator.label}</StyledTableCell>
-              <StyledTableCell>{indicator.ej && <CheckIcon />}</StyledTableCell>
               <StyledTableCell>{indicator.title6 && <CheckIcon />}</StyledTableCell>
               <StyledTableCell>{indicator.additional && <CheckIcon />}</StyledTableCell>
             </StyledTableRow>

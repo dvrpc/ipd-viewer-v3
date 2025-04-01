@@ -50,7 +50,7 @@ function LandingPageNavigator() {
           Icon={InfoIcon}
           handleClick={() => handleClick('/indicators')}
           title="IPD Indicators"
-          description="Populations Identified for Equity Analyses"
+          description="Populations Identified for Title VI Compliance Analysis"
         />
         <LinkButton
           Icon={TableChartIcon}
