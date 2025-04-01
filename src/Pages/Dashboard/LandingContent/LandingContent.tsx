@@ -51,10 +51,10 @@ function LandingContent() {
           <Typography variant="h2">Methodology</Typography>
           <br />
           <Typography variant="body1">
-            The first step in conducting an equity analysis is identifying the protected classes and population groups
+            The first step in conducting a Title VI compliance analysis is identifying the protected classes and population groups
             of interest using demographic data from the US Census Bureau. These population groups are represented by the
             nine indicators in the IPD analysis: Youth, Older Adults, Female, People of Color, Ethnic Minority,
-            Foreign-Born, Limited English Proficiency, Disabled, and Low-Income. The concentrations of these populations
+            Foreign-Born, Limited English Proficiency, People with Disabilities, and Low-Income. The concentrations of these populations
             are mapped for each census tract in the region.
           </Typography>
           <br />

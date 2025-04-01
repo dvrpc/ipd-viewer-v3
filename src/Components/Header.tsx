@@ -73,7 +73,7 @@ function Header() {
           |
         </Typography>
         <StyledTitle variant="h1" color="white">
-          Equity Analysis for the Greater Philadelphia Region
+          Title VI Compliance Tool for the Greater Philadelphia Region
         </StyledTitle>
       </Box>
       <Box display="flex" flexDirection="row">
