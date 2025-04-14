@@ -271,34 +271,7 @@ function IndicatorBlog() {
         <BlogPaper id="low_income">
           <StyledSectionTitle variant="h3">Low Income</StyledSectionTitle>
           <StyledParagraphWrapper>
-            <Typography variant="body1">
-              The Low-Income indicator addresses the populations included in{' '}
-              <Link
-                href="https://www.archives.gov/files/federal-register/executive-orders/pdf/12898.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Executive Order on Environmental Justice
-              </Link>
-              ,{' '}
-              <Link
-                href="https://www.fhwa.dot.gov/environment/environmental_justice/equity/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                FHWA Environmental Justice recommendations
-              </Link>
-              , and{' '}
-              <Link
-                href="https://www.transit.dot.gov/sites/fta.dot.gov/files/docs/FTA_EJ_Circular_7.14-12_FINAL.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                FTA’s Environmental Justice policy guidance
-              </Link>
-              , all of which encourage agencies to consider their impact on low-income persons.
-            </Typography>
-            <br />
+
             <Typography variant="body1">
               This indicator uses{' '}
               <Link
