@@ -32,7 +32,7 @@ const router = createBrowserRouter(
     },
   ],
   {
-    basename: process.env.NODE_ENV === 'production' ? '/webmaps/ipd-v3/' : '/',
+    basename: process.env.NODE_ENV === 'production' ? '/webmaps/ipd/' : '/',
   },
 );
 
