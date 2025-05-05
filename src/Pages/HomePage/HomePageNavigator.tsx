@@ -11,7 +11,7 @@ function LandingPageNavigator() {
 
   const handleDataDownloadClick = () => {
     window.open(
-      'https://dvrpc-dvrpcgis.opendata.arcgis.com/datasets/c88003f0e9f84fe1b6dd931aa4b87fef/explore?location=40.049871%2C-75.266330%2C8.61',
+      'https://dvrpc-dvrpcgis.opendata.arcgis.com/datasets/31d45d0a178748de855cd971646f5643_0/explore?location=40.049871%2C-75.266330%2C8.61',
       '_blank',
     );
   };
