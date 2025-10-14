@@ -10,10 +10,7 @@ function LandingPageNavigator() {
   const navigate = useNavigate();
 
   const handleDataDownloadClick = () => {
-    window.open(
-      'https://dvrpc-dvrpcgis.opendata.arcgis.com/datasets/31d45d0a178748de855cd971646f5643_0/explore?location=40.049871%2C-75.266330%2C8.61',
-      '_blank',
-    );
+    window.open('https://catalog.dvrpc.org/dataset/2023-tract-level-indicators-of-potential-disadvantage-1', '_blank');
   };
   const handleClick = (route: string) => {
     navigate(route);
