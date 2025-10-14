@@ -19,7 +19,7 @@ function TractSummary(props: Props) {
       <Typography variant="h2">
         {'Census Tract: '}
         <a
-          href={`https://data.census.gov/cedsci/table?g=1400000US${tractData.geoid20}&hidePreview=true&tid=ACSDP5Y2022.DP05&table=DP05`}
+          href={`https://data.census.gov/cedsci/table?g=1400000US${tractData.geoid20}&hidePreview=true&tid=ACSDP5Y2023.DP05&table=DP05`}
           target="_blank"
           rel="noopener noreferrer"
         >
