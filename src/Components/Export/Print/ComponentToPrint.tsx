@@ -37,7 +37,7 @@ export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref
         <Box textAlign="left" margin={2}>
           <Typography variant="body1">
             The IPD analysis identifies populations of interest under Title VI using U.S. Census American
-            Community Survey (ACS) 2018-2022 five-year estimates data and maps these populations in each of the census
+            Community Survey (ACS) 2019-2023 five-year estimates data and maps these populations in each of the census
             tracts in the region via GIS. Each population group is an “indicator” in the analysis and includes the
             following:{' '}
           </Typography>
@@ -47,7 +47,7 @@ export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref
             ([id, label]) => (
               <Grid key={id} item xs={4}>
                 <Typography fontSize={15} variant="body1">
-                  &#x2022;{` ${label}`}
+                  &#x2023;{` ${label}`}
                 </Typography>
               </Grid>
             ),
@@ -82,7 +82,7 @@ export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref
           <div className="page-break" />
         </Fragment>
       ))}
-      <Typography paddingTop={1} paddingX={4} variant='body1' fontStyle='italic'>Data Source: U.S. Census, ACS 2018-2022 5-Year Estimates. ACS data are derived from a survey and are subject to sampling variability. </Typography>
+      <Typography paddingTop={1} paddingX={4} variant='body1' fontStyle='italic'>Data Source: U.S. Census, ACS 2019-2023 5-Year Estimates. ACS data are derived from a survey and are subject to sampling variability. </Typography>
     </Box>
   );
 });

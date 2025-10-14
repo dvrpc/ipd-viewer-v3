@@ -101,7 +101,7 @@ function HomePageBlog() {
           <StyledParagraphWrapper sx={{ paddingBottom: 1 }}>
             <Typography variant="body1">
               The IPD analysis identifies populations covered under Title VI using U.S. Census American
-              Community Survey (ACS) 2018-2022 five-year estimates data and maps these populations in each of the census
+              Community Survey (ACS) 2019-2023 five-year estimates data and maps these populations in each of the census
               tracts in the region via GIS. Each population group is an “indicator” in the analysis and includes the
               following:{' '}
             </Typography>
