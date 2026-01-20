@@ -8,8 +8,9 @@ import theme from './theme.ts';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import Layout from './Layout.tsx';
 import HomePage from './Pages/HomePage/HomePage.tsx';
-import Dashboard from './Pages/Dashboard/Dashboard.tsx';
+import IPDDashboard from './Pages/IPD/Dashboard.tsx';
 import IndicatorPage from './Pages/IndicatorPage/IndicatorPage.tsx';
+import LEPDashboard from './Pages/LEP/LEPDashboard.tsx';
 
 const router = createBrowserRouter(
   [
@@ -21,8 +22,12 @@ const router = createBrowserRouter(
           element: <HomePage />,
         },
         {
-          path: '/map',
-          element: <Dashboard />,
+          path: '/ipd',
+          element: <IPDDashboard />,
+        },
+        {
+          path: '/lep',
+          element: <LEPDashboard />,
         },
         {
           path: '/indicators',

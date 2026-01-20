@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
-import { decodeSearchParams, encodeSearchParams } from '../Pages/Dashboard/Map/utils';
+import { decodeSearchParams, encodeSearchParams } from '../Pages/IPD/Map/utils';
 import { UrlParams } from '../types';
 
 function useUrlParams(): [UrlParams, (params: UrlParams) => void] {

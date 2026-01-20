@@ -1,15 +1,15 @@
 import { forwardRef, Fragment } from 'react';
 import { useAppSelector } from '../../../redux/hooks';
 import { Box, Grid, Typography } from '@mui/material';
-import TractSummary from '../../../Pages/Dashboard/DataContent/TractSummary';
-import IndicatorChartGrid from '../../../Pages/Dashboard/DataContent/IndicatorChartGrid';
+import TractSummary from '../../../Pages/IPD/DataContent/TractSummary';
+import IndicatorChartGrid from '../../../Pages/IPD/DataContent/IndicatorChartGrid';
 import '../../../index.css';
-import TractIndicatorTable from '../../../Pages/Dashboard/DataContent/TractIndicatorTable';
+import TractIndicatorTable from '../../../Pages/IPD/DataContent/TractIndicatorTable';
 import { indicatorAbbreviationsMap } from '../../../consts';
 import { Entries } from '../../../types';
 import printoutMapUrl from '../../../assets/images/printout_map.png';
-import MunicipalitySummary from '../../../Pages/Dashboard/DataContent/MunicipalitySummary';
-import CountySummary from '../../../Pages/Dashboard/DataContent/CountySummary';
+import MunicipalitySummary from '../../../Pages/IPD/DataContent/MunicipalitySummary';
+import CountySummary from '../../../Pages/IPD/DataContent/CountySummary';
 import { useGetBoundaryTractDataQuery } from '../../../redux/services/ipd';
 
 export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref) {

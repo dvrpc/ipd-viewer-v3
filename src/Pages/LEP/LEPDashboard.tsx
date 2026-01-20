@@ -15,10 +15,8 @@ export const StyledMainContent = styled(Box)(({ theme }) => ({
     flexDirection: 'column'
   },
   [theme.breakpoints.up('sm')]: {
-    left: "66px",
     top: HEADER_HEIGHT,
     position: "relative",
-    width: `calc(100% - ${SIDEBAR_WIDTH}px)`,
     height: `calc(100% - ${HEADER_HEIGHT}px)`,
 
   },
@@ -44,21 +42,21 @@ export const StyledContentWrapper = styled(Box)(({ theme }) => ({
 
 
 
-function Dashboard() {
+function LEPDashboard() {
   const selectedId = useAppSelector((state) => state.data.selectedId);
 
   return (
     <>
-      <SidebarSelectionContent />
-      <Sidebar />
+
       <StyledMainContent>
         <MapboxMap />
         <StyledContentWrapper className="data-content" >
-          {selectedId ? <DataContent /> : <LandingContent />}
+          <LandingContent />
+          {/* {selectedId ? <DataContent /> : <LandingContent />} */}
         </StyledContentWrapper>
       </StyledMainContent>
     </>
   );
 }
 
-export default Dashboard;
+export default LEPDashboard;

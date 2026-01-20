@@ -1,7 +1,7 @@
 import { AnyLayer, MapMouseEvent, MapboxGeoJSONFeature, EventData, AnySourceData } from 'mapbox-gl';
 import { censusVariableMap } from './consts';
 
-export type SidebarOptions = '' | 'Filters' | 'Map Options';
+export type SidebarOptions = '' | 'Filters' | 'Map Options' | 'Layers';
 export type IndicatorLabels =
   | 'All Indicators Combined'
   | 'Youth'
@@ -198,3 +198,8 @@ export type CensusTranslatedVariables = (typeof censusVariableMap)[CensusVariabl
 export type Entries<T> = {
   [K in keyof T]: [key: K, value: T[K]];
 }[keyof T][];
+
+export interface RadioOption {
+  value: string;
+  label: string;
+}
