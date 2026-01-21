@@ -54,7 +54,7 @@ function LandingPageNavigator() {
       <Box display="flex" flexDirection="column" gap={2} paddingX={2} paddingTop={2}>
         <LinkButton
           Icon={MapIcon}
-          handleClick={() => handleClick('/map')}
+          handleClick={() => handleClick('/ipd')}
           title="VIEW MAP"
           description="Explore IPD Scoring and Analysis"
         />

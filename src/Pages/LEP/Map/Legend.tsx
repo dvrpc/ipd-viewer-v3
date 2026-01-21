@@ -33,36 +33,7 @@ function Legend() {
   const isIpd = selectedIndicator === 'ipd_default';
   return (
     <Box position="absolute" left={`calc(60% - 212px)`} bottom={16} zIndex={1}>
-      <StyledLegendWrapper height={isIpd ? 165 : 200}>
-        <Box
-          borderBottom="1px solid rgba(0, 0, 0, 0.12)"
-          width="100%"
-          textAlign="center"
-          marginTop={1}
-          paddingBottom={1}
-        >
-          <Typography variant="h3">{indicatorOptionMap[selectedIndicator].label}</Typography>
-        </Box>
-
-        {isIpd ? (
-          <img src={ipdScoreLegendUrl} width={185} height={122} alt="ipd score legend" />
-        ) : (
-          <Box marginTop={1}>
-            {Object.entries(classificationColorMap).map(([classification, color]) => {
-              return (
-                <Box key={classification} display="flex" alignItems="center">
-                  <svg width={16} height={16}>
-                    <circle r={8} cx={8} cy={8} fill={color}></circle>
-                  </svg>
-                  <Typography paddingLeft={1} variant="body1">
-                    {classification}
-                  </Typography>
-                </Box>
-              );
-            })}
-          </Box>
-        )}
-      </StyledLegendWrapper>
+      <StyledLegendWrapper height={isIpd ? 165 : 200}></StyledLegendWrapper>
     </Box>
   );
 }

@@ -6,15 +6,14 @@ const sources: SourceMap = {
     url: 'https://tiles.dvrpc.org/data/census_boundaries_2020.json',
     promoteId: 'geoid',
   },
-  ipd: {
+  'lep-tract': {
     type: 'vector',
-    url: 'https://tiles.dvrpc.org/data/ipd.json',
-    promoteId: 'geoid20',
+    url: 'https://tiles.dvrpc.org/data/demographics/limitedenglishproficiency',
   },
-  lep: {
+  'lep-puma': {
     type: 'vector',
-    url: 'https://tiles.dvrpc.org/data/demographics/limitedenglishproficiencypuma'
-  }
+    url: 'https://tiles.dvrpc.org/data/demographics/limitedenglishproficiencypuma',
+  },
   // add more sources here
 };
 

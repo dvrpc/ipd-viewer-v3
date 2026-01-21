@@ -5,7 +5,7 @@ import Footer from './Components/Footer';
 
 function Layout() {
   const location = useLocation();
-  const isMap = location.pathname === '/map';
+  const isMap = location.pathname === '/ipd' || location.pathname == '/lep';
   return (
     <Box height="100vh" bgcolor="#F0F0F0">
       <Header />

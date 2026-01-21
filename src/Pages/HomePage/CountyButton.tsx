@@ -26,7 +26,7 @@ const StyledTypography = styled(Typography)(({ theme }) => ({
   [theme.breakpoints.up('sm')]: {
     fontSize: 16,
   },
-  fontWeight: 700
+  fontWeight: 700,
 }));
 
 function CountyButton(props: Props) {
@@ -34,15 +34,13 @@ function CountyButton(props: Props) {
   const navigate = useNavigate();
 
   const handleClick = () => {
-    const url = `/map?lat=${coords[1]}&lng=${coords[0]}&layer=county&id=${id}`;
+    const url = `/ipd?lat=${coords[1]}&lng=${coords[0]}&layer=county&id=${id}`;
     navigate(url);
   };
 
   return (
     <StyledButton variant="contained" onClick={handleClick}>
-      <StyledTypography fontWeight={700}>
-        {name}
-      </StyledTypography>
+      <StyledTypography fontWeight={700}>{name}</StyledTypography>
     </StyledButton>
   );
 }

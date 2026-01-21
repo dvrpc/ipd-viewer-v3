@@ -78,7 +78,7 @@ function Header() {
       </Box>
       <Box display="flex" flexDirection="row">
         {isHome ? (
-          <StyledButton onClick={() => handleClick('/map')} variant="contained" aria-label="view map">
+          <StyledButton onClick={() => handleClick('/ipd')} variant="contained" aria-label="view map">
             <LocationOnIcon />
             {!reduceSize && (
               <Typography marginLeft={1} variant="body1">

@@ -1,9 +1,6 @@
-import { BoundaryTypes, LayerMap } from '../../../types';
-// default layers - everything that needs to be visible/interactive on load
+import { LayerMap } from '../../../types';
 
-
-
-function getLayers(initialLayer: BoundaryTypes): LayerMap {
+function getLayers(): LayerMap {
   const layers: LayerMap = {
     countyOutline: {
       id: 'county-outline-base',
@@ -38,22 +35,20 @@ function getLayers(initialLayer: BoundaryTypes): LayerMap {
   layers['tract-fill'] = {
     id: 'tract-fill',
     type: 'fill',
-    source: 'ipd',
-    'source-layer': 'ipd',
+    source: 'lep-tract',
+    'source-layer': 'limitedenglishproficiency',
     paint: {
-      'fill-color': '#FFFFFF',
-      'fill-opacity': 0.0,
+      'fill-color': ['step', ['get', 'tt_pop_lep_e'], '#CDE0CA', 100, '#82B6BC', 300, '#4B7E98'],
     },
-    layout: {
-      visibility: initialLayer === 'tract' ? 'visible' : 'none',
-    },
-    filter: ['>', 'tot_pp', 0],
+    // layout: {
+    //   visibility: initialLayer === 'tract' ? 'visible' : 'none',
+    // },
   };
   layers['tract-outline'] = {
     id: 'tract-outline',
     type: 'line',
-    source: 'ipd',
-    'source-layer': 'ipd',
+    source: 'lep-tract',
+    'source-layer': 'limitedenglishproficiency',
     paint: {
       'line-color': '#ff0000',
       'line-width': [
@@ -65,13 +60,12 @@ function getLayers(initialLayer: BoundaryTypes): LayerMap {
         0, //else
       ],
     },
-    filter: ['>', 'tot_pp', 0],
   };
   layers['tract-click'] = {
     id: 'tract-click',
     type: 'fill',
-    source: 'ipd',
-    'source-layer': 'ipd',
+    source: 'lep-tract',
+    'source-layer': 'limitedenglishproficiency',
     paint: {
       'fill-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#FFFFFF', '#222222'],
       'fill-opacity': ['case', ['boolean', ['feature-state', 'selected'], false], 0.0, 0.4],
@@ -79,7 +73,6 @@ function getLayers(initialLayer: BoundaryTypes): LayerMap {
     layout: {
       visibility: 'none',
     },
-    filter: ['>', 'tot_pp', 0],
   };
   return layers;
 }
