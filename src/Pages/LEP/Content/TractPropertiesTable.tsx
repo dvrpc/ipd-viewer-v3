@@ -1,7 +1,8 @@
 import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, styled } from '@mui/material';
+import { LepProperties } from '../types';
 
 interface Props {
-  properties: Record<string, any>;
+  properties: LepProperties;
 }
 
 const StyledTableContainer = styled(TableContainer)(({ theme }) => ({

@@ -3,11 +3,12 @@ import theme from '../../../theme';
 import { ScrollableDataContent } from '../../consts';
 import TractPropertiesTable from './TractPropertiesTable';
 import { filterOptions } from '../consts';
+import { LepLayerId, LepProperties } from '../types';
 
 interface Props {
-  selectedProperties: Record<string, any> | null;
+  selectedProperties?: LepProperties;
   selectedLayer: string;
-  onLayerChange: (layer: string) => void;
+  onLayerChange: (layer: LepLayerId) => void;
 }
 
 const StyledToggleButtonGroup = styled(ToggleButtonGroup)(({ theme }) => ({

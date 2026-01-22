@@ -7,3 +7,13 @@ export const filterOptions = [
   { id: 'korean-threshold', label: 'Korean Speaking Threshold' },
   { id: 'most-common-language', label: 'Most Common LEP Language Spoken Group' },
 ];
+
+export const layerBoundaryTypeMap = {
+  'lep-population': 'tract',
+  'spanish-threshold': 'puma',
+  'chinese-threshold': 'puma',
+  'vietnamese-threshold': 'puma',
+  'russian-threshold': 'puma',
+  'korean-threshold': 'puma',
+  'most-common-language': 'tract',
+};

@@ -12,9 +12,12 @@ import { showMapErrorToast } from '../../../utils';
 import { geocoder, tooltip } from './consts';
 
 import theme from '../../../theme';
+import { LepLayerId, LepProperties } from '../types';
+import { layerBoundaryTypeMap } from '../consts';
 
-interface MapboxMapProps {
-  onTractClick?: (properties: Record<string, any>) => void;
+interface Props {
+  onTractClick?: (properties: LepProperties) => void;
+  selectedLayer: LepLayerId;
 }
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
@@ -30,19 +33,24 @@ export const StyledMapContainer = styled(Box)(({ theme }) => ({
   },
 }));
 
-function MapboxMap({ onTractClick }: MapboxMapProps) {
+function MapboxMap(props: Props) {
+  const { onTractClick, selectedLayer } = props;
   const [hoverId, _setHoverId] = useState<string>('');
   const [clickId, setClickId] = useState<string>('');
-  const [boundaryType, setBoundaryType] = useState<'tract' | 'puma'>('tract');
-  const selectedLayer = useState<string>();
+  const [isMapLoaded, setIsMapLoaded] = useState<boolean>(false);
+  const [currentLayer, setCurrentLayer] = useState<LepLayerId>(selectedLayer);
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map>();
   const hoverIdRef = useRef(hoverId);
+
+  const boundaryType = layerBoundaryTypeMap[selectedLayer];
   const source = `lep-${boundaryType}`;
   const sourceLayer = `limitedenglishproficiency${boundaryType == 'puma' ? 'puma' : ''}`;
 
+  console.log(boundaryType);
+  console.log(selectedLayer);
   // ref required for hoverId as mounting/unmounting hover events is too slow for fast mouse movement
   const setHoverId = (id: string) => {
     hoverIdRef.current = id;
@@ -177,7 +185,7 @@ function MapboxMap({ onTractClick }: MapboxMapProps) {
 
     setClickId(featureId);
     if (onTractClick && feature.properties) {
-      onTractClick(feature.properties);
+      onTractClick(feature.properties as LepProperties);
     }
   };
 
@@ -218,6 +226,7 @@ function MapboxMap({ onTractClick }: MapboxMapProps) {
         showMapErrorToast(e);
       });
 
+      setIsMapLoaded(true);
       return () => {
         map.off('mousemove', ['tract-fill'], hoverGeoFill);
         map.off('mouseleave', ['tract-fill'], leaveGeoFill);
@@ -225,6 +234,29 @@ function MapboxMap({ onTractClick }: MapboxMapProps) {
       };
     });
   }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !isMapLoaded || !boundaryType) return;
+
+    const previousBoundaryType = layerBoundaryTypeMap[currentLayer];
+
+    resetFeatureStates();
+
+    map.setLayoutProperty(currentLayer, 'visibility', 'none');
+    map.setLayoutProperty(selectedLayer, 'visibility', 'visible');
+
+    if (previousBoundaryType !== boundaryType) {
+      map.setLayoutProperty(`${previousBoundaryType}-fill`, 'visibility', 'none');
+      map.setLayoutProperty(`${previousBoundaryType}-outline`, 'visibility', 'none');
+      map.setLayoutProperty(`${boundaryType}-fill`, 'visibility', 'visible');
+      map.setLayoutProperty(`${boundaryType}-outline`, 'visibility', 'visible');
+
+      map.setLayoutProperty('municipality-outline-base', 'visibility', boundaryType === 'tract' ? 'visible' : 'none');
+    }
+
+    setCurrentLayer(selectedLayer);
+  }, [selectedLayer]);
 
   return (
     <>

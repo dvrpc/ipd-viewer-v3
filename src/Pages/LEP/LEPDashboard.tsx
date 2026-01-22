@@ -3,9 +3,9 @@ import MapboxMap from './Map/MapboxMap';
 import { useState } from 'react';
 
 import { HEADER_HEIGHT, SIDEBAR_WIDTH } from '../../consts';
-import { useAppSelector } from '../../redux/hooks';
 import '../../App.css';
 import Content from './Content/Content';
+import { LepLayerId, LepProperties } from './types';
 
 export const StyledMainContent = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
@@ -39,19 +39,27 @@ export const StyledContentWrapper = styled(Box)(({ theme }) => ({
 }));
 
 function LEPDashboard() {
-  const [selectedProperties, setSelectedProperties] = useState<Record<string, any> | null>(null);
-  const [selectedLayer, setSelectedLayer] = useState<string>('lep-population');
-  const selectedId = useAppSelector((state) => state.data.selectedId);
+  const [selectedProperties, setSelectedProperties] = useState<LepProperties | undefined>();
+  const [selectedLayer, setSelectedLayer] = useState<LepLayerId>('lep-population');
+
+  function handleTractClick(properties: LepProperties) {
+    setSelectedProperties(properties);
+  }
+
+  function handleLayerChange(layer: LepLayerId) {
+    setSelectedLayer(layer);
+    setSelectedProperties(undefined);
+  }
 
   return (
     <>
       <StyledMainContent>
-        <MapboxMap onTractClick={setSelectedProperties} />
+        <MapboxMap onTractClick={handleTractClick} selectedLayer={selectedLayer} />
         <StyledContentWrapper className="data-content">
           <Content
             selectedProperties={selectedProperties}
             selectedLayer={selectedLayer}
-            onLayerChange={setSelectedLayer}
+            onLayerChange={handleLayerChange}
           />
         </StyledContentWrapper>
       </StyledMainContent>
