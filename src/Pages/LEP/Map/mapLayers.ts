@@ -64,7 +64,7 @@ function getLayers(): LayerMap {
         '#FFAA00', // Korean
         '#CCCCCC', // Default/Other
       ],
-      'fill-opacity': 0.7,
+      'fill-opacity': ['step', ['get', 'tt_pop_lep_e'], 0.5, 100, 0.7, 300, 0.9],
     },
     layout: {
       visibility: 'none',

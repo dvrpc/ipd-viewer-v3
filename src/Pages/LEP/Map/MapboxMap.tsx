@@ -36,29 +36,37 @@ export const StyledMapContainer = styled(Box)(({ theme }) => ({
 function MapboxMap(props: Props) {
   const { onTractClick, selectedLayer } = props;
   const [hoverId, _setHoverId] = useState<string>('');
-  const [clickId, setClickId] = useState<string>('');
+  const [clickId, _setClickId] = useState<string>('');
   const [isMapLoaded, setIsMapLoaded] = useState<boolean>(false);
   const [currentLayer, setCurrentLayer] = useState<LepLayerId>(selectedLayer);
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
+  // const boundaryType = layerBoundaryTypeMap[selectedLayer];
+  // const source = `lep-${boundaryType}`;
+  // const sourceLayer = `limitedenglishproficiency${boundaryType == 'puma' ? 'puma' : ''}`;
+
+
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map>();
   const hoverIdRef = useRef(hoverId);
+  const boundaryTypeRef = useRef(layerBoundaryTypeMap[selectedLayer])
+  const clickIdRef = useRef(clickId);
 
-  const boundaryType = layerBoundaryTypeMap[selectedLayer];
-  const source = `lep-${boundaryType}`;
-  const sourceLayer = `limitedenglishproficiency${boundaryType == 'puma' ? 'puma' : ''}`;
 
-  console.log(boundaryType);
-  console.log(selectedLayer);
   // ref required for hoverId as mounting/unmounting hover events is too slow for fast mouse movement
   const setHoverId = (id: string) => {
     hoverIdRef.current = id;
     _setHoverId(id);
   };
 
+  const setClickId = (id: string) => {
+    clickIdRef.current = id;
+    _setClickId(id);
+  }
   const resetFeatureStates = () => {
     const map = mapRef.current;
+    const source = `lep-${boundaryTypeRef.current}`;
+    const sourceLayer = `limitedenglishproficiency${boundaryTypeRef.current == 'puma' ? 'puma' : ''}`;
     if (!map) return;
     map.removeFeatureState({
       source,
@@ -73,7 +81,7 @@ function MapboxMap(props: Props) {
 
     resetFeatureStates();
 
-    map.setLayoutProperty('tract-click', 'visibility', 'none');
+    map.setLayoutProperty(`${boundaryTypeRef.current}-click`, 'visibility', 'none');
 
     map.fitBounds([
       [-76.09405517578125, 39.49211914385648],
@@ -85,6 +93,8 @@ function MapboxMap(props: Props) {
     const map = mapRef.current;
     if (!map) return;
 
+    const source = `lep-${boundaryTypeRef.current}`;
+    const sourceLayer = `limitedenglishproficiency${boundaryTypeRef.current == 'puma' ? 'puma' : ''}`;
     map.setFeatureState(
       {
         source,
@@ -134,8 +144,9 @@ function MapboxMap(props: Props) {
       const properties = e.features[0].properties;
       if (!properties) return;
 
+      const type = boundaryTypeRef.current;
       const tooltipHTML = `<div class='tooltip-text-wrapper'>
-        <span>Census Tract: ${properties.tract}</span>
+        <span>${type === 'tract' ? `Census Tract: ${properties.tract}` : `PUMA: ${properties.public_use_microdata_area}`}</span>
       <div>`;
       tooltip.setLngLat(e.lngLat.wrap()).setHTML(tooltipHTML).addTo(map);
     }
@@ -174,14 +185,18 @@ function MapboxMap(props: Props) {
     }
 
     centerMap(coordinates as LngLat[]);
-    const activeClicked = clickId;
+    const activeClicked = clickIdRef.current;
 
     if (activeClicked.length) {
+      console.log('resetting feature states');
       resetFeatureStates();
     }
 
+    const source = `lep-${boundaryTypeRef.current}`;
+    const sourceLayer = `limitedenglishproficiency${boundaryTypeRef.current == 'puma' ? 'puma' : ''}`;
+
     map.setFeatureState({ source, sourceLayer, id: featureId }, { selected: true });
-    map.setLayoutProperty(`${boundaryType}-click`, 'visibility', 'visible');
+    map.setLayoutProperty(`${boundaryTypeRef.current}-click`, 'visibility', 'visible');
 
     setClickId(featureId);
     if (onTractClick && feature.properties) {
@@ -217,9 +232,9 @@ function MapboxMap(props: Props) {
         map.addLayer(layers[layer], beforeId);
       }
 
-      map.on('mousemove', ['tract-fill'], hoverGeoFill);
-      map.on('mouseleave', ['tract-fill'], leaveGeoFill);
-      map.on('click', ['tract-fill'], clickFill);
+      map.on('mousemove', ['tract-fill', 'puma-fill'], hoverGeoFill);
+      map.on('mouseleave', ['tract-fill', 'puma-fill'], leaveGeoFill);
+      map.on('click', ['tract-fill', 'puma-fill'], clickFill);
 
       map.on('error', (e) => {
         console.log(e);
@@ -228,35 +243,41 @@ function MapboxMap(props: Props) {
 
       setIsMapLoaded(true);
       return () => {
-        map.off('mousemove', ['tract-fill'], hoverGeoFill);
-        map.off('mouseleave', ['tract-fill'], leaveGeoFill);
-        map.off('click', ['tract-fill'], clickFill);
+        map.off('mousemove', ['tract-fill', 'puma-fill'], hoverGeoFill);
+        map.off('mouseleave', ['tract-fill', 'puma-fill'], leaveGeoFill);
+        map.off('click', ['tract-fill', 'puma-fill'], clickFill);
       };
     });
   }, []);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !isMapLoaded || !boundaryType) return;
+    // const boundaryType = boundaryTypeRef.current
+    if (!map || !isMapLoaded || !boundaryTypeRef.current) return;
 
-    const previousBoundaryType = layerBoundaryTypeMap[currentLayer];
+    const previousBoundaryType = boundaryTypeRef.current
+    const newBoundaryType = layerBoundaryTypeMap[selectedLayer]
 
-    resetFeatureStates();
+    // resetFeatureStates();
+    handleRemoveSelection()
 
     map.setLayoutProperty(currentLayer, 'visibility', 'none');
     map.setLayoutProperty(selectedLayer, 'visibility', 'visible');
 
-    if (previousBoundaryType !== boundaryType) {
+    // console.log(`${boundaryType}-fill`)
+    if (previousBoundaryType !== newBoundaryType) {
+      boundaryTypeRef.current = newBoundaryType;
       map.setLayoutProperty(`${previousBoundaryType}-fill`, 'visibility', 'none');
       map.setLayoutProperty(`${previousBoundaryType}-outline`, 'visibility', 'none');
-      map.setLayoutProperty(`${boundaryType}-fill`, 'visibility', 'visible');
-      map.setLayoutProperty(`${boundaryType}-outline`, 'visibility', 'visible');
+      map.setLayoutProperty(`${newBoundaryType}-fill`, 'visibility', 'visible');
+      map.setLayoutProperty(`${newBoundaryType}-outline`, 'visibility', 'visible');
 
-      map.setLayoutProperty('municipality-outline-base', 'visibility', boundaryType === 'tract' ? 'visible' : 'none');
+      map.setLayoutProperty('municipality-outline-base', 'visibility', newBoundaryType === 'tract' ? 'visible' : 'none');
     }
 
     setCurrentLayer(selectedLayer);
   }, [selectedLayer]);
+
 
   return (
     <>
