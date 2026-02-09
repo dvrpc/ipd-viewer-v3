@@ -1,5 +1,6 @@
 import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, styled } from '@mui/material';
 import { LepProperties } from '../types';
+import { excludedVariables, variableLabelMap } from '../consts';
 
 interface Props {
   properties: LepProperties;
@@ -8,6 +9,7 @@ interface Props {
 const StyledTableContainer = styled(TableContainer)(({ theme }) => ({
   maxHeight: '100%',
   overflow: 'auto',
+
 }));
 
 const StyledTableHead = styled(TableHead)(({ theme }) => ({
@@ -53,16 +55,21 @@ function TractPropertiesTable(props: Props) {
           </TableRow>
         </StyledTableHead>
         <TableBody>
-          {entries.map(([key, value]) => (
-            <StyledTableRow key={key}>
-              <StyledTableCell component="th" scope="row">
-                {key}
-              </StyledTableCell>
-              <StyledTableCell align="right">
-                {typeof value === 'number' ? value.toLocaleString() : String(value)}
-              </StyledTableCell>
-            </StyledTableRow>
-          ))}
+          {entries.map(([key, value]) => {
+            if (excludedVariables.has(key)) {
+              return <></>;
+            }
+            return (
+              <StyledTableRow key={key}>
+                <StyledTableCell component="th" scope="row">
+                  {variableLabelMap[key] || key}
+                </StyledTableCell>
+                <StyledTableCell align="right">
+                  {typeof value === 'number' ? value.toLocaleString() : String(value)}
+                </StyledTableCell>
+              </StyledTableRow>
+            )
+          })}
         </TableBody>
       </Table>
     </StyledTableContainer>

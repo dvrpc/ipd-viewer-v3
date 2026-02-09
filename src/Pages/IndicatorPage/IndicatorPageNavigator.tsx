@@ -55,8 +55,14 @@ function LandingPageNavigator() {
         <LinkButton
           Icon={MapIcon}
           handleClick={() => handleClick('/ipd')}
-          title="VIEW MAP"
+          title="VIEW IPD MAP"
           description="Explore IPD Scoring and Analysis"
+        />
+        <LinkButton
+          Icon={MapIcon}
+          handleClick={() => handleClick('/lep')}
+          title="VIEW LEP MAP"
+          description="Explore LEP Threshold Map"
         />
         <LinkButton
           Icon={HomeIcon}
