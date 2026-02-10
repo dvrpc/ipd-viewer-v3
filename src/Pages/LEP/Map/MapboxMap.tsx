@@ -18,6 +18,7 @@ import { layerBoundaryTypeMap } from '../consts';
 interface Props {
   onTractClick?: (properties: LepProperties) => void;
   selectedLayer: LepLayerId;
+  setSelectedProperties: (properties: LepProperties | undefined) => void;
 }
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
@@ -34,7 +35,7 @@ export const StyledMapContainer = styled(Box)(({ theme }) => ({
 }));
 
 function MapboxMap(props: Props) {
-  const { onTractClick, selectedLayer } = props;
+  const { onTractClick, selectedLayer, setSelectedProperties } = props;
   const [hoverId, _setHoverId] = useState<string>('');
   const [clickId, _setClickId] = useState<string>('');
   const [isMapLoaded, setIsMapLoaded] = useState<boolean>(false);
@@ -68,6 +69,7 @@ function MapboxMap(props: Props) {
     const source = `lep-${boundaryTypeRef.current}`;
     const sourceLayer = `limitedenglishproficiency${boundaryTypeRef.current == 'puma' ? 'puma' : ''}`;
     if (!map) return;
+    setSelectedProperties(undefined);
     map.removeFeatureState({
       source,
       sourceLayer,
@@ -281,7 +283,7 @@ function MapboxMap(props: Props) {
 
   return (
     <>
-      {!isMobile && <Legend />}
+      {!isMobile && <Legend selectedLayer={selectedLayer} />}
       {clickId && <RemoveSelectionPopup handleClick={handleRemoveSelection} />}
       <StyledMapContainer ref={mapContainerRef} />
     </>

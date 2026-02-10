@@ -37,6 +37,28 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
   },
 }));
 
+function displayValue(key: string, value: any): string {
+  if (key === 'tract') {
+    return 'Census Tract: ' + String(value);
+  }
+  if (key === 'state') {
+    if (value === '34') {
+      return 'NJ';
+    } else {
+      return 'PA';
+    }
+  }
+  if (key === 'public_use_microdata_area') {
+    return 'PUMA: ' + String(value);
+  }
+  if (key.endsWith('_5p')) {
+    return value === 1 ? 'Yes' : 'No';
+  }
+  if (typeof value === 'number') {
+    return value.toLocaleString();
+  }
+  return String(value);
+}
 function TractPropertiesTable(props: Props) {
   const { properties } = props;
 
@@ -48,12 +70,7 @@ function TractPropertiesTable(props: Props) {
   return (
     <StyledTableContainer component={Paper}>
       <Table stickyHeader size="small">
-        <StyledTableHead>
-          <TableRow>
-            <StyledTableCell>Property</StyledTableCell>
-            <StyledTableCell align="right">Value</StyledTableCell>
-          </TableRow>
-        </StyledTableHead>
+
         <TableBody>
           {entries.map(([key, value]) => {
             if (excludedVariables.has(key)) {
@@ -65,7 +82,7 @@ function TractPropertiesTable(props: Props) {
                   {variableLabelMap[key] || key}
                 </StyledTableCell>
                 <StyledTableCell align="right">
-                  {typeof value === 'number' ? value.toLocaleString() : String(value)}
+                  {displayValue(key, value)}
                 </StyledTableCell>
               </StyledTableRow>
             )

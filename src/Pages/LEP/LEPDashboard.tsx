@@ -54,7 +54,7 @@ function LEPDashboard() {
   return (
     <>
       <StyledMainContent>
-        <MapboxMap onTractClick={handleTractClick} selectedLayer={selectedLayer} />
+        <MapboxMap onTractClick={handleTractClick} selectedLayer={selectedLayer} setSelectedProperties={setSelectedProperties} />
         <StyledContentWrapper className="data-content">
           <Content
             selectedProperties={selectedProperties}

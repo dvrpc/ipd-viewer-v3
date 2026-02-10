@@ -76,14 +76,15 @@ export const variableLabelMap = {
   'german_or_other_west_germanic_languages_w': 'German speaking population, speaking English "very well"',
   'german_or_other_west_germanic_languages_lim': 'German speaking LEP population',
   'gelime_5p': 'German LEP threshold',
-  'geography': 'Geography ID',
+  'geography': 'GEOID',
   'tract': 'Census Tract ID',
   'top_lep_la': 'Most common LEP language spoken',
-  'state': 'State code',
+  'state': 'State',
   'speak_only_english': 'Population that speaks only English',
   'tt_pop_lep_e': 'Total LEP population',
   'max_lim': 'Highest LEP language spoken population',
-  'estimatetotal': 'Total population'
+  'estimatetotal': 'Total population',
+  'public_use_microdata_area': 'Public Use Microdata Area (PUMA)',
 }
 
 export const excludedVariables = new Set(['Shape__Area', 'Shape__Length', 'objectid']);

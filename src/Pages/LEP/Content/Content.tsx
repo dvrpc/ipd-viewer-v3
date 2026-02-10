@@ -17,7 +17,21 @@ const StyledToggleButtonGroup = styled(ToggleButtonGroup)(({ theme }) => ({
   gap: theme.spacing(1),
   padding: theme.spacing(2),
   backgroundColor: theme.palette.background.paper,
+  borderBottom: `1px solid ${theme.palette.divider}`,
+  borderRadius: 0,
 }));
+
+// const StyledToggleButton = styled(ToggleButton)(({ theme }) => ({
+//   backgroundColor: theme.palette.secondary.light,
+//   color: 'white',
+//   fontWeight: 700,
+//   '&:hover': {
+//     background: theme.palette.primary.light,
+//     color: 'black',
+//   },
+//   width: '100%',
+//   height: '40px',
+// }));
 
 const StyledToggleButton = styled(ToggleButton)(({ theme }) => ({
   flex: '1 1 calc(50% - 4px)',
@@ -37,6 +51,11 @@ const StyledToggleButton = styled(ToggleButton)(({ theme }) => ({
   '&:hover:not(.Mui-selected)': {
     backgroundColor: theme.palette.primary.main,
     color: 'black',
+  },
+  '&:hover.Mui-selected': {
+    backgroundColor: theme.palette.primary.main,
+    color: 'black',
+    border: `1px solid ${theme.palette.primary.main}`,
   },
   '&.MuiToggleButtonGroup-groupedHorizontal': {
     borderRadius: theme.shape.borderRadius,
