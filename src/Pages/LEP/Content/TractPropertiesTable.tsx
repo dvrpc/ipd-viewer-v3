@@ -1,4 +1,4 @@
-import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, styled } from '@mui/material';
+import { Paper, Table, TableBody, TableCell, TableContainer, TableRow, styled } from '@mui/material';
 import { LepProperties } from '../types';
 import { excludedVariables, variableLabelMap } from '../consts';
 
@@ -6,21 +6,10 @@ interface Props {
   properties: LepProperties;
 }
 
-const StyledTableContainer = styled(TableContainer)(({ theme }) => ({
+const StyledTableContainer = styled(TableContainer)({
   maxHeight: '100%',
   overflow: 'auto',
-
-}));
-
-const StyledTableHead = styled(TableHead)(({ theme }) => ({
-  backgroundColor: theme.palette.primary.main,
-  '& .MuiTableCell-head': {
-    color: theme.palette.common.white,
-    fontWeight: 'bold',
-    padding: '8px',
-    fontSize: '0.875rem',
-  },
-}));
+});
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   padding: '8px',
@@ -37,7 +26,7 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
   },
 }));
 
-function displayValue(key: string, value: any): string {
+function displayValue(key: string, value: string | number): string {
   if (key === 'tract') {
     return 'Census Tract: ' + String(value);
   }
@@ -62,34 +51,30 @@ function displayValue(key: string, value: any): string {
 function TractPropertiesTable(props: Props) {
   const { properties } = props;
 
-  // Filter out null/undefined values and sort keys
-  const entries = Object.entries(properties)
-    .filter(([_, value]) => value !== null && value !== undefined && value !== '')
-    .sort(([keyA], [keyB]) => keyA.localeCompare(keyB));
+  const entries = Object.entries(properties);
 
   return (
-    <StyledTableContainer component={Paper}>
-      <Table stickyHeader size="small">
-
-        <TableBody>
-          {entries.map(([key, value]) => {
-            if (excludedVariables.has(key)) {
-              return <></>;
-            }
-            return (
-              <StyledTableRow key={key}>
-                <StyledTableCell component="th" scope="row">
-                  {variableLabelMap[key] || key}
-                </StyledTableCell>
-                <StyledTableCell align="right">
-                  {displayValue(key, value)}
-                </StyledTableCell>
-              </StyledTableRow>
-            )
-          })}
-        </TableBody>
-      </Table>
-    </StyledTableContainer>
+    <Paper>
+      <StyledTableContainer>
+        <Table stickyHeader size="small">
+          <TableBody>
+            {entries.map(([key, value]) => {
+              if (excludedVariables.has(key)) {
+                return <></>;
+              }
+              return (
+                <StyledTableRow key={key}>
+                  <StyledTableCell component="th" scope="row">
+                    {variableLabelMap[key] || key}
+                  </StyledTableCell>
+                  <StyledTableCell align="right">{displayValue(key, value)}</StyledTableCell>
+                </StyledTableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+      </StyledTableContainer>
+    </Paper>
   );
 }
 

@@ -1,5 +1,4 @@
 import { Box, styled, Typography } from '@mui/material';
-import { useAppSelector } from '../../../redux/hooks';
 import { LepLayerId } from '../types';
 import { ReactNode } from 'react';
 
@@ -22,11 +21,11 @@ interface Props {
 }
 
 const layerIdLegendMap: Record<LepLayerId, ReactNode> = {
-  'lep-population':
-    <Box marginTop={1} display='flex' flexDirection='column' gap={1} paddingLeft={2} paddingBottom={2}>
+  'lep-population': (
+    <Box marginTop={1} display="flex" flexDirection="column" gap={1} paddingLeft={2} paddingBottom={2}>
       <Box display="flex" alignItems="center">
         <svg width={24} height={24}>
-          <circle r={12} cx={12} cy={12} fill='#4B7E98'></circle>
+          <circle r={12} cx={12} cy={12} fill="#4B7E98"></circle>
         </svg>
         <Typography paddingLeft={1} variant="body1">
           {'> 299'}
@@ -34,7 +33,7 @@ const layerIdLegendMap: Record<LepLayerId, ReactNode> = {
       </Box>
       <Box display="flex" alignItems="center">
         <svg width={24} height={24}>
-          <circle r={12} cx={12} cy={12} fill='#82B6BC'></circle>
+          <circle r={12} cx={12} cy={12} fill="#82B6BC"></circle>
         </svg>
         <Typography paddingLeft={1} variant="body1">
           {'100 - 299'}
@@ -42,119 +41,127 @@ const layerIdLegendMap: Record<LepLayerId, ReactNode> = {
       </Box>
       <Box display="flex" alignItems="center">
         <svg width={24} height={24}>
-          <circle r={12} cx={12} cy={12} fill='#CDE0CA'></circle>
+          <circle r={12} cx={12} cy={12} fill="#CDE0CA"></circle>
         </svg>
         <Typography paddingLeft={1} variant="body1">
           {'< 100'}
         </Typography>
       </Box>
-    </Box>,
-  'spanish-threshold':
+    </Box>
+  ),
+  'spanish-threshold': (
     <Box>
       <Box display="flex" alignItems="center" py={2} px={1}>
         <svg width={24} height={24}>
-          <circle r={12} cx={12} cy={12} fill='#4F58E3'></circle>
+          <circle r={12} cx={12} cy={12} fill="#4F58E3"></circle>
         </svg>
         <Typography paddingLeft={1} variant="body1">
           {'> 1,000 or > 5% of population'}
         </Typography>
       </Box>
-    </Box>,
-  'chinese-threshold':
+    </Box>
+  ),
+  'chinese-threshold': (
     <Box>
       <Box display="flex" alignItems="center" py={2} px={1}>
         <svg width={24} height={24}>
-          <circle r={12} cx={12} cy={12} fill='#8400A8'></circle>
+          <circle r={12} cx={12} cy={12} fill="#8400A8"></circle>
         </svg>
         <Typography paddingLeft={1} variant="body1">
           {'> 1,000 or > 5% of population'}
         </Typography>
       </Box>
-    </Box>,
-  'vietnamese-threshold':
+    </Box>
+  ),
+  'vietnamese-threshold': (
     <Box>
       <Box display="flex" alignItems="center" py={2} px={1}>
         <svg width={24} height={24}>
-          <circle r={12} cx={12} cy={12} fill='#38A800'></circle>
+          <circle r={12} cx={12} cy={12} fill="#38A800"></circle>
         </svg>
         <Typography paddingLeft={1} variant="body1">
           {'> 1,000 or > 5% of population'}
         </Typography>
       </Box>
-    </Box>,
-  'russian-threshold':
+    </Box>
+  ),
+  'russian-threshold': (
     <Box>
       <Box display="flex" alignItems="center" py={2} px={1}>
         <svg width={24} height={24}>
-          <circle r={12} cx={12} cy={12} fill='#E60000'></circle>
+          <circle r={12} cx={12} cy={12} fill="#E60000"></circle>
         </svg>
         <Typography paddingLeft={1} variant="body1">
           {'> 1,000 or > 5% of population'}
         </Typography>
       </Box>
-    </Box>,
-  'korean-threshold':
+    </Box>
+  ),
+  'korean-threshold': (
     <Box>
       <Box display="flex" alignItems="center" py={2} px={1}>
         <svg width={24} height={24}>
-          <circle r={12} cx={12} cy={12} fill='#FFAA00'></circle>
+          <circle r={12} cx={12} cy={12} fill="#FFAA00"></circle>
         </svg>
         <Typography paddingLeft={1} variant="body1">
           {'> 1,000 or > 5% of population'}
         </Typography>
       </Box>
-    </Box>,
-  'most-common-language': <Box marginTop={1} display='grid' gridTemplateColumns='1fr 1fr' paddingLeft={2} paddingBottom={2}>
-    <Box display="flex" alignItems="center">
-      <svg width={16} height={16}>
-        <circle r={8} cx={8} cy={8} fill='#4F58E3'></circle>
-      </svg>
-      <Typography paddingLeft={1} variant="body1">
-        Spanish
-      </Typography>
     </Box>
-    <Box display="flex" alignItems="center">
-      <svg width={16} height={16}>
-        <circle r={8} cx={8} cy={8} fill='#8400A8'></circle>
-      </svg>
-      <Typography paddingLeft={1} variant="body1">
-        Chinese
-      </Typography>
+  ),
+  'most-common-language': (
+    <Box marginTop={1} display="grid" gridTemplateColumns="1fr 1fr" paddingLeft={2} paddingBottom={2}>
+      <Box display="flex" alignItems="center">
+        <svg width={16} height={16}>
+          <circle r={8} cx={8} cy={8} fill="#4F58E3"></circle>
+        </svg>
+        <Typography paddingLeft={1} variant="body1">
+          Spanish
+        </Typography>
+      </Box>
+      <Box display="flex" alignItems="center">
+        <svg width={16} height={16}>
+          <circle r={8} cx={8} cy={8} fill="#8400A8"></circle>
+        </svg>
+        <Typography paddingLeft={1} variant="body1">
+          Chinese
+        </Typography>
+      </Box>
+      <Box display="flex" alignItems="center">
+        <svg width={16} height={16}>
+          <circle r={8} cx={8} cy={8} fill="#38A800"></circle>
+        </svg>
+        <Typography paddingLeft={1} variant="body1">
+          Vietnamese
+        </Typography>
+      </Box>
+      <Box display="flex" alignItems="center">
+        <svg width={16} height={16}>
+          <circle r={8} cx={8} cy={8} fill="#E60000"></circle>
+        </svg>
+        <Typography paddingLeft={1} variant="body1">
+          Russian
+        </Typography>
+      </Box>
+      <Box display="flex" alignItems="center">
+        <svg width={16} height={16}>
+          <circle r={8} cx={8} cy={8} fill="#FFAA00"></circle>
+        </svg>
+        <Typography paddingLeft={1} variant="body1">
+          Korean
+        </Typography>
+      </Box>
+      <Box display="flex" alignItems="center">
+        <svg width={16} height={16}>
+          <circle r={8} cx={8} cy={8} fill="#CCCCCC"></circle>
+        </svg>
+        <Typography paddingLeft={1} variant="body1">
+          Other
+        </Typography>
+      </Box>
     </Box>
-    <Box display="flex" alignItems="center">
-      <svg width={16} height={16}>
-        <circle r={8} cx={8} cy={8} fill='#38A800'></circle>
-      </svg>
-      <Typography paddingLeft={1} variant="body1">
-        Vietnamese
-      </Typography>
-    </Box>
-    <Box display="flex" alignItems="center">
-      <svg width={16} height={16}>
-        <circle r={8} cx={8} cy={8} fill='#E60000'></circle>
-      </svg>
-      <Typography paddingLeft={1} variant="body1">
-        Russian
-      </Typography>
-    </Box>
-    <Box display="flex" alignItems="center">
-      <svg width={16} height={16}>
-        <circle r={8} cx={8} cy={8} fill='#FFAA00'></circle>
-      </svg>
-      <Typography paddingLeft={1} variant="body1">
-        Korean
-      </Typography>
-    </Box>
-    <Box display="flex" alignItems="center">
-      <svg width={16} height={16}>
-        <circle r={8} cx={8} cy={8} fill='#CCCCCC'></circle>
-      </svg>
-      <Typography paddingLeft={1} variant="body1">
-        Other
-      </Typography>
-    </Box>
-  </Box>,
-}
+  ),
+};
 
 const legendTitleMap: Record<LepLayerId, string> = {
   'lep-population': 'LEP Population',
@@ -164,7 +171,7 @@ const legendTitleMap: Record<LepLayerId, string> = {
   'russian-threshold': 'Russian LEP Threshold',
   'korean-threshold': 'Korean LEP Threshold',
   'most-common-language': 'Most Common Language',
-}
+};
 
 function Legend(props: Props) {
   const { selectedLayer } = props;
@@ -181,8 +188,8 @@ function Legend(props: Props) {
           <Typography variant="h3">{legendTitleMap[selectedLayer]}</Typography>
         </Box>
         {layerIdLegendMap[selectedLayer]}
-      </StyledLegendWrapper >
-    </Box >
+      </StyledLegendWrapper>
+    </Box>
   );
 }
 
