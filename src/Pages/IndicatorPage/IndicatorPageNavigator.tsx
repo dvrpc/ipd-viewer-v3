@@ -18,7 +18,7 @@ function LandingPageNavigator() {
   return (
     <StyledBlogNavigator>
       <Box display="flex" marginTop={2} flexDirection="column" gap={1.5} paddingX={2}>
-        <Typography variant="h2">IPD Indicators</Typography>
+        <Typography variant="h2">Title VI Compliance Indicators</Typography>
         <Link variant="h3" href="#concentrations">
           Concentrations of Populations Identified for Title VI Compliance Analysis
         </Link>
@@ -54,9 +54,9 @@ function LandingPageNavigator() {
       <Box display="flex" flexDirection="column" gap={2} paddingX={2} paddingTop={2}>
         <LinkButton
           Icon={MapIcon}
-          handleClick={() => handleClick('/ipd')}
-          title="VIEW IPD MAP"
-          description="Explore IPD Scoring and Analysis"
+          handleClick={() => handleClick('/map')}
+          title="VIEW TITLE VI MAP"
+          description="Explore Scoring and Analysis"
         />
         <LinkButton
           Icon={MapIcon}

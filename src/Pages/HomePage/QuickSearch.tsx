@@ -28,7 +28,7 @@ function QuickSearch() {
   const handleSelect = (_event: React.SyntheticEvent, input: { label: string; id: string } | null) => {
     if (!input) return;
     const centroid = municipalityCentroids[input.id];
-    const url = `/ipd?lat=${centroid.coords[1]}&lng=${centroid.coords[0]}&layer=municipality&id=${input.id}`;
+    const url = `/map?lat=${centroid.coords[1]}&lng=${centroid.coords[0]}&layer=municipality&id=${input.id}`;
     navigate(url);
   };
   return (

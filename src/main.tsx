@@ -22,7 +22,7 @@ const router = createBrowserRouter(
           element: <HomePage />,
         },
         {
-          path: '/ipd',
+          path: '/map',
           element: <IPDDashboard />,
         },
         {
@@ -37,7 +37,7 @@ const router = createBrowserRouter(
     },
   ],
   {
-    basename: process.env.NODE_ENV === 'production' ? '/webmaps/ipd/' : '/',
+    basename: process.env.NODE_ENV === 'production' ? '/webmaps/titlevi/' : '/',
   },
 );
 

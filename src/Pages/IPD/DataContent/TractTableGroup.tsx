@@ -48,7 +48,7 @@ const TractTableGroup = memo(function TractTableGroup() {
             )}
           </Box>
           <StyledTextContainer>
-            <Typography variant="body1">{`IPD Score: ${tract.ipd_score}/36`}</Typography>
+            <Typography variant="body1">{`Title VI Compliance Score: ${tract.ipd_score}/36`}</Typography>
             <Typography variant="body1">{`Population: ${tract.tot_pp.toLocaleString()}`}</Typography>
           </StyledTextContainer>
         </Box>

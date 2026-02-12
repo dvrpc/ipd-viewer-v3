@@ -34,18 +34,15 @@ function IndicatorBlog() {
     <StyledBlogContainer>
       <StyledBlogWrapper>
         <BlogPaper id="concentrations">
-          <StyledSectionTitle variant="h3">
-            Concentrations of Populations Identified for Analysis
-          </StyledSectionTitle>
+          <StyledSectionTitle variant="h3">Concentrations of Populations Identified for Analysis</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
-              The IPD analysis identifies populations of interest under Title VI using U.S. Census American
-              Community Survey (ACS) 2019-2023 five-year estimates data and maps these populations in each of the census
-              tracts in the region via GIS. Each population group is an “indicator” in the analysis and information
-              about those “indicators“ can be found below:
+              The Title VI Compliance analysis identifies populations of interest under Title VI using U.S. Census
+              American Community Survey (ACS) 2019-2023 five-year estimates data and maps these populations in each of
+              the census tracts in the region via GIS. Each population group is an “indicator” in the analysis and
+              information about those “indicators“ can be found below:
             </Typography>
           </StyledParagraphWrapper>
-
 
           <Box marginTop={4} paddingX={4}>
             <PopulationGroupRegularatoryGuidanceTable />
@@ -74,9 +71,7 @@ function IndicatorBlog() {
 
         <BlogPaper id="ethnic_minority">
           <StyledSectionTitle variant="h3">Ethnic Minority</StyledSectionTitle>
-          <StyledIconWrapper>
-            {title6Icon}
-          </StyledIconWrapper>
+          <StyledIconWrapper>{title6Icon}</StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Ethnic Minority indicator addresses the populations included in{' '}
@@ -271,7 +266,6 @@ function IndicatorBlog() {
         <BlogPaper id="low_income">
           <StyledSectionTitle variant="h3">Low Income</StyledSectionTitle>
           <StyledParagraphWrapper>
-
             <Typography variant="body1">
               This indicator uses{' '}
               <Link
@@ -329,9 +323,7 @@ function IndicatorBlog() {
 
         <BlogPaper id="poc">
           <StyledSectionTitle variant="h3">People of Color</StyledSectionTitle>
-          <StyledIconWrapper>
-            {title6Icon}
-          </StyledIconWrapper>
+          <StyledIconWrapper>{title6Icon}</StyledIconWrapper>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The People of Color indicator addresses the populations included in{' '}

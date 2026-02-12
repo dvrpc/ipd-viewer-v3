@@ -34,7 +34,7 @@ function CountyButton(props: Props) {
   const navigate = useNavigate();
 
   const handleClick = () => {
-    const url = `/ipd?lat=${coords[1]}&lng=${coords[0]}&layer=county&id=${id}`;
+    const url = `/map?lat=${coords[1]}&lng=${coords[0]}&layer=county&id=${id}`;
     navigate(url);
   };
 

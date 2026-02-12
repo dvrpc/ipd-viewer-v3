@@ -21,13 +21,16 @@ function LandingPageNavigator() {
       <Box display="flex" marginTop={2} flexDirection="column" gap={1.5} paddingX={2} overflow={'auto'}>
         <Typography variant="h2">Home</Typography>
         <Link variant="body2" href="#">
-          Purpose of the Indicators of Potential Disadvantage (IPD)
+          Purpose of Title VI Compliance Tool
         </Link>
         <Link variant="body2" href="#analysis">
           DVRPC Analysis
         </Link>
         <Link variant="body2" href="#methodology">
           Methodology
+        </Link>
+        <Link variant="body2" href="#lep">
+          Limited English Proficiency (LEP) Threshold Map
         </Link>
         <Link variant="body2" href="#disclaimer">
           Data Disclaimer
@@ -39,9 +42,9 @@ function LandingPageNavigator() {
       <Box display="flex" flexDirection="column" gap={2} paddingX={2} paddingTop={2}>
         <LinkButton
           Icon={MapIcon}
-          handleClick={() => handleClick('/ipd')}
-          title="VIEW IPD MAP"
-          description="Explore IPD Scoring and Analysis"
+          handleClick={() => handleClick('/map')}
+          title="VIEW TITLE VI MAP"
+          description="Explore Scoring and Analysis"
         />
         <LinkButton
           Icon={MapIcon}
@@ -52,7 +55,7 @@ function LandingPageNavigator() {
         <LinkButton
           Icon={InfoIcon}
           handleClick={() => handleClick('/indicators')}
-          title="IPD Indicators"
+          title="Title VI Indicators"
           description="Populations Identified for Title VI Compliance Analysis"
         />
         <LinkButton

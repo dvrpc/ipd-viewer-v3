@@ -1,7 +1,7 @@
 import { AnyLayer, MapMouseEvent, MapboxGeoJSONFeature, EventData, AnySourceData } from 'mapbox-gl';
 import { censusVariableMap } from './consts';
 
-export type SidebarOptions = '' | 'Filters' | 'Map Options' | 'Layers';
+export type SidebarOptions = '' | 'Filters' | 'Map Options';
 export type IndicatorLabels =
   | 'All Indicators Combined'
   | 'Youth'

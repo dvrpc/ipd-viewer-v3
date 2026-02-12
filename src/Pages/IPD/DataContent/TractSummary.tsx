@@ -31,7 +31,7 @@ function TractSummary(props: Props) {
       </Typography>
       <Typography variant="body1">{municipalityList.join(', ') + `, ${tractData.co_name} County`}</Typography>
       <Typography variant="body1">{`Population: ${tractData.tot_pp.toLocaleString()}`}</Typography>
-      <Typography variant="body1">{`IPD Score: ${tractData.ipd_score}`}</Typography>
+      <Typography variant="body1">{`Title VI Compliance Score: ${tractData.ipd_score}`}</Typography>
     </TitleWrapper>
   );
 }

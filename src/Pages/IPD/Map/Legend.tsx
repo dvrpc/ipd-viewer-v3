@@ -45,7 +45,7 @@ function Legend() {
         </Box>
 
         {isIpd ? (
-          <img src={ipdScoreLegendUrl} width={185} height={122} alt="ipd score legend" />
+          <img src={ipdScoreLegendUrl} width={185} height={122} alt="title vi score legend" />
         ) : (
           <Box marginTop={1}>
             {Object.entries(classificationColorMap).map(([classification, color]) => {

@@ -21,13 +21,10 @@ export const StyledLookupContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
   gap: theme.spacing(2),
   alignItems: 'center',
-  marginBottom: theme.spacing(2)
+  marginBottom: theme.spacing(2),
 }));
 
-
-
 function HomePageBlog() {
-
   return (
     <StyledBlogContainer>
       <StyledBlogWrapper>
@@ -57,9 +54,7 @@ function HomePageBlog() {
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="purpose">
-          <StyledSectionTitle variant="h3">
-            Purpose of the Indicators of Potential Disadvantage (IPD)
-          </StyledSectionTitle>
+          <StyledSectionTitle variant="h3">Purpose of the Title VI Compliance Tool</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               This web map is intended to be a resource for DVRPC staff, partner agencies, and residents of the
@@ -77,9 +72,9 @@ function HomePageBlog() {
               <Link href="https://www.justice.gov/crt/fcs/TitleVI-Overview" target="_blank" rel="noreferrer">
                 Title VI of the Civil Rights Act
               </Link>
-              , Metropolitan Planning Organizations (MPOs) are directed to create a method for ensuring that Title VI compliance
-              issues are investigated and evaluated in transportation decision-making. There is additional guidance from
-              the{' '}
+              , Metropolitan Planning Organizations (MPOs) are directed to create a method for ensuring that Title VI
+              Compliance issues are investigated and evaluated in transportation decision-making. There is additional
+              guidance from the{' '}
               <Link href="https://www.fhwa.dot.gov/civilrights/programs/tvi.cfm" target="_blank" rel="noreferrer">
                 FHWA’s Title VI and Additional Nondiscrimination requirements (2017)
               </Link>
@@ -91,8 +86,8 @@ function HomePageBlog() {
               >
                 FTA’s Title VI requirements and guidelines (2012)
               </Link>
-              . The Indicators of Potential Disadvantage (IPD) analysis is used throughout DVRPC to demonstrate
-              compliance with Title VI of the Civil Rights Act.
+              . Title VI Compliance analysis is used throughout DVRPC to demonstrate compliance with Title VI of the
+              Civil Rights Act.
             </Typography>
           </StyledParagraphWrapper>
         </BlogPaper>
@@ -100,7 +95,7 @@ function HomePageBlog() {
           <StyledSectionTitle variant="h3">DVRPC Analysis</StyledSectionTitle>
           <StyledParagraphWrapper sx={{ paddingBottom: 1 }}>
             <Typography variant="body1">
-              The IPD analysis identifies populations covered under Title VI using U.S. Census American
+              The Title VI Compliance analysis identifies populations covered under Title VI using U.S. Census American
               Community Survey (ACS) 2019-2023 five-year estimates data and maps these populations in each of the census
               tracts in the region via GIS. Each population group is an “indicator” in the analysis and includes the
               following:{' '}
@@ -170,23 +165,23 @@ function HomePageBlog() {
           <StyledSectionTitle variant="h3">Methodology</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
-              The IPD analysis methodology generates an “IPD score,” which is used to meet the nondiscrimination
-              requirements of Title VI for DVRPC’s plans, programs, and decision-making
-              processes.
+              The Title VI Compliance analysis methodology generates a “quantitative score,” which is used to meet the
+              nondiscrimination requirements of Title VI for DVRPC’s plans, programs, and decision-making processes.
             </Typography>
             <br />
             <Typography variant="body1">
               The score calculation is determined by standard deviations relative to an indicator’s regional average.
-              This score classifies the concentration of the populations covered under Title VI and are present in
-              every census tract in the region. These population groups are represented in the nine indicators in the
-              IPD analysis.
+              This score classifies the concentration of the populations covered under Title VI and are present in every
+              census tract in the region. These population groups are represented in the nine indicators in the Tile VI
+              Compliance analysis.
             </Typography>
             <br />
             <Typography variant="body1">
-              The data for each of the indicators in the IPD analysis are split into five bins: well below average (score of
-              0); below average (score of 1); average (score of 2); above average (score of 3); and well above average
-              (score of 4). See Figure 1 below. A summary score of all nine indicators for each census tract (ranging
-              from 0-36) is used to show regional concentrations of populations of interest under Title VI.
+              The data for each of the indicators in the Title VI Compliance analysis are split into five bins: well
+              below average (score of 0); below average (score of 1); average (score of 2); above average (score of 3);
+              and well above average (score of 4). See Figure 1 below. A summary score of all nine indicators for each
+              census tract (ranging from 0-36) is used to show regional concentrations of populations of interest under
+              Title VI.
             </Typography>
             <br />
             <Typography variant="body1">
@@ -199,6 +194,35 @@ function HomePageBlog() {
             </Typography>
           </StyledParagraphWrapper>
           <img src={histogramMethodUrl} width={400} height={300} alt="Standard Deviations and Corresponding Scores" />
+        </BlogPaper>
+        <BlogPaper id="lep">
+          <StyledSectionTitle variant="h3">Limitd English Proficiency (LEP) Threshold Map</StyledSectionTitle>
+          <StyledParagraphWrapper>
+            <Typography variant="body1">
+              Language barriers may prohibit people who are Limited in English Proficiency (also known as LEP persons)
+              from obtaining services, information or participating in public planning processes.
+            </Typography>
+            <br />
+            <Typography variant="body1">
+              In December 2005, USDOT issued a notice of guidance to recipients of federal financial assistance,
+              including Metropolitan Planning Organizations (MPOs), detailing extensively how best to implement
+              Executive Order 13166.5. As part of this guidance, the U.S. DOT guidance established a clear, universal
+              threshold of 1,000 LEP speakers or 5% of the population.
+            </Typography>
+            <br />
+            <Typography variant="body1">
+              To better identify LEP populations and evaluate the DVRPC’s effort to provide meaningful access to
+              publications, products, communications, public input, and decision-making processes, the{' '}
+              <Link href="https://www.dvrpc.org/Reports/TR19014.pdf" target="_blank" rel="noreferrer">
+                Limited English Proficiency Plan
+              </Link>{' '}
+              was created.
+            </Typography>
+            <br />
+            <Link href="/lep" variant="body1">
+              View this map
+            </Link>
+          </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="disclaimer">
           <StyledSectionTitle variant="h3">Data Disclaimer</StyledSectionTitle>
@@ -214,11 +238,11 @@ function HomePageBlog() {
             <br />
             <Typography variant="body1">
               DVRPC fully complies with Title VI of the Civil Rights Act of 1964, the Civil Rights Restoration Act of
-              1987, and related nondiscrimination mandates in all
-              programs and activities. DVRPC is committed to ensuring that no person is excluded from participation in,
-              or denied the benefits of, all programs and activities on the basis of race, creed color, national origin,
-              age, gender, disability, sexual orientation, or income level, as protected by Title VI of the Civil Rights
-              Act of 1964 and other related nondiscrimination mandates.
+              1987, and related nondiscrimination mandates in all programs and activities. DVRPC is committed to
+              ensuring that no person is excluded from participation in, or denied the benefits of, all programs and
+              activities on the basis of race, creed color, national origin, age, gender, disability, sexual
+              orientation, or income level, as protected by Title VI of the Civil Rights Act of 1964 and other related
+              nondiscrimination mandates.
             </Typography>
             <br />
             <Typography variant="body1">
