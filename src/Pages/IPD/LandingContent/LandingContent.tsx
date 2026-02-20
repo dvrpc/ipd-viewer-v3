@@ -51,11 +51,11 @@ function LandingContent() {
           <Typography variant="h2">Methodology</Typography>
           <br />
           <Typography variant="body1">
-            The first step in conducting a Title VI compliance analysis is identifying the protected classes and population groups
-            of interest using demographic data from the US Census Bureau. These population groups are represented by the
-            nine indicators in the IPD analysis: Youth, Older Adults, Female, People of Color, Ethnic Minority,
-            Foreign-Born, Limited English Proficiency, People with Disabilities, and Low-Income. The concentrations of these populations
-            are mapped for each census tract in the region.
+            The first step in conducting a Title VI compliance analysis is identifying the protected classes and
+            population groups of interest using demographic data from the US Census Bureau. These population groups are
+            represented by the nine indicators in the Title VI Compliance analysis: Youth, Older Adults, Female, People
+            of Color, Ethnic Minority, Foreign-Born, Limited English Proficiency, People with Disabilities, and
+            Low-Income. The concentrations of these populations are mapped for each census tract in the region.
           </Typography>
           <br />
           <Typography variant="body1">
@@ -67,10 +67,10 @@ function LandingContent() {
           </Typography>
           <br />
           <Typography variant="body1">
-            Next, the IPD score for each tract is calculated for use in DVRPC’s policies, programs, and processes. The
-            IPD score calculation is determined by standard deviations relative to an indicator’s regional average. This
-            score classifies the concentration of the population groups of interest on a scale from “well below average”
-            to “well above average” in every census tract in the region.
+            Next, the Title VI Compliance score for each tract is calculated for use in DVRPC’s policies, programs, and
+            processes. The Title VI Compliance score calculation is determined by standard deviations relative to an
+            indicator’s regional average. This score classifies the concentration of the population groups of interest
+            on a scale from “well below average” to “well above average” in every census tract in the region.
           </Typography>
           <br />
           <Typography variant="body1">

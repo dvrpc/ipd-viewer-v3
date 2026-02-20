@@ -1,15 +1,15 @@
 import { forwardRef, Fragment } from 'react';
 import { useAppSelector } from '../../../redux/hooks';
 import { Box, Grid, Typography } from '@mui/material';
-import TractSummary from '../../../Pages/Dashboard/DataContent/TractSummary';
-import IndicatorChartGrid from '../../../Pages/Dashboard/DataContent/IndicatorChartGrid';
+import TractSummary from '../../../Pages/IPD/DataContent/TractSummary';
+import IndicatorChartGrid from '../../../Pages/IPD/DataContent/IndicatorChartGrid';
 import '../../../index.css';
-import TractIndicatorTable from '../../../Pages/Dashboard/DataContent/TractIndicatorTable';
+import TractIndicatorTable from '../../../Pages/IPD/DataContent/TractIndicatorTable';
 import { indicatorAbbreviationsMap } from '../../../consts';
 import { Entries } from '../../../types';
 import printoutMapUrl from '../../../assets/images/printout_map.png';
-import MunicipalitySummary from '../../../Pages/Dashboard/DataContent/MunicipalitySummary';
-import CountySummary from '../../../Pages/Dashboard/DataContent/CountySummary';
+import MunicipalitySummary from '../../../Pages/IPD/DataContent/MunicipalitySummary';
+import CountySummary from '../../../Pages/IPD/DataContent/CountySummary';
 import { useGetBoundaryTractDataQuery } from '../../../redux/services/ipd';
 
 export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref) {
@@ -32,14 +32,14 @@ export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref
 
   return (
     <Box ref={ref} className="print-container" margin={0} padding={0}>
-      <img src={printoutMapUrl} alt="ipd map" width="100%" height={450} />
+      <img src={printoutMapUrl} alt="title vi map" width="100%" height={450} />
       <Box textAlign="center" margin={2}>
         <Box textAlign="left" margin={2}>
           <Typography variant="body1">
-            The IPD analysis identifies populations of interest under Title VI using U.S. Census American
-            Community Survey (ACS) 2019-2023 five-year estimates data and maps these populations in each of the census
-            tracts in the region via GIS. Each population group is an “indicator” in the analysis and includes the
-            following:{' '}
+            The Title VI Compliance analysis identifies populations of interest under Title VI using U.S. Census
+            American Community Survey (ACS) 2019-2023 five-year estimates data and maps these populations in each of the
+            census tracts in the region via GIS. Each population group is an “indicator” in the analysis and includes
+            the following:{' '}
           </Typography>
         </Box>
         <Grid container spacing={2}>
@@ -82,7 +82,10 @@ export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref
           <div className="page-break" />
         </Fragment>
       ))}
-      <Typography paddingTop={1} paddingX={4} variant='body1' fontStyle='italic'>Data Source: U.S. Census, ACS 2019-2023 5-Year Estimates. ACS data are derived from a survey and are subject to sampling variability. </Typography>
+      <Typography paddingTop={1} paddingX={4} variant="body1" fontStyle="italic">
+        Data Source: U.S. Census, ACS 2019-2023 5-Year Estimates. ACS data are derived from a survey and are subject to
+        sampling variability.{' '}
+      </Typography>
     </Box>
   );
 });

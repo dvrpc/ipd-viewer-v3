@@ -44,7 +44,7 @@ export const StyledContentWrapper = styled(Box)(({ theme }) => ({
 
 
 
-function Dashboard() {
+function IPDDashboard() {
   const selectedId = useAppSelector((state) => state.data.selectedId);
 
   return (
@@ -61,4 +61,4 @@ function Dashboard() {
   );
 }
 
-export default Dashboard;
+export default IPDDashboard;

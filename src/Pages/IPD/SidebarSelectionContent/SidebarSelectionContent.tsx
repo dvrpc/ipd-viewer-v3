@@ -103,7 +103,9 @@ function SidebarSelectionContent() {
       }}
     >
       <SidebarSelectionHeader>
-        <Typography fontSize='22px' fontWeight={700}>{selectionContentTitleMap[sidebarSelection]}</Typography>
+        <Typography fontSize="22px" fontWeight={700}>
+          {selectionContentTitleMap[sidebarSelection]}
+        </Typography>
         <IconButton onClick={handleClose} aria-label="close">
           <CloseIcon />
         </IconButton>

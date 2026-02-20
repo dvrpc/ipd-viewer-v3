@@ -1,6 +1,6 @@
-# IPD Viewer v3.0
+# Title VI Compliance Tool v3.0
 
-The Indicators of Potential Disadvantage (IPD) analysis identifies populations of interest under Title VI using U.S. Census American Community Survey (ACS) five-year estimates data and maps these populations in each of the census tracts in the region. Each population group is an “indicator” in the analysis and includes the following:
+The Title VI Compliance analysis identifies populations of interest under Title VI using U.S. Census American Community Survey (ACS) five-year estimates data and maps these populations in each of the census tracts in the region. Each population group is an “indicator” in the analysis and includes the following:
 
 <ul>
   <li>Youth</li>
@@ -46,7 +46,7 @@ To preview the build, use
 
 ## JS Dependencies
 
-IPD is primarily created using React, Redux, Vite, Typescript, and Mapbox
+Title VI Compliance is primarily created using React, Redux, Vite, Typescript, and Mapbox
 
 - [react (v18.2.0)](https://react.dev/reference/react)
 - [@reduxjs/toolkit (v2.2.4)](https://redux-toolkit.js.org/tutorials/quick-start)
@@ -56,4 +56,4 @@ IPD is primarily created using React, Redux, Vite, Typescript, and Mapbox
 
 ## Geospatial Data Dependencies
 
-IPD datasets are utilizing hosted feature services on DVRPC AGOL, DVRPC Open Data Portal as well as Vector Tiles from DVRPCs TileServer GL
+itle VI Compliance datasets are utilizing hosted feature services on DVRPC AGOL, DVRPC Open Data Portal as well as Vector Tiles from DVRPCs TileServer GL

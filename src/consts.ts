@@ -13,7 +13,7 @@ export const SIDEBAR_WIDTH = 66;
 export const DRAWER_WIDTH = 360;
 export const NAVIGATOR_WIDTH = 400;
 
-export const BASE_URL = process.env.NODE_ENV === 'production' ? '/webmaps/ipd/' : '/';
+export const BASE_URL = process.env.NODE_ENV === 'production' ? '/webmaps/titlevi/' : '/';
 
 export const indicatorOptionMap = {
   ipd_default: {

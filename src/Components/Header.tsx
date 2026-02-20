@@ -82,7 +82,7 @@ function Header() {
             <LocationOnIcon />
             {!reduceSize && (
               <Typography marginLeft={1} variant="body1">
-                View Map
+                View Title VI Compliance Map
               </Typography>
             )}
           </StyledButton>

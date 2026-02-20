@@ -220,7 +220,6 @@ function MapboxMap() {
       setHoverId(foundHoverId);
       setHover(true, layer, foundHoverId);
 
-
       const ipdData = e.features[0].properties;
       if (!ipdData) return;
 

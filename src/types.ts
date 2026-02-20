@@ -198,3 +198,8 @@ export type CensusTranslatedVariables = (typeof censusVariableMap)[CensusVariabl
 export type Entries<T> = {
   [K in keyof T]: [key: K, value: T[K]];
 }[keyof T][];
+
+export interface RadioOption {
+  value: string;
+  label: string;
+}
