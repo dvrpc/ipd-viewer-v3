@@ -196,7 +196,7 @@ function HomePageBlog() {
           <img src={histogramMethodUrl} width={400} height={300} alt="Standard Deviations and Corresponding Scores" />
         </BlogPaper>
         <BlogPaper id="lep">
-          <StyledSectionTitle variant="h3">Limitd English Proficiency (LEP) Threshold Map</StyledSectionTitle>
+          <StyledSectionTitle variant="h3">Limited English Proficiency (LEP) Threshold Map</StyledSectionTitle>
           <StyledParagraphWrapper>
             <Typography variant="body1">
               Language barriers may prohibit people who are Limited in English Proficiency (also known as LEP persons)
@@ -219,9 +219,16 @@ function HomePageBlog() {
               was created.
             </Typography>
             <br />
-            <Link href="/lep" variant="body1">
+            <Link href="/titlevi/lep" variant="body1">
               View this map
             </Link>
+            <br />
+            <br />
+            <Typography variant="body1">
+              <b>For more information on LEP, contact:</b>
+              <br /> Alison Hastings PP, AICP Director, Operations, Communications, and Engagement <br />
+              ahastings@dvrpc.org
+            </Typography>
           </StyledParagraphWrapper>
         </BlogPaper>
         <BlogPaper id="disclaimer">

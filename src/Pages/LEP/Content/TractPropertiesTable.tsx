@@ -1,6 +1,6 @@
 import { Paper, Table, TableBody, TableCell, TableContainer, TableRow, styled } from '@mui/material';
 import { LepProperties } from '../types';
-import { excludedVariables, variableLabelMap } from '../consts';
+import { excludedVariables, lim_5p_map, variableLabelMap } from '../consts';
 
 interface Props {
   properties: LepProperties;
@@ -26,7 +26,7 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
   },
 }));
 
-function displayValue(key: string, value: string | number): string {
+function displayValue(key: string, value: string | number, properties: LepProperties): string {
   if (key === 'tract') {
     return 'Census Tract: ' + String(value);
   }
@@ -39,6 +39,10 @@ function displayValue(key: string, value: string | number): string {
   }
   if (key === 'public_use_microdata_area') {
     return 'PUMA: ' + String(value);
+  }
+  if (key.endsWith('_lim')) {
+    const mappedKey = lim_5p_map[key as keyof typeof lim_5p_map] as keyof LepProperties;
+    return `${value} (${properties[mappedKey] === 1 || (typeof value === 'number' && value > 1000) ? 'Yes' : 'No'})`;
   }
   if (key.endsWith('_5p')) {
     return value === 1 ? 'Yes' : 'No';
@@ -59,7 +63,7 @@ function TractPropertiesTable(props: Props) {
         <Table stickyHeader size="small">
           <TableBody>
             {entries.map(([key, value]) => {
-              if (excludedVariables.has(key)) {
+              if (excludedVariables.has(key) || key.endsWith('_5p')) {
                 return <></>;
               }
               return (
@@ -67,7 +71,7 @@ function TractPropertiesTable(props: Props) {
                   <StyledTableCell component="th" scope="row">
                     {variableLabelMap[key] || key}
                   </StyledTableCell>
-                  <StyledTableCell align="right">{displayValue(key, value)}</StyledTableCell>
+                  <StyledTableCell align="right">{displayValue(key, value, properties)}</StyledTableCell>
                 </StyledTableRow>
               );
             })}
