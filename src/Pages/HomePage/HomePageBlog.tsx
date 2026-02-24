@@ -219,7 +219,7 @@ function HomePageBlog() {
               was created.
             </Typography>
             <br />
-            <Link href="/titlevi/lep" variant="body1">
+            <Link href="/webmaps/titlevi/lep" variant="body1">
               View this map
             </Link>
             <br />
