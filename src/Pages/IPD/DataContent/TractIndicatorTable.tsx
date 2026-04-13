@@ -61,7 +61,7 @@ function TractIndicatorTable(props: Props) {
     const tractScoreField = `${prefix}_score` as keyof IpdTractData;
 
     return {
-      geoid: tractData.geoid20,
+      geoid: tractData.geoid,
       indicator: label,
       tractValue: tractValue.toFixed(1),
       regionalAverage: regionalAverage.toFixed(1),

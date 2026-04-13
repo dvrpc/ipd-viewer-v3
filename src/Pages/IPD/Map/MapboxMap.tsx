@@ -68,8 +68,8 @@ function MapboxMap() {
     const map = mapRef.current;
     if (!map) return;
     map.removeFeatureState({
-      source: 'ipd',
-      sourceLayer: 'ipd',
+      source: 'title_vi_indicators_latest',
+      sourceLayer: 'title_vi_indicators_latest',
     });
     map.removeFeatureState({
       source: 'boundaries',
@@ -109,8 +109,8 @@ function MapboxMap() {
 
     map.setFeatureState(
       {
-        source: isDefaultLayer ? 'ipd' : 'boundaries',
-        sourceLayer: isDefaultLayer ? 'ipd' : boundaryTypeSourceLayerLookup[layer],
+        source: isDefaultLayer ? 'title_vi_indicators_latest' : 'boundaries',
+        sourceLayer: isDefaultLayer ? 'title_vi_indicators_latest' : boundaryTypeSourceLayerLookup[layer],
         id: id,
       },
       { hover: hover },
@@ -149,15 +149,15 @@ function MapboxMap() {
 
     map.setFeatureState(
       {
-        source: 'ipd',
-        sourceLayer: 'ipd',
+        source: 'title_vi_indicators_latest',
+        sourceLayer: 'title_vi_indicators_latest',
         id: id,
       },
       { selected: selected },
     );
 
     dispatch(setSelectedTractData(properties));
-    dispatch(setSelectedId(properties.geoid20));
+    dispatch(setSelectedId(properties.geoid));
   };
 
   const centerMap = (coordinates: LngLat[]) => {
@@ -205,6 +205,7 @@ function MapboxMap() {
     const map = mapRef.current;
     if (!map) return;
 
+    console.log(e)
     const hoverId = hoverIdRef.current;
     const layer = selectedBoundaryType;
 
@@ -419,8 +420,8 @@ function MapboxMap() {
     const previousDefaultLayer = previousBoundaryType === 'tract';
 
     map.removeFeatureState({
-      source: previousDefaultLayer ? 'ipd' : 'boundaries',
-      sourceLayer: previousDefaultLayer ? 'ipd' : boundaryTypeSourceLayerLookup[previousBoundaryType],
+      source: previousDefaultLayer ? 'title_vi_indicators_latest' : 'boundaries',
+      sourceLayer: previousDefaultLayer ? 'title_vi_indicators_latest' : boundaryTypeSourceLayerLookup[previousBoundaryType],
     });
   }, [mapRef, sidebarFilters.selectedBoundaryType, sidebarFilters.selectedBoundaryTypePrevious]);
 

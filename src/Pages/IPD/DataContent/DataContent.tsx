@@ -68,7 +68,7 @@ export function DataContent() {
         {isChart && <IndicatorChartKey />}
         <ScrollableDataContent>
           {getContentToDisplay()}
-          <Typography paddingTop={2} paddingX={4} variant='body1' fontStyle='italic'>Data Source: U.S. Census, ACS 2019-2023 5-Year Estimates. ACS data are derived from a survey and are subject to sampling variability. </Typography>
+          <Typography paddingTop={2} paddingX={4} variant='body1' fontStyle='italic'>Data Source: U.S. Census, ACS 2020-2024 5-Year Estimates. ACS data are derived from a survey and are subject to sampling variability. </Typography>
 
         </ScrollableDataContent>
       </Box>

@@ -27,19 +27,21 @@ const TractTableGroup = memo(function TractTableGroup() {
 
   if (!data) return <></>;
 
+  console.log(data)
+
   const tableGroup = data.map((tract, index) => {
-    const centroid = tractList[tract.geoid20];
-    const url = BASE_URL + `map?lat=${centroid.coords[1]}&lng=${centroid.coords[0]}&layer=tract&id=${tract.geoid20}`;
+    const centroid = tractList[tract.geoid];
+    const url = BASE_URL + `map?lat=${centroid.coords[1]}&lng=${centroid.coords[0]}&layer=tract&id=${tract.geoid}`;
     const tractText = `Census Tract: ${tract.name}`;
     return (
-      <Box key={index + '_' + tract.geoid20} paddingBottom={1}>
+      <Box key={index + '_' + tract.geoid} paddingBottom={1}>
         <Box paddingX={1} display="flex" justifyContent="space-between">
           <Box display="flex" marginTop="auto">
             <Typography variant="h3" fontWeight={700}>
               {`${index + 1}/${data.length}`}&nbsp;
             </Typography>
             <Typography variant="h3">|&nbsp;</Typography>
-            {parseInt(tract.tot_pp) > 0 ? (
+            {parseInt(tract.tot_pop) > 0 ? (
               <Link variant="h3" href={url}>
                 {tractText}
               </Link>
@@ -48,8 +50,8 @@ const TractTableGroup = memo(function TractTableGroup() {
             )}
           </Box>
           <StyledTextContainer>
-            <Typography variant="body1">{`Title VI Compliance Score: ${tract.ipd_score}/36`}</Typography>
-            <Typography variant="body1">{`Population: ${tract.tot_pp.toLocaleString()}`}</Typography>
+            <Typography variant="body1">{`Title VI Compliance Score: ${tract.comp_score}/36`}</Typography>
+            <Typography variant="body1">{`Population: ${tract.tot_pop.toLocaleString()}`}</Typography>
           </StyledTextContainer>
         </Box>
         <TractIndicatorTable tractData={tract} />

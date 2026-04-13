@@ -19,7 +19,7 @@ function TractSummary(props: Props) {
       <Typography variant="h2">
         {'Census Tract: '}
         <a
-          href={`https://data.census.gov/cedsci/table?g=1400000US${tractData.geoid20}&hidePreview=true&tid=ACSDP5Y2023.DP05&table=DP05`}
+          href={`https://data.census.gov/cedsci/table?g=1400000US${tractData.geoid}&hidePreview=true&tid=ACSDP5Y2024.DP05&table=DP05`}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -30,8 +30,8 @@ function TractSummary(props: Props) {
         {`${municipalityList.length > 1 ? 'Municipalities' : 'Municipality'} Containing This Tract`}
       </Typography>
       <Typography variant="body1">{municipalityList.join(', ') + `, ${tractData.co_name} County`}</Typography>
-      <Typography variant="body1">{`Population: ${tractData.tot_pp.toLocaleString()}`}</Typography>
-      <Typography variant="body1">{`Title VI Compliance Score: ${tractData.ipd_score}`}</Typography>
+      <Typography variant="body1">{`Population: ${tractData.tot_pop.toLocaleString()}`}</Typography>
+      <Typography variant="body1">{`Title VI Compliance Score: ${tractData.comp_score}`}</Typography>
     </TitleWrapper>
   );
 }

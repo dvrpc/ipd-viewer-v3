@@ -78,7 +78,12 @@ function getLayers(): LayerMap {
     'source-layer': 'limitedenglishproficiencypuma',
     paint: {
       'fill-color': '#4F58E3',
-      'fill-opacity': ['case', ['>=', ['get', 'spanish_lim'], 1000], 0.6, 0.0],
+      'fill-opacity': [
+        'case',
+        ['==', ['get', 'splime_5p'], 1],
+        0.6,
+        ['case', ['>=', ['get', 'spanish_lim'], 1000], 0.6, 0.0],
+      ],
     },
     layout: {
       visibility: 'none',
@@ -92,7 +97,12 @@ function getLayers(): LayerMap {
     'source-layer': 'limitedenglishproficiencypuma',
     paint: {
       'fill-color': '#8400A8',
-      'fill-opacity': ['case', ['>=', ['get', 'chinese_mandarin_cantonese_lim'], 1000], 0.6, 0.0],
+      'fill-opacity': [
+        'case',
+        ['==', ['get', 'chlime_5p'], 1],
+        0.6,
+        ['case', ['>=', ['get', 'chinese_mandarin_cantonese_lim'], 1000], 0.6, 0.0],
+      ],
     },
     layout: {
       visibility: 'none',
@@ -105,7 +115,12 @@ function getLayers(): LayerMap {
     'source-layer': 'limitedenglishproficiencypuma',
     paint: {
       'fill-color': '#38A800',
-      'fill-opacity': ['case', ['>=', ['get', 'vietnamese_lim'], 1000], 1, 0.0],
+      'fill-opacity': [
+        'case',
+        ['==', ['get', 'vilime_5p'], 1],
+        0.6,
+        ['case', ['>=', ['get', 'vietnamese_lim'], 1000], 0.6, 0.0],
+      ],
     },
     layout: {
       visibility: 'none',
@@ -118,7 +133,12 @@ function getLayers(): LayerMap {
     'source-layer': 'limitedenglishproficiencypuma',
     paint: {
       'fill-color': '#E60000',
-      'fill-opacity': ['case', ['>=', ['get', 'russian_polish_or_other_slavic_languages_lim'], 1000], 0.6, 0.0],
+      'fill-opacity': [
+        'case',
+        ['==', ['get', 'rulime_5p'], 1],
+        0.6,
+        ['case', ['>=', ['get', 'russian_polish_or_other_slavic_languages_lim'], 1000], 0.6, 0.0],
+      ],
     },
     layout: {
       visibility: 'none',
@@ -131,7 +151,12 @@ function getLayers(): LayerMap {
     'source-layer': 'limitedenglishproficiencypuma',
     paint: {
       'fill-color': '#FFAA00',
-      'fill-opacity': ['case', ['>=', ['get', 'korean_lim'], 1000], 0.6, 0.0],
+      'fill-opacity': [
+        'case',
+        ['==', ['get', 'kolime_5p'], 1],
+        0.6,
+        ['case', ['>=', ['get', 'korean_lim'], 1000], 0.6, 0.0],
+      ],
     },
     layout: {
       visibility: 'none',

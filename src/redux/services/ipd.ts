@@ -16,7 +16,7 @@ function extractFeatureAttributes(data: any) {
 export const ipdApi = createApi({
   reducerPath: 'ipd',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://arcgis.dvrpc.org/portal/rest/services/Demographics/ipd_2023/FeatureServer/0/',
+    baseUrl: 'https://arcgis.dvrpc.org/portal/rest/services/Demographics/title_vi_indicators_latest/FeatureServer/0/',
   }),
   endpoints: (builder) => ({
     getBoundaryTractData: builder.query<IpdTractData[], string>({

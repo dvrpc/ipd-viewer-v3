@@ -18,12 +18,12 @@ function getIpdClassLayer(id: string, field: string, visible: boolean): AnyLayer
   return {
     id: id,
     type: 'fill',
-    source: 'ipd',
-    'source-layer': 'ipd',
+    source: 'title_vi_indicators_latest',
+    'source-layer': 'title_vi_indicators_latest',
     paint: {
       'fill-color': [
         'case',
-        ['==', ['get', 'ipd_score'], 0],
+        ['==', ['get', 'comp_score'], 0],
         '#E0E0E0',
         ['step', ['get', field], '#ffffff', 0, '#ffffcc', 1, '#a1dab4', 2, '#41b6c4', 3, '#2c7fb8', 4, '#253494'],
       ],
@@ -40,12 +40,12 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     ipd_score: {
       id: 'ipd_default',
       type: 'fill',
-      source: 'ipd',
-      'source-layer': 'ipd',
+      source: 'title_vi_indicators_latest',
+      'source-layer': 'title_vi_indicators_latest',
       paint: {
         'fill-color': [
           'step',
-          ['get', 'ipd_score'],
+          ['get', 'comp_score'],
           '#E0E0E0',
           1,
           '#ffffcc',
@@ -115,8 +115,8 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
   layers['tract-fill'] = {
     id: 'tract-fill',
     type: 'fill',
-    source: 'ipd',
-    'source-layer': 'ipd',
+    source: 'title_vi_indicators_latest',
+    'source-layer': 'title_vi_indicators_latest',
     paint: {
       'fill-color': '#FFFFFF',
       'fill-opacity': 0.0,
@@ -124,13 +124,13 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     layout: {
       visibility: initialLayer === 'tract' ? 'visible' : 'none',
     },
-    filter: ['>', 'tot_pp', 0],
+    filter: ['>', 'tot_pop', 0],
   };
   layers['tract-outline'] = {
     id: 'tract-outline',
     type: 'line',
-    source: 'ipd',
-    'source-layer': 'ipd',
+    source: 'title_vi_indicators_latest',
+    'source-layer': 'title_vi_indicators_latest',
     paint: {
       'line-color': '#ff0000',
       'line-width': [
@@ -142,13 +142,13 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
         0, //else
       ],
     },
-    filter: ['>', 'tot_pp', 0],
+    filter: ['>', 'tot_pop', 0],
   };
   layers['tract-click'] = {
     id: 'tract-click',
     type: 'fill',
-    source: 'ipd',
-    'source-layer': 'ipd',
+    source: 'title_vi_indicators_latest',
+    'source-layer': 'title_vi_indicators_latest',
     paint: {
       'fill-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#FFFFFF', '#222222'],
       'fill-opacity': ['case', ['boolean', ['feature-state', 'selected'], false], 0.0, 0.4],
@@ -156,7 +156,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
     layout: {
       visibility: 'none',
     },
-    filter: ['>', 'tot_pp', 0],
+    filter: ['>', 'tot_pop', 0],
   };
   layers['municipality-fill'] = {
     id: 'municipality-fill',
