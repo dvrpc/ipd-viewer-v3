@@ -37,7 +37,7 @@ const router = createBrowserRouter(
     },
   ],
   {
-    basename: process.env.NODE_ENV === 'production' ? '/webmaps/titlevi/' : '/',
+    basename: process.env.NODE_ENV === 'production' ? '/webmaps/titlevi/' : '/titlevi/',
   },
 );
 

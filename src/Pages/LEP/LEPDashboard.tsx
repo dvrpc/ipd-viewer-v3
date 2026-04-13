@@ -43,7 +43,8 @@ function LEPDashboard() {
   const [selectedLayer, setSelectedLayer] = useState<LepLayerId>('lep-population');
 
   function handleTractClick(properties: LepProperties) {
-    setSelectedProperties(properties);
+    const { geography, ...rest } = properties;
+    setSelectedProperties({ geography, ...rest });
   }
 
   function handleLayerChange(layer: LepLayerId) {
@@ -54,7 +55,11 @@ function LEPDashboard() {
   return (
     <>
       <StyledMainContent>
-        <MapboxMap onTractClick={handleTractClick} selectedLayer={selectedLayer} setSelectedProperties={setSelectedProperties} />
+        <MapboxMap
+          onTractClick={handleTractClick}
+          selectedLayer={selectedLayer}
+          setSelectedProperties={setSelectedProperties}
+        />
         <StyledContentWrapper className="data-content">
           <Content
             selectedProperties={selectedProperties}
