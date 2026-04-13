@@ -6,10 +6,10 @@ const sources: SourceMap = {
     url: 'https://tiles.dvrpc.org/data/census_boundaries_2020.json',
     promoteId: 'geoid',
   },
-  ipd: {
+  title_vi_indicators_latest: {
     type: 'vector',
-    url: 'https://tiles.dvrpc.org/data/ipd.json',
-    promoteId: 'geoid20',
+    url: 'https://tiles.dvrpc.org/data/demographics/title_vi_indicators_latest',
+    promoteId: 'geoid',
   },
   // add more sources here
 };

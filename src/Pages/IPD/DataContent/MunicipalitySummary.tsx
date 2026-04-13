@@ -17,7 +17,7 @@ function MunicipalitySummary(props: Props) {
   if (!data) return <></>;
 
   const coName = data[0].co_name;
-  const estimatedPop = data.reduce((n, { tot_pp }) => n + parseInt(tot_pp), 0);
+  const estimatedPop = data.reduce((n, { tot_pop }) => n + parseInt(tot_pop), 0);
 
   return (
     <TitleWrapper print={print}>

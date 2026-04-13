@@ -58,9 +58,9 @@ export interface BoundaryData {
 export interface IpdTractData {
   objectId: number;
   year: string;
-  geoid20: string;
+  geoid: string;
   statefp: string;
-  countyfp: string;
+  county_fips: string;
   tractce: string;
   name: string;
   namelsad: string;
@@ -120,8 +120,8 @@ export interface IpdTractData {
   rm_pct_moe: string;
   rm_pctile: string;
   rm_score: string;
-  tot_pp: string;
-  tot_pp_moe: string;
+  tot_pop: string;
+  tot_pop_moe: string;
   y_class: string;
   y_est: string;
   y_est_moe: string;
@@ -129,7 +129,8 @@ export interface IpdTractData {
   y_pct_moe: string;
   y_pctile: string;
   y_score: string;
-  ipd_score: string;
+  t6_score: string;
+  comp_score: string;
   mun1: string;
   mun2: string;
   mun3: string;

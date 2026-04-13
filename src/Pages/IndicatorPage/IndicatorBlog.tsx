@@ -38,7 +38,7 @@ function IndicatorBlog() {
           <StyledParagraphWrapper>
             <Typography variant="body1">
               The Title VI Compliance analysis identifies populations of interest under Title VI using U.S. Census
-              American Community Survey (ACS) 2019-2023 five-year estimates data and maps these populations in each of
+              American Community Survey (ACS) 2020-2024 five-year estimates data and maps these populations in each of
               the census tracts in the region via GIS. Each population group is an “indicator” in the analysis and
               information about those “indicators“ can be found below:
             </Typography>

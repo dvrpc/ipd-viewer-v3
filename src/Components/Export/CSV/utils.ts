@@ -1,12 +1,12 @@
 import { IpdTractData } from '../../../types';
 
 const variablesToExport: Array<keyof IpdTractData> = [
-  'geoid20',
+  'geoid',
   'namelsad',
   'co_name',
   'state',
   'year',
-  'tot_pp',
+  'tot_pop',
   'd_class',
   'd_est',
   'd_pct',
@@ -33,7 +33,7 @@ const variablesToExport: Array<keyof IpdTractData> = [
   'y_class',
   'y_est',
   'y_pct',
-  'ipd_score',
+  'comp_score',
 ];
 
 function formatData(data: IpdTractData[]) {

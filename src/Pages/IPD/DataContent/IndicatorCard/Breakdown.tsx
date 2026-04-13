@@ -14,7 +14,7 @@ interface Props {
 function Breakdown(props: Props) {
   const { description, labelMap, link } = props;
   const geoid = useAppSelector((state) => state.data.selectedId);
-  const totalPopulation = useAppSelector((state) => state.data.selectedTractData.tot_pp);
+  const totalPopulation = useAppSelector((state) => state.data.selectedTractData.tot_pop);
 
   const { data, isError, error, isFetching } = useGetCensusDataQuery(geoid);
 
