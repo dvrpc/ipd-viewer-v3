@@ -205,7 +205,7 @@ function MapboxMap() {
     const map = mapRef.current;
     if (!map) return;
 
-    console.log(e)
+    console.log(e);
     const hoverId = hoverIdRef.current;
     const layer = selectedBoundaryType;
 
@@ -225,12 +225,7 @@ function MapboxMap() {
       if (!ipdData) return;
 
       const isDefaultLayer = layer === 'tract';
-      const primaryText: string = ipdData.namelsad;
-      // const primaryText: string = isDefaultLayer
-      //   ? ipdData.namelsad
-      //   : layer === 'municipality'
-      //     ? ipdData.name
-      //     : ipdData.name + ' County';
+      const primaryText: string = isDefaultLayer ? 'Census Tract: ' + ipdData.name : ipdData.namelsad;
 
       const secondaryText: string = isDefaultLayer ? ipdData.mun1 : layer === 'municipality' ? ipdData.county_name : '';
 
@@ -421,7 +416,9 @@ function MapboxMap() {
 
     map.removeFeatureState({
       source: previousDefaultLayer ? 'title_vi_indicators_latest' : 'boundaries',
-      sourceLayer: previousDefaultLayer ? 'title_vi_indicators_latest' : boundaryTypeSourceLayerLookup[previousBoundaryType],
+      sourceLayer: previousDefaultLayer
+        ? 'title_vi_indicators_latest'
+        : boundaryTypeSourceLayerLookup[previousBoundaryType],
     });
   }, [mapRef, sidebarFilters.selectedBoundaryType, sidebarFilters.selectedBoundaryTypePrevious]);
 

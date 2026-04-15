@@ -2,7 +2,7 @@ import { IpdTractData } from '../../../types';
 
 const variablesToExport: Array<keyof IpdTractData> = [
   'geoid',
-  'namelsad',
+  'name',
   'co_name',
   'state',
   'year',

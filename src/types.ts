@@ -63,7 +63,6 @@ export interface IpdTractData {
   county_fips: string;
   tractce: string;
   name: string;
-  namelsad: string;
   d_class: string;
   d_est: string;
   d_est_moe: string;
