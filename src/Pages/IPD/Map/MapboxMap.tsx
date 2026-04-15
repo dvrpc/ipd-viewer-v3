@@ -205,7 +205,6 @@ function MapboxMap() {
     const map = mapRef.current;
     if (!map) return;
 
-    console.log(e);
     const hoverId = hoverIdRef.current;
     const layer = selectedBoundaryType;
 
@@ -362,7 +361,6 @@ function MapboxMap() {
       map.once('idle', () => setMapFromUrlParams());
 
       map.on('error', (e) => {
-        console.log(e);
         showMapErrorToast(e);
       });
     });

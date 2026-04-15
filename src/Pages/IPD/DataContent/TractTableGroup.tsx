@@ -27,8 +27,6 @@ const TractTableGroup = memo(function TractTableGroup() {
 
   if (!data) return <></>;
 
-  console.log(data)
-
   const tableGroup = data.map((tract, index) => {
     const centroid = tractList[tract.geoid];
     const url = BASE_URL + `map?lat=${centroid.coords[1]}&lng=${centroid.coords[0]}&layer=tract&id=${tract.geoid}`;

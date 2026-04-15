@@ -46,13 +46,11 @@ function MapboxMap(props: Props) {
   // const source = `lep-${boundaryType}`;
   // const sourceLayer = `limitedenglishproficiency${boundaryType == 'puma' ? 'puma' : ''}`;
 
-
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map>();
   const hoverIdRef = useRef(hoverId);
-  const boundaryTypeRef = useRef(layerBoundaryTypeMap[selectedLayer])
+  const boundaryTypeRef = useRef(layerBoundaryTypeMap[selectedLayer]);
   const clickIdRef = useRef(clickId);
-
 
   // ref required for hoverId as mounting/unmounting hover events is too slow for fast mouse movement
   const setHoverId = (id: string) => {
@@ -63,7 +61,7 @@ function MapboxMap(props: Props) {
   const setClickId = (id: string) => {
     clickIdRef.current = id;
     _setClickId(id);
-  }
+  };
   const resetFeatureStates = () => {
     const map = mapRef.current;
     const source = `lep-${boundaryTypeRef.current}`;
@@ -190,7 +188,6 @@ function MapboxMap(props: Props) {
     const activeClicked = clickIdRef.current;
 
     if (activeClicked.length) {
-      console.log('resetting feature states');
       resetFeatureStates();
     }
 
@@ -257,16 +254,15 @@ function MapboxMap(props: Props) {
     // const boundaryType = boundaryTypeRef.current
     if (!map || !isMapLoaded || !boundaryTypeRef.current) return;
 
-    const previousBoundaryType = boundaryTypeRef.current
-    const newBoundaryType = layerBoundaryTypeMap[selectedLayer]
+    const previousBoundaryType = boundaryTypeRef.current;
+    const newBoundaryType = layerBoundaryTypeMap[selectedLayer];
 
     // resetFeatureStates();
-    handleRemoveSelection()
+    handleRemoveSelection();
 
     map.setLayoutProperty(currentLayer, 'visibility', 'none');
     map.setLayoutProperty(selectedLayer, 'visibility', 'visible');
 
-    // console.log(`${boundaryType}-fill`)
     if (previousBoundaryType !== newBoundaryType) {
       boundaryTypeRef.current = newBoundaryType;
       map.setLayoutProperty(`${previousBoundaryType}-fill`, 'visibility', 'none');
@@ -274,12 +270,15 @@ function MapboxMap(props: Props) {
       map.setLayoutProperty(`${newBoundaryType}-fill`, 'visibility', 'visible');
       map.setLayoutProperty(`${newBoundaryType}-outline`, 'visibility', 'visible');
 
-      map.setLayoutProperty('municipality-outline-base', 'visibility', newBoundaryType === 'tract' ? 'visible' : 'none');
+      map.setLayoutProperty(
+        'municipality-outline-base',
+        'visibility',
+        newBoundaryType === 'tract' ? 'visible' : 'none',
+      );
     }
 
     setCurrentLayer(selectedLayer);
   }, [selectedLayer]);
-
 
   return (
     <>
