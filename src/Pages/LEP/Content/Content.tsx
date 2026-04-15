@@ -95,39 +95,45 @@ function Content(props: Props) {
           <Typography textAlign="center" fontStyle="italic" variant="h3" mb={2}>
             {`Select a ${isTract ? 'tract' : 'PUMA (Public Use Microdata Area)'} to view its properties.`}
           </Typography>
-          <Typography variant='body1' mb={2} px={3}>
+          <Typography variant="body1" mb={2} px={3}>
             {layerDescriptions[selectedLayer]}
           </Typography>
 
           {selectedProperties && <TractPropertiesTable properties={selectedProperties} />}
 
-
           <StyledParagraphWrapper>
             <Typography variant="h2">About this Map</Typography>
             <br />
             <Typography variant="body1">
-              Language barriers may prohibit people who are Limited in English Proficiency (also known as LEP persons) from obtaining services, information or participating in public planning processes.
-
+              Language barriers may prohibit people who are Limited in English Proficiency (also known as LEP persons)
+              from obtaining services, information or participating in public planning processes.
             </Typography>
             <br />
             <Typography variant="body1">
-              In December 2005, USDOT issued a notice of guidance to recipients of federal financial assistance, including Metropolitan Planning Organizations (MPOs), detailing extensively how best to implement Executive Order 13166.5. As part of this guidance, the U.S. DOT guidance established a clear, universal threshold of 1,000 LEP speakers or 5% of the population.
-
+              In December 2005, USDOT issued a notice of guidance to recipients of federal financial assistance,
+              including Metropolitan Planning Organizations (MPOs), detailing how to create a language access plan by
+              undertaking a four-factor analysis and creating a five-step implementation plan. As part of this guidance,
+              the U.S. DOT guidance established a clear, universal threshold of 1,000 LEP speakers or 5% of the
+              population.
             </Typography>
             <br />
             <Typography variant="body1">
-              To better identify LEP populations and evaluate the DVRPC’s effort to provide meaningful access to publications, products, communications, public input, and decision-making processes, the <a href='https://www.dvrpc.org/reports/tr19014.pdf' target='blank'>Limited English Proficiency Plan</a> was created.
+              To better identify LEP populations and evaluate the DVRPC’s effort to provide meaningful access to
+              publications, products, communications, public input, and decision-making processes, the{' '}
+              <a href="https://www.dvrpc.org/reports/tr19014.pdf" target="blank">
+                Limited English Proficiency Plan
+              </a>{' '}
+              was created.
             </Typography>
             <br />
             <Typography variant="body1">
-              Click through the different layers above to see where the different language thresholds are met in the region.
+              Click through the different layers above to see where the different language thresholds are met in the
+              region.
             </Typography>
           </StyledParagraphWrapper>
-
-
         </ScrollableDataContent>
       </Box>
-    </Box >
+    </Box>
   );
 }
 

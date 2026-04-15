@@ -205,9 +205,10 @@ function HomePageBlog() {
             <br />
             <Typography variant="body1">
               In December 2005, USDOT issued a notice of guidance to recipients of federal financial assistance,
-              including Metropolitan Planning Organizations (MPOs), detailing extensively how best to implement
-              Executive Order 13166.5. As part of this guidance, the U.S. DOT guidance established a clear, universal
-              threshold of 1,000 LEP speakers or 5% of the population.
+              including Metropolitan Planning Organizations (MPOs), detailing how to create a language access plan by
+              undertaking a four-factor analysis and creating a five-step implementation plan. As part of this guidance,
+              the U.S. DOT guidance established a clear, universal threshold of 1,000 LEP speakers or 5% of the
+              population.
             </Typography>
             <br />
             <Typography variant="body1">
