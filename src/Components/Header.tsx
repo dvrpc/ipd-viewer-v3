@@ -109,7 +109,7 @@ function Header() {
                 >
                   <IconButton
                     sx={{ color: 'black' }}
-                    href="https://catalog.dvrpc.org/dataset/2023-tract-level-indicators-of-potential-disadvantage-1"
+                    href="https://catalog.dvrpc.org/dataset/title-vi-indicators-latest"
                     target="_blank"
                     aria-label="data dictionary"
                   >

@@ -10,7 +10,7 @@ function LandingPageNavigator() {
   const navigate = useNavigate();
 
   const handleDataDownloadClick = () => {
-    window.open('https://catalog.dvrpc.org', '_blank');
+    window.open('https://catalog.dvrpc.org/dataset/title-vi-indicators-latest', '_blank');
   };
   const handleClick = (route: string) => {
     navigate(route);

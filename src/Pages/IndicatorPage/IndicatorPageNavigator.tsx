@@ -10,7 +10,7 @@ function LandingPageNavigator() {
   const navigate = useNavigate();
 
   const handleDataDownloadClick = () => {
-    window.open('https://catalog.dvrpc.org/dataset/2023-tract-level-indicators-of-potential-disadvantage-1', '_blank');
+    window.open('https://catalog.dvrpc.org/dataset/title-vi-indicators-latest', '_blank');
   };
   const handleClick = (url: string) => {
     navigate(url);
