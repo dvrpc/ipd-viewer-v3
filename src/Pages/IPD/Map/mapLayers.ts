@@ -27,7 +27,7 @@ function getIpdClassLayer(id: string, field: string, visible: boolean): AnyLayer
         '#E0E0E0',
         ['step', ['get', field], '#ffffff', 0, '#ffffcc', 1, '#a1dab4', 2, '#41b6c4', 3, '#2c7fb8', 4, '#253494'],
       ],
-      'fill-opacity': 1,
+      'fill-opacity': ['case', ['has', 'comp_score'], 1, 0],
     },
     layout: {
       visibility: visible ? 'visible' : 'none',
@@ -70,7 +70,7 @@ function getLayers(initialLayer: BoundaryTypes, initialIndicator: IndicatorIds):
           34,
           '#000000',
         ],
-        'fill-opacity': 1,
+        'fill-opacity': ['case', ['has', 'comp_score'], 1, 0],
       },
       layout: {
         visibility: initialIndicator ? 'none' : 'visible',

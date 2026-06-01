@@ -57,14 +57,14 @@ function TractIndicatorTable(props: Props) {
     const tractClassificationField = `${prefix}_class` as keyof IpdTractData;
     const tractValue = tractData[tractPctField] as number;
     const regionalAverage = summaryByIndicator['mean'][tractPctField as keyof IndicatorPercentages] as number;
-    const diff = (tractValue - regionalAverage).toFixed(1);
+    const diff = tractValue && regionalAverage ? (tractValue - regionalAverage).toFixed(1) : 'N/A';
     const tractScoreField = `${prefix}_score` as keyof IpdTractData;
 
     return {
       geoid: tractData.geoid,
       indicator: label,
-      tractValue: tractValue.toFixed(1),
-      regionalAverage: regionalAverage.toFixed(1),
+      tractValue: tractValue ? tractValue.toFixed(1) + '%' : 'N/A',
+      regionalAverage: regionalAverage ? regionalAverage.toFixed(1) + '%' : 'N/A',
       diff: diff,
       classification: tractData[tractClassificationField],
       score: tractData[tractScoreField] as number,
@@ -89,8 +89,8 @@ function TractIndicatorTable(props: Props) {
               <StyledTableCell component="th" scope="row">
                 {row.indicator}
               </StyledTableCell>
-              <StyledTableCell align="right">{`${row.tractValue}%`}</StyledTableCell>
-              <StyledTableCell align="right">{`${row.regionalAverage}%`}</StyledTableCell>
+              <StyledTableCell align="right">{`${row.tractValue}`}</StyledTableCell>
+              <StyledTableCell align="right">{`${row.regionalAverage}`}</StyledTableCell>
               <StyledTableCell align="right">{row.classification}</StyledTableCell>
               <StyledTableCell>
                 <svg width={CIRCLE_RADIUS * 2} height={CIRCLE_RADIUS * 2}>

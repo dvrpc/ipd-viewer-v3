@@ -24,6 +24,7 @@ const TractTableGroup = memo(function TractTableGroup() {
   const selectedId = useAppSelector((state) => state.data.selectedId);
 
   const { data } = useGetBoundaryTractDataQuery(selectedId);
+  console.log('TractTableGroup data:', data);
 
   if (!data) return <></>;
 
@@ -48,8 +49,8 @@ const TractTableGroup = memo(function TractTableGroup() {
             )}
           </Box>
           <StyledTextContainer>
-            <Typography variant="body1">{`Title VI Compliance Score: ${tract.comp_score}/36`}</Typography>
-            <Typography variant="body1">{`Population: ${tract.tot_pop.toLocaleString()}`}</Typography>
+            <Typography variant="body1">{`Title VI Compliance Score: ${tract.comp_score ? tract.comp_score + '/36' : 'N/A'}`}</Typography>
+            <Typography variant="body1">{`Population: ${tract.tot_pop ? tract.tot_pop.toLocaleString() : '0'}`}</Typography>
           </StyledTextContainer>
         </Box>
         <TractIndicatorTable tractData={tract} />

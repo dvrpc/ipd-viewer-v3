@@ -75,7 +75,7 @@ export const ComponentToPrint = forwardRef(function ComponentToPrint(_props, ref
                 <Typography variant="h3">{`| Census Tract: ${tract.name}`}</Typography>
               </Box>
 
-              <Typography variant="body1">{`Population: ${tract.tot_pop.toLocaleString()}`}</Typography>
+              <Typography variant="body1">{`Population: ${tract.tot_pop ? tract.tot_pop.toLocaleString() : 'N/A'}`}</Typography>
             </Box>
             <TractIndicatorTable tractData={tract} />
           </Box>
